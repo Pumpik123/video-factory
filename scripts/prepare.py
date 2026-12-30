@@ -20,7 +20,8 @@ VOICES = BUILD / "piper"
 
 ALLOWED = {
     "format": {"vertical", "horizontal", "square"},
-    "theme": {"space"},
+    "theme": {"space", "home"},
+    "shot": {"dying", "flashback", "charge", "sprint", "lecture", "toaster", "pillow", "dark"},
     "engine": {"auto", "edge", "piper", "qwen", "none"},
     "background": {"planet", "clouds", "ocean", "stars"},
     "planet": {"jupiter", "saturn", "earth", "mars", "moon", "neptune", "sun"},
@@ -49,6 +50,14 @@ def validate(video):
     speed = video["voice"].setdefault("speed", 0.88)
     if not isinstance(speed, (int, float)) or not 0.5 <= speed <= 1.5:
         sys.exit("Ошибка: voice.speed должен быть числом от 0.5 до 1.5")
+    if video["theme"] == "home":
+        cast = json.loads((ROOT / "cast.json").read_text(encoding="utf-8"))
+        for i, scene in enumerate(video["scenes"], 1):
+            check("shot", scene.get("shot"), f"сцена {i}, shot")
+            for line in scene.setdefault("lines", []):
+                if line.get("who") not in cast or not line.get("text", "").strip():
+                    sys.exit(f"Ошибка, сцена {i}: у реплики нужны text и who, герой из cast.json")
+        return
     for i, scene in enumerate(video["scenes"], 1):
         where = f"сцена {i}"
         scene.setdefault("text", "")
@@ -204,6 +213,13 @@ def main():
 
     scenes, voice = video["scenes"], video["voice"]
     engine = args.engine or voice["engine"]
+    if video["theme"] == "home":
+        from lines import prepare_lines
+        from sound import soundtrack
+        prepare_lines(video, engine == "none", AUDIO, BUILD, ROOT)
+        soundtrack(video, AUDIO / "music.wav")
+        video.update(voiceDelay=0, musicFile="generated/music.wav")
+        return finish(video, engine, sum(s["frames"] for s in scenes))
     if engine == "none":
         voice_silent(scenes)
     elif engine == "auto":
@@ -228,7 +244,11 @@ def main():
     if video["music"]:
         make_music(total / fps, AUDIO / "music.wav")
         video["musicFile"] = "generated/music.wav"
+    finish(video, engine, total)
 
+
+def finish(video, engine, total):
+    fps, scenes = video["fps"], video["scenes"]
     (BUILD / "props.json").write_text(json.dumps({"video": video}, ensure_ascii=False, indent=1), encoding="utf-8")
     (BUILD / "engine.txt").write_text(engine)
     print(f"Готово: голос {engine}, длительность {total / fps:.1f} с, сцен {len(scenes)}")

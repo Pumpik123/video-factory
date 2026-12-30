@@ -1,0 +1,106 @@
+{
+  "title": "Your Phone at 1%",
+  "format": "vertical",
+  "fps": 30,
+  "theme": "home",
+  "voice": {"engine": "qwen", "language": "English"},
+  "music": 0.45,
+  "scenes": [
+    { "shot": "dying", "music": "sad", "tail": 0.7,
+      "lines": [
+        {"who": "phil", "text": "One percent.", "style": "Dying, weak, gasping whisper, dramatic pause, very tragic.", "gap": 0.9},
+        {"who": "phil", "text": "Tell my apps... I loved them.", "style": "Last words on a deathbed, melodramatic, trembling, sobbing, long pause in the middle.", "gap": 0.45}
+      ],
+      "sfx": [
+        {"name": "lowbattery"},
+        {"name": "heart", "line": 0, "at": "end", "shift": 0.05},
+        {"name": "heart", "line": 1, "at": "start", "shift": -0.05, "gain": 0.8},
+        {"name": "land", "line": 1, "at": "end", "shift": 0.2, "gain": 0.7}
+      ] },
+    { "shot": "flashback", "music": "sneaky", "tail": 0.45,
+      "lines": [
+        {"who": "phil", "text": "You had all day to charge me.", "style": "Accusing, bitter, fast, indignant.", "gap": 0.35},
+        {"who": "phil", "text": "But no.", "style": "Flat, bitter, sarcastic.", "gap": 0.35},
+        {"who": "phil", "text": "“One more video.”", "style": "Mocking imitation of a silly whiny person, exaggerated sing-song.", "gap": 0.3},
+        {"who": "phil", "text": "That was forty videos ago.", "style": "Outraged, voice rising and cracking on the word forty.", "gap": 0.35}
+      ],
+      "sfx": [
+        {"name": "whoosh"},
+        {"name": "swipe", "line": 0, "at": "start", "shift": 0.0},
+        {"name": "swipe", "line": 0, "at": "start", "shift": 0.35},
+        {"name": "swipe", "line": 0, "at": "start", "shift": 0.7},
+        {"name": "swipe", "line": 0, "at": "start", "shift": 1.0499999999999998},
+        {"name": "scratch", "line": 1, "at": "start", "shift": -0.12},
+        {"name": "swipe", "line": 2, "at": "start", "shift": 0.0},
+        {"name": "swipe", "line": 2, "at": "start", "shift": 0.25},
+        {"name": "swipe", "line": 2, "at": "start", "shift": 0.5},
+        {"name": "swipe", "line": 2, "at": "start", "shift": 0.75},
+        {"name": "swipe", "line": 2, "at": "start", "shift": 1.0},
+        {"name": "sting", "line": 3, "at": "end", "shift": 0.02}
+      ] },
+    { "shot": "charge", "music": "happy", "tail": 0.55,
+      "lines": [
+        {"who": "phil", "text": "Oh! Sweet electricity! I'm back!", "style": "Ecstatic, shouting with joy, reborn, triumphant, very high energy.", "gap": 0.85}
+      ],
+      "sfx": [
+        {"name": "whoosh", "shift": 0.05},
+        {"name": "plug", "shift": 0.5},
+        {"name": "zap", "shift": 0.55},
+        {"name": "power", "line": 0, "at": "start", "shift": 0.1},
+        {"name": "jump", "line": 0, "at": "start", "shift": 0.75},
+        {"name": "land", "line": 0, "at": "end", "shift": 0.1}
+      ] },
+    { "shot": "sprint", "music": "run", "tail": 0.6,
+      "lines": [
+        {"who": "phil", "text": "I sprint to about eighty percent.", "style": "Fast, excited, out of breath from running, like a sports commentator.", "gap": 0.3},
+        {"who": "phil", "text": "Then I slow down.", "style": "Suddenly slow, relaxed, smug, stretched words.", "gap": 0.55},
+        {"who": "phil", "text": "That's not laziness. That's me protecting my battery.", "style": "Dignified, proud, slightly defensive, explaining clearly.", "gap": 0.4}
+      ],
+      "sfx": [
+        {"name": "steps", "line": 0, "at": "start", "shift": 0},
+        {"name": "skid", "line": 0, "at": "end", "shift": -0.05},
+        {"name": "shield", "line": 2, "at": "end", "shift": -0.75},
+        {"name": "pop", "line": 2, "at": "end", "shift": -0.8}
+      ] },
+    { "shot": "lecture", "music": "sneaky", "tail": 0.3,
+      "lines": [
+        {"who": "phil", "text": "And you don't have to drain me to zero first.", "style": "Stern strict teacher, lecturing, emphasis on zero.", "gap": 0.35},
+        {"who": "phil", "text": "Who told you that?", "style": "Suspicious, interrogating, sharp.", "gap": 0.3},
+        {"who": "phil", "text": "The toaster?", "style": "Incredulous, contemptuous, voice jumping up.", "gap": 0.25}
+      ],
+      "sfx": [
+        {"name": "whoosh"},
+        {"name": "wrong", "line": 0, "at": "end", "shift": -0.45},
+        {"name": "sting", "line": 1, "at": "end", "shift": 0.0, "gain": 0.7},
+        {"name": "jump", "line": 2, "at": "start", "shift": 0, "gain": 0.6}
+      ] },
+    { "shot": "toaster", "music": "none", "tail": 1.0,
+      "lines": [
+        {"who": "tony", "text": "I said what I said.", "gain": 0.75, "gap": 1.1}
+      ],
+      "sfx": [
+        {"name": "blink", "shift": 0.35},
+        {"name": "pop", "line": 0, "at": "start", "shift": -0.15},
+        {"name": "toast", "line": 0, "at": "end", "shift": 0.3}
+      ] },
+    { "shot": "pillow", "music": "happy", "tail": 0.55,
+      "lines": [
+        {"who": "phil", "text": "Just keep me cool.", "style": "Calm, friendly, reasonable.", "gap": 0.3},
+        {"who": "phil", "text": "So please, not under the pi—", "say": "So please, not under the pillow!", "cut": 0.24, "style": "Pleading, quickly growing into panic, alarmed.", "gap": 0.35}
+      ],
+      "sfx": [
+        {"name": "fan", "line": 0, "at": "start", "shift": -0.1},
+        {"name": "drop", "line": 1, "at": "start", "shift": 0.35},
+        {"name": "thump", "line": 1, "at": "end", "shift": -0.03}
+      ] },
+    { "shot": "dark", "music": "none", "tail": 1.5,
+      "lines": [
+        {"who": "phil", "text": "...Every night.", "say": "Every night.", "style": "Quiet, muffled, deadpan, tired, resigned, slow.", "gap": 1.1, "gain": 0.75}
+      ],
+      "sfx": [
+        {"name": "crickets", "shift": 0.1},
+        {"name": "blink", "shift": 0.5},
+        {"name": "off", "at": "end", "shift": -0.5}
+      ] }
+  ]
+}

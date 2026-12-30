@@ -3,14 +3,14 @@ import {useEffect, useState} from 'react';
 import {AbsoluteFill, continueRender, delayRender, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {Word} from './types';
 
-/** Делит фразу на куски до 4 слов, не перешагивая конец предложения. */
+/** Делит фразу на куски до 5 слов, не перешагивая конец предложения. */
 const chunk = (words: Word[]) => {
   const chunks: Word[][] = [[]];
   for (const word of words) {
     const last = chunks[chunks.length - 1];
     const length = last.reduce((n, w) => n + w.text.length + 1, word.text.length);
-    const ended = last.length > 0 && /[.!?…]$/.test(last[last.length - 1].text);
-    if (last.length > 0 && (last.length >= 4 || length > 24 || ended)) chunks.push([word]);
+    const ended = last.length > 0 && /[.!?…—][”"]?$/.test(last[last.length - 1].text);
+    if (last.length > 0 && (last.length >= 5 || (last.length === 4 && length > 19) || length > 24 || ended)) chunks.push([word]);
     else last.push(word);
   }
   return chunks.filter((c) => c.length > 0);
@@ -31,6 +31,7 @@ export const Captions = ({words}: {words: Word[]}) => {
   if (index < 0) return null;
 
   const current = chunks[index];
+  if (index === chunks.length - 1 && now > current[current.length - 1].end + 0.7) return null;
   const pop = spring({frame: frame - current[0].start * fps, fps, config: {damping: 14, stiffness: 220}});
   const vertical = height > width;
   const size = vertical ? width * 0.085 : height * 0.075;

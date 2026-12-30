@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths: ["videos/*.json"]
   pull_request:
-    paths: ["videos/*.json", "src/**", "scripts/**", "package*.json", "requirements*.txt", "voices/**", ".github/workflows/render.yml"]
+    paths: ["videos/*.json", "src/**", "scripts/**", "package*.json", "requirements*.txt", "voices/**", "cast.json", "public/**", ".github/workflows/render.yml"]
   workflow_dispatch:
     inputs:
       video:
@@ -51,7 +51,7 @@ jobs:
         run: |
           npm ci
           pip install -q -r requirements.txt
-          if xargs grep -lE '"engine": *"qwen"' < videos.txt; then
+          if [ "$(xargs python scripts/lines.py < videos.txt)" = yes ]; then
             pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
             pip install -q -r requirements-qwen.txt
           fi

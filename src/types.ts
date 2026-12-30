@@ -28,7 +28,21 @@ export type Scene = {
   words: Word[];
   frames: number;
 };
+export type Shot = 'dying' | 'flashback' | 'charge' | 'sprint' | 'lecture' | 'toaster' | 'pillow' | 'dark';
+/** Сцена мультсериала: реплики с временем от начала сцены и формой рта на каждый кадр. */
+export type HomeScene = {
+  shot: Shot;
+  lines: {who: string; text: string; start: number; end: number; mouth: string; audio?: string}[];
+  words: Word[];
+  frames: number;
+};
+export type HomeVideo = {
+  title: string; format: 'vertical' | 'horizontal' | 'square'; fps: number; voiceDelay: number; musicFile?: string;
+  theme: 'home'; faces?: string[]; scenes: HomeScene[];
+};
+export type AnyVideo = Video | HomeVideo;
 export type Video = {
+  theme?: 'space';
   title: string;
   format: 'vertical' | 'horizontal' | 'square';
   fps: number;

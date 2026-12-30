@@ -1,0 +1,43 @@
+{
+  "phil": {
+    "title": "Phil, телефон",
+    "voice": { "speaker": "Aiden", "style": "Young theatrical drama-king man, bright tenor, fast, voice cracks upwards when excited.", "pitch": 1.07 },
+    "sample": "This is how I die! One percent, and nobody even noticed. Tell my charger... I forgive him.",
+    "sampleStyle": "Melodramatic, breathless, over the top, as if dying on stage in an opera."
+  },
+  "frida": {
+    "title": "Frida, холодильник",
+    "voice": { "design": "American woman, about 45, very low cold contralto, slow and sarcastic, long pauses, unimpressed, dry deadpan delivery." },
+    "sample": "I saw that. You opened me fourteen times tonight. The food... did not change."
+  },
+  "tony": {
+    "title": "Tony, тостер",
+    "voice": { "design": "American man, about 50, raspy gravelly hoarse voice, blunt and stubborn, short clipped phrases, New York attitude, offended and very sure of himself.", "pitch": 0.86 },
+    "sample": "I said what I said. Bread goes down, toast comes up. That's science. Don't check it."
+  },
+  "rowan": {
+    "title": "Rowan, роутер",
+    "voice": { "design": "American young man, quiet thin nervous voice, anxious, hurried, stammering slightly, apologetic, almost whispering." },
+    "sample": "Is it me? It's me. I'm sorry, it's always me. Did you, um, did you try restarting me?"
+  },
+  "bella": {
+    "title": "Bella, будильник",
+    "voice": { "design": "American woman, about 30, very high bright loud voice, unbearably cheerful drill sergeant, crisp articulation, energetic, shouting with a smile." },
+    "sample": "Rise and suffer! It is six in the morning! No snoozing! Feet on the floor, soldier!"
+  },
+  "wanda": {
+    "title": "Wanda, стиралка",
+    "voice": { "design": "American woman, about 40, medium pitch, slightly husky smoky voice, mysterious film noir detective, suspicious, knowing, unhurried." },
+    "sample": "What sock? I never saw a sock. Two went in, one came out. Case closed, detective."
+  },
+  "mike": {
+    "title": "Mike, микроволновка",
+    "voice": { "design": "American man, about 35, medium pitch, slick TV commercial announcer, boastful, impatient, punchy, big fake smile in the voice.", "pitch": 0.82 },
+    "sample": "Done! Mostly. Hot on the outside, frozen in the middle! Only thirty seconds, folks!"
+  },
+  "walter": {
+    "title": "Walter, старый ноутбук",
+    "voice": { "design": "American man, about 80, very deep old grumpy voice, slow, wheezing and short of breath, tired war veteran telling stories." },
+    "sample": "Back in my day, we had a disc drive. And that is not an airplane, kid. That is my fan."
+  }
+}

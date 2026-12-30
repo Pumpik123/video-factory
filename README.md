@@ -18,12 +18,12 @@
 | Поле | Значения |
 |---|---|
 | `format` | `vertical` (Shorts, TikTok), `horizontal` (YouTube), `square` |
-| `theme` | `space` (другие темы добавляются в `src/`) |
+| `theme` | `space` или `home` (мультсериал, см. ниже) |
 | `voice.engine` | `auto` (Edge-TTS, при сбое Piper), `edge`, `piper`, `qwen` (живой голос по образцу, сборка дольше), `none` (без голоса) |
 | `voice.name` | голос Edge, например `ru-RU-SvetlanaNeural`; для `qwen` имя образца из `voices/`, например `rasskazchik` |
 | `voice.speed` | скорость речи: 1 = обычная, 0.88 = чуть медленнее |
 | `voice.backup` | голос Piper, по умолчанию `ru_RU-dmitri-medium` |
-| `music` | `true` или `false`, тихий синтезированный фон |
+| `music` | `true` или `false`, тихий синтезированный фон; в `home` можно задать громкость числом, например `0.45` |
 
 Длительность складывается из озвучки сцен. Поля сцены в `scenes`:
 
@@ -40,6 +40,30 @@
 | `character.type` | `astronaut`, `rocket`, `satellite`, `probe` |
 | `character.pose`, `face`, `color` | `float`/`wave`/`fall`/`squash` (сплющивает); `happy`/`surprised`/`scared`; цвет деталей, например `#ff7a3d` |
 | `character.fire`, `scale` | `true` для огненного следа; размер (1 = обычный) |
+
+## Мультсериал про вещи
+
+Пример: [`videos/002-phone.json`](videos/002-phone.json), `"theme": "home"`. Герои и их голоса описаны в [`cast.json`](cast.json).
+
+| Поле сцены | Значения |
+|---|---|
+| `shot` | готовая постановка из `src/home/shots.tsx`: `dying`, `flashback`, `charge`, `sprint`, `lecture`, `toaster`, `pillow`, `dark` |
+| `lines` | реплики: `who` (герой), `text` (субтитр), `say` (как произнести), `style` (как сыграть), `gap` (пауза до), `gain` (громкость), `cut` (оборвать последнее слово через столько секунд) |
+| `music` | `sad`, `sneaky`, `run`, `happy`, `none` |
+| `sfx` | звуки: `name`, `line`, `at` (`start`/`end`), `shift`, `gain`; список в `scripts/sound.py` |
+| `tail` | пауза в конце сцены, секунды |
+
+Отобранные дубли реплик лежат в `voices/takes/`. Если текст, стиль или голос изменились, сервер запишет реплику заново.
+
+### Лица
+
+Лица рисует код (`src/home/faces.ts`). Чтобы заменить их картинками, положите в `public/faces/<герой>/` прозрачные PNG 512 x 512, где глаза и рот всегда на одном месте:
+
+- `face-<эмоция>.png`: лицо целиком, пока герой молчит;
+- `eyes-<эмоция>.png`: только глаза и брови, пока герой говорит;
+- `mouth-M.png`, `mouth-e.png`, `mouth-A.png`, `mouth-O.png`, `mouth-E.png`, `mouth-F.png`: рот закрыт, чуть открыт, широко открыт, круглый, растянут, зубы на губе.
+
+Эмоции: `calm`, `joy`, `anger`, `sad`, `fear`, `surprise`, `sarcasm`, `hurt`, `tired`, `special`.
 
 ## Устройство
 
