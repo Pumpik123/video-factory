@@ -1,4 +1,4 @@
-import type {ReactNode} from 'react';
+import {useMemo, type ReactNode} from 'react';
 import {BackSide, CatmullRomCurve3, TubeGeometry, Vector3} from 'three';
 import {mix, mix3, type V3} from './motion';
 
@@ -27,12 +27,15 @@ const shape = (points: V3[], radii: number[], grow: number) => {
   return geometry;
 };
 
-const Flesh = ({points, radii, color = SKIN}: {points: V3[]; radii: number[]; color?: string}) => (
-  <>
-    <mesh geometry={shape(points, radii, 0)} castShadow receiveShadow><meshStandardMaterial color={color} roughness={0.9} emissive={color} emissiveIntensity={0.22} /></mesh>
-    <mesh geometry={shape(points, radii, 0.035)}><meshBasicMaterial color={INK} side={BackSide} /></mesh>
-  </>
-);
+const Flesh = ({points, radii, color = SKIN}: {points: V3[]; radii: number[]; color?: string}) => {
+  // Форма пересчитывается, только если поменялись точки: иначе каждый кадр оставлял бы новые буферы в памяти
+  const key = JSON.stringify([points, radii]);
+  const [body, line] = useMemo(() => [shape(points, radii, 0), shape(points, radii, 0.035)], [key]);
+  return <>
+    <mesh geometry={body} castShadow receiveShadow><meshStandardMaterial color={color} roughness={0.9} emissive={color} emissiveIntensity={0.22} /></mesh>
+    <mesh geometry={line}><meshBasicMaterial color={INK} side={BackSide} /></mesh>
+  </>;
+};
 
 const Nail = ({at, turn, size}: {at: V3; turn: V3; size: [number, number]}) => (
   <group position={at} rotation={turn}>
@@ -96,7 +99,7 @@ export const OwnerHand = ({at = [0, 0, 0], turn = [0, 0, 0], pose = 'open', size
   <group position={at} rotation={turn} scale={size}>
     <group scale={[mirror ? -1 : 1, 1, 1]}>
       <Flesh points={[[0, -3.4, 0], [0, -1.8, 0], [0, -0.75, 0], [0, -0.2, 0]]} radii={[0.42, 0.36, 0.27, 0.3]} />
-      <Flesh points={[[0, -4.6, 0], [0, -2.6, 0], [0, -1.75, 0]]} radii={[0.6, 0.54, 0.5]} color={sleeve} />
+      <Flesh points={[[0, -9, 0], [0, -5, 0], [0, -1.75, 0]]} radii={[0.7, 0.6, 0.5]} color={sleeve} />
       <group scale={[1, 1, 0.5]}><Flesh points={[[0, -1.1, 0], [0, -0.55, 0], [0, 0, 0], [0.01, 0.5, 0]]} radii={[0.2, 0.31, 0.47, 0.46]} /></group>
       {X.map((_, i) => {
         const f = finger(i, pose);

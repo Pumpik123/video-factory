@@ -1,30 +1,17 @@
 /** Общие детали для роликов-знакомств: рука хозяина, дым, крошки, сердечки. */
 import {random} from 'remotion';
-import type {ReactNode} from 'react';
+import type {ComponentProps} from 'react';
 import {Blob, Box, Decal, LINE, Tube} from './Hero';
 import {clamp, mix, type V3} from './motion';
+import {OwnerHand as Hand} from './OwnerHand';
 import type {Context, Staged} from './shots';
 
 const SKIN = '#f0b48c';
 
-/** Рука хозяина. Пальцы смотрят вверх (+y), предплечье уходит вниз. Больше ничего от хозяина не видно. */
-export const OwnerHand = ({at, turn = [0, 0, 0], pose = 'open', size = 1, sleeve = '#7a5cff', children}: {
-  at: V3; turn?: V3; pose?: 'open' | 'point' | 'grab'; size?: number; sleeve?: string; children?: ReactNode;
-}) => (
-  <group position={at} rotation={turn} scale={size}>
-    <Box size={[0.95, 1, 0.46]} radius={0.22} color={SKIN} outline={LINE} />
-    {[-0.34, -0.11, 0.12, 0.34].map((x, i) => {
-      const straight = pose === 'open' || (pose === 'point' && i === 0), long = 0.75 - Math.abs(i - 1.3) * 0.08;
-      const points: V3[] = straight ? [[x, 0.35, 0], [x * 1.12, 0.35 + long * 0.55, 0.03], [x * 1.25, 0.4 + long, 0.05]]
-        : pose === 'grab' ? [[x, 0.35, 0], [x, 0.72, 0.18], [x, 0.7, 0.55]] : [[x, 0.35, 0], [x, 0.6, 0.2], [x, 0.3, 0.42]];
-      return <Tube key={x} points={points} radius={0.125} color={SKIN} round />;
-    })}
-    <Tube points={pose === 'open' ? [[-0.4, -0.2, 0.05], [-0.72, 0.1, 0.12], [-0.86, 0.38, 0.12]] : [[-0.4, -0.2, 0.1], [-0.55, 0.2, 0.4], [-0.2, 0.42, 0.6]]} radius={0.14} color={SKIN} round />
-    <Tube points={[[0, -0.3, 0], [0, -1.4, 0]]} radius={0.34} color={SKIN} />
-    <Tube points={[[0, -1.1, 0], [0.05, -4, 0], [0.1, -9, 0]]} radius={0.52} color={sleeve} />
-    <Box size={[1.2, 0.3, 1.2]} radius={0.13} color="#fff" at={[0, -1.1, 0]} outline={LINE} />
-    {children}
-  </group>
+/** Рука хозяина из общего файла. Сцены поставлены под большой палец слева, поэтому она зеркальная. */
+export const OwnerHand = ({at, turn, back, ...props}: ComponentProps<typeof Hand> & {back?: boolean}) => (
+  // back: зритель видит тыльную сторону, пальцы берут предмет, который дальше руки
+  <group position={at} rotation={turn}><Hand mirror={!back} turn={[0, back ? Math.PI : 0, 0]} {...props} /></group>
 );
 
 /** Затылок хозяина на переднем плане. */

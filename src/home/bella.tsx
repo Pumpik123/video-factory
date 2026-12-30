@@ -57,7 +57,7 @@ const promise = (c: Context): Staged => {
           <Alarm face={face} t={t} time={keys(t, [[0.2, 1], [quote - 0.2, 6]])} limbs={{left: hips.left, right: run > 0.5 ? {to: [1.75, 2.2, 0.6], bend: [0.35, -0.3, 0], turn: -0.6 + Math.sin(t * 6) * 0.1} : hips.right, feet: FEET}} />
         </group>
         {/* рука заводит ключ сбоку */}
-        {wind > 0 && <OwnerHand pose="grab" at={[1.75, 1.15, 0.75]} turn={[0, 0, 0.75 + Math.sin(t * 9) * 0.35]} size={0.52} />}
+        {wind > 0 && <OwnerHand back pose="grab" at={[1.75, 1.15, 0.95]} turn={[0, 0, 0.75 + Math.sin(t * 9) * 0.35]} size={0.52} />}
         {/* облачко с обещанием: кроссовки бегут */}
         {run > 0 && <group position={[0.85, 3.75, -0.2]} scale={pop(t, quote, 0.9)}>
           {[[-0.75, 0, 0.55], [-0.2, 0.28, 0.68], [0.45, 0.2, 0.66], [0.85, -0.1, 0.5], [0.1, -0.22, 0.75]].map(([x, y, r], i) => <mesh key={i} position={[x, y, 0]} scale={[r, r * 0.85, 0.2]}><sphereGeometry args={[1, 24, 16]} /><meshBasicMaterial color="#fff" toneMapped={false} /></mesh>)}

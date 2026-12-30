@@ -83,7 +83,7 @@ const dial = (c: Context): Staged => {
         </group>
         {t > 0.2 && wide < 0.9 && <Sign at={[0.95, 1.72, 1.35]} text={`${value}`} color={value > 4 ? '#ff3b4e' : '#7a5cff'} w={0.8} size={0.52 + Math.max(0, Math.sin(turning * 5.99 * Math.PI)) * 0.06} turn={0.08} />}
         {/* рука крутит ручку, потом тычет пальцем */}
-        {t < set.end + 0.3 && <OwnerHand pose="grab" at={[mix(0.98, 2.6, wide), mix(-0.12, -1.5, wide), 1.75]} turn={[-0.7, 0, -0.45 - turning * 0.6]} size={0.55} />}
+        {t < set.end + 0.3 && <OwnerHand back pose="grab" at={[mix(1.2, 2.8, wide), mix(0.02, -1.5, wide), 1.75]} turn={[-0.35, 0, 0.75 - turning * 0.6]} size={0.5} />}
         {t > boom && <OwnerHand pose="point" at={[mix(4.6, 1.42, go(t, boom + 0.1, boom + 0.35, Easing.out(Easing.back(1.5)))) + rant * 0.09 + dead * 2.6, 3.15 + rant * 0.06, 1.3]} turn={[0.1, 0, 1.95]} size={0.62} />}
         <Smoke t={t} at={[0, 1.7, 0.5]} power={t > boom ? 1.15 : hot * 0.5 * wide} spread={1.9} n={13} />
         <Burst t={t} from={boom} at={[0, 2, 0.8]} color={['#2b2024', '#ff8a1f']} n={18} />

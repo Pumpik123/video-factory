@@ -206,7 +206,7 @@ const second = (c: Context): Staged => {
         </group>
         {/* бережно держит одну секунду */}
         {hold > 0 && <Sign at={[-0.15, 0.36, 1.95]} text="0:01" color="#1f8f56" w={1.7} size={hold * (0.62 + Math.sin(t * 10) * 0.03)} turn={Math.sin(t * 5) * 0.06} />}
-        {grab > 0 && leave < 1 && <OwnerHand pose="grab" at={[mix(3.6, 0.35, grab) + leave * 4 - open * 1.4, mix(0.4, 1.0, grab), 2.0]} turn={[0, 0, 1.25]} size={0.6} />}
+        {grab > 0 && leave < 1 && <OwnerHand back pose="grab" at={[mix(3.6, 0.65, grab) + leave * 4 - open * 1.4, mix(0.4, 1.0, grab), 2.0]} turn={[0, 0, 1.25]} size={0.6} />}
         {t > yank && <Smoke t={t} at={[0, 1.2, 1.1]} color="#fff" power={(1 - leave) * 0.7} n={6} />}
       </>
     ),
