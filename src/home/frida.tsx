@@ -1,14 +1,16 @@
 /** Фрида, холодильник: модель, её кухня и все сцены. */
 import type {ReactNode} from 'react';
 import {Easing, random} from 'remotion';
+import {Euler, Matrix4, Vector3} from 'three';
 import type {FridaShot} from '../types';
 import {Blob, Box, Decal, Leg, Limb, Tube, type Arm} from './Hero';
+import {OwnerHand as Hand} from './OwnerHand';
 import {Cylinder, Window} from './rooms';
 import {drawFace, LOOKS, type FaceState} from './faces';
 import {clamp, faceAt, go, keys, mix, mix3, pop, ring, type V3} from './motion';
 import {Sign, type Context, type Staged} from './shots';
 
-const INK = '#1a1833', SKIN = '#f0b48c', SLEEVE = '#7a5cff';
+const INK = '#1a1833', SLEEVE = '#7a5cff';
 const BODY = '#9adcfa';
 const LIFT = 0.42, DOOR_Y = 1.42, DOOR_H = 2.86, ARM = 1.45;
 
@@ -63,26 +65,12 @@ const Fridge = ({face, tone = LOOKS.frida.skin, door = 0, light = 1, inside, rac
   );
 };
 
-/** Рука хозяина: тянется из from к to. grip: насколько согнуты пальцы. */
+/** Рука хозяина тянется из from к to: тыльная сторона к зрителю, большой палец снизу. Слева тянется левая рука, справа правая. */
 const OwnerHand = ({from, to, grip = 0, point = false, size = 1}: {from: V3; to: V3; grip?: number; point?: boolean; size?: number}) => {
-  const angle = Math.atan2(to[1] - from[1], to[0] - from[0]), wrist = mix3(from, to, 0.66);
-  const side = to[0] > from[0] ? -1 : 1, tuck = point ? 0.8 : grip; // слева тянется левая рука, справа правая: большой палец всегда снизу
-  const sag: V3 = [(from[0] + wrist[0]) / 2, (from[1] + wrist[1]) / 2 - 0.12, (from[2] + wrist[2]) / 2];
-  return (
-    <>
-      <Tube points={[mix3(from, to, 0.55), mix3(from, to, 0.8), to]} radius={0.19 * size} color={SKIN} />
-      <Tube points={[from, sag, wrist]} radius={0.31 * size} color={SLEEVE} round />
-      <Tube points={[mix3(from, to, 0.6), mix3(from, to, 0.64), mix3(from, to, 0.68)]} radius={0.35 * size} color="#6748e0" round />
-      <group position={to} rotation={[0, 0, angle]} scale={[size, size * side, size]}>
-        <Blob at={[0.08, 0, 0]} scale={[0.34, 0.31, 0.17]} color={SKIN} />
-        {[0.24, 0.08, -0.08, -0.23].map((y, i) => {
-          const g = point && i > 0 ? 1 : grip, l = 0.42 - Math.abs(i - 1.3) * 0.05 + (point && i === 0 ? 0.12 : 0);
-          return <Tube key={y} points={[[0.26, y, 0.02], [0.26 + l * (0.65 - g * 0.15), y * 1.12, 0.05 + g * 0.1], [0.26 + l * (1.25 - g * 1.05), y * 1.18, 0.04 - g * 0.24]]} radius={0.083} color={SKIN} outline={0.028} round />;
-        })}
-        <Tube points={[[-0.02, 0.2, 0.04], [mix(0.16, 0.2, tuck), mix(0.42, 0.35, tuck), 0.1], [mix(0.4, 0.46, tuck), mix(0.52, 0.24, tuck), mix(0.1, 0.17, tuck)]]} radius={0.09} color={SKIN} outline={0.028} round />
-      </group>
-    </>
-  );
+  const y = new Vector3(to[0] - from[0], to[1] - from[1], (to[2] - from[2]) * 0.55).normalize();
+  const z = new Vector3(0, 0, -1).addScaledVector(y, y.z).normalize(), x = new Vector3().crossVectors(y, z);
+  const e = new Euler().setFromRotationMatrix(new Matrix4().makeBasis(x, y, z));
+  return <Hand at={to} turn={[e.x, e.y, e.z]} pose={point ? 'point' : grip > 0.5 ? 'grab' : 'open'} size={size * 0.68} mirror={to[0] > from[0]} />;
 };
 
 type Mini = 'sad' | 'happy' | 'shock' | 'flat' | 'love';
