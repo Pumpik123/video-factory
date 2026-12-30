@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import sys
 import time
+import wave
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -65,15 +66,23 @@ def run(*cmd, **kw):
     subprocess.run([str(c) for c in cmd], check=True, **kw)
 
 
+def ffmpeg():
+    """Системный ffmpeg, а если его нет, готовый из pip (так на сервере быстрее, чем через apt)."""
+    found = shutil.which("ffmpeg")
+    if not found:
+        import imageio_ffmpeg
+        found = imageio_ffmpeg.get_ffmpeg_exe()
+    return found
+
+
 def duration(path):
-    out = subprocess.check_output(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)])
-    return float(out)
+    with wave.open(str(path)) as f:
+        return f.getnframes() / f.getframerate()
 
 
 def polish(src, dst):
     """Обрезает тишину в конце и выравнивает громкость."""
-    run("ffmpeg", "-v", "error", "-y", "-i", src, "-af",
+    run(ffmpeg(), "-v", "error", "-y", "-i", src, "-af",
         "areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
         "loudnorm=I=-15:TP=-1.5:LRA=11", "-ar", "48000", "-ac", "1", dst)
 
@@ -131,7 +140,7 @@ def voice_all(scenes, voice, engine):
         if not text:
             continue
         raw = BUILD / f"raw-{i}.{'mp3' if engine == 'edge' else 'wav'}"
-        marks = speak(text, voice, raw)
+        marks = speak(scene.get("say", text), voice, raw)
         name = f"voice-{i}.wav"
         polish(raw, AUDIO / name)
         length = duration(AUDIO / name)
@@ -157,7 +166,7 @@ def make_music(seconds, dst):
     tones = "+".join(f"{0.12 / (1 + k * .35):.3f}*sin(2*PI*{f}*t)*(0.6+0.4*sin(2*PI*{0.05 + 0.03 * k:.2f}*t+{k}))"
                      for k, f in enumerate(notes))
     fade = max(0.1, seconds - 1.2)
-    run("ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"aevalsrc='{tones}':s=48000:d={seconds}",
+    run(ffmpeg(), "-v", "error", "-y", "-f", "lavfi", "-i", f"aevalsrc='{tones}':s=48000:d={seconds}",
         "-af", f"aecho=0.8:0.7:400|900:0.35|0.25,lowpass=f=1400,afade=t=in:d=0.8,afade=t=out:st={fade}:d=1.2",
         "-t", str(seconds), dst)
 

@@ -49,15 +49,19 @@ jobs:
 
       - name: Установить инструменты
         run: |
-          command -v ffmpeg >/dev/null || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
           npm ci
           pip install -q -r requirements.txt
           npx remotion browser ensure
           npx tsc --noEmit
 
-      - name: Проверить запасной голос
+      - name: Проверить голоса
         if: github.event_name == 'pull_request'
-        run: python scripts/prepare.py "$(head -1 videos.txt)" --engine piper
+        run: |
+          for voice in ru-RU-DmitryNeural ru-RU-SvetlanaNeural en-US-GuyNeural; do
+            timeout 40 edge-tts --voice "$voice" --text "Проверка, one two" --write-media /tmp/check.mp3 >/dev/null 2>/tmp/err \
+              && echo "Edge $voice: работает" || echo "Edge $voice: сбой: $(tail -1 /tmp/err | cut -c1-200)"
+          done
+          python scripts/prepare.py "$(head -1 videos.txt)" --engine piper
 
       - name: Озвучить и отрендерить
         run: |
