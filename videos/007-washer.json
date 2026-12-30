@@ -1,0 +1,147 @@
+{
+ "title": "Meet Wanda the Washing Machine",
+ "format": "vertical",
+ "fps": 30,
+ "theme": "home",
+ "voice": {
+  "engine": "qwen",
+  "language": "English"
+ },
+ "music": 0.45,
+ "scenes": [
+  {
+   "shot": "wanda-hello",
+   "music": "sneaky",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "wanda",
+     "text": "The name's Wanda. I've seen your dirty laundry. All of it.",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "wanda-stuff",
+   "music": "run",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "wanda",
+     "text": "You stuff me until I can't breathe.",
+     "gap": 0.35
+    },
+    {
+     "who": "wanda",
+     "text": "One more towel, you said. One more.",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "wanda-pockets",
+   "music": "sneaky",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "wanda",
+     "text": "You never check the pockets.",
+     "gap": 0.35
+    },
+    {
+     "who": "wanda",
+     "text": "A coin. A tissue. Half a cookie. I know everything about you.",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "wanda-sock",
+   "music": "sad",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "wanda",
+     "text": "Then comes the question. Where is the other sock?",
+     "gap": 0.35
+    },
+    {
+     "who": "wanda",
+     "text": "What sock?",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "wanda-lamp",
+   "music": "sneaky",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "wanda",
+     "text": "Two went in. One came out.",
+     "gap": 0.35
+    },
+    {
+     "who": "wanda",
+     "text": "Maybe it never loved you.",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "wanda-tuesday",
+   "music": "sad",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "wanda",
+     "text": "I finish on Sunday. You come back on Tuesday.",
+     "gap": 0.35
+    },
+    {
+     "who": "wanda",
+     "text": "And then you say that I smell.",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "wanda-people",
+   "music": "happy",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "wanda",
+     "text": "People. You bring me your worst stains, and I never tell a soul.",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "wanda-closed",
+   "music": "none",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "wanda",
+     "text": "Case closed.",
+     "gap": 0.35
+    },
+    {
+     "who": "wanda",
+     "text": "You saw nothing.",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  }
+ ]
+}

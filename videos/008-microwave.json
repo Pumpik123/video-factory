@@ -1,0 +1,147 @@
+{
+ "title": "Meet Mike the Microwave",
+ "format": "vertical",
+ "fps": 30,
+ "theme": "home",
+ "voice": {
+  "engine": "qwen",
+  "language": "English"
+ },
+ "music": 0.45,
+ "scenes": [
+  {
+   "shot": "mike-hello",
+   "music": "happy",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "mike",
+     "text": "Hi, I'm Mike! Dinner in two minutes! No talent required!",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "mike-show",
+   "music": "run",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "mike",
+     "text": "You give me a frozen lasagna! I spin it! I light it! It's a show!",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "mike-done",
+   "music": "none",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "mike",
+     "text": "Done!",
+     "gap": 0.35
+    },
+    {
+     "who": "mike",
+     "text": "Mostly.",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "mike-lava",
+   "music": "sneaky",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "mike",
+     "text": "Edges like lava! Middle like Antarctica!",
+     "gap": 0.35
+    },
+    {
+     "who": "mike",
+     "text": "Folks, that's called variety!",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "mike-stir",
+   "music": "happy",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "mike",
+     "text": "Here's the secret! I heat the outside first!",
+     "gap": 0.35
+    },
+    {
+     "who": "mike",
+     "text": "So stop, stir, and let it rest!",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "mike-second",
+   "music": "run",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "mike",
+     "text": "But you can't wait! You open me with one second left!",
+     "gap": 0.35
+    },
+    {
+     "who": "mike",
+     "text": "One second! I'm still holding it!",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "mike-soup",
+   "music": "sad",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "mike",
+     "text": "And you never cover the soup!",
+     "gap": 0.35
+    },
+    {
+     "who": "mike",
+     "text": "Look at me! I look like a crime scene!",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "mike-people",
+   "music": "happy",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "mike",
+     "text": "People! Always hungry, never patient! I love you!",
+     "gap": 0.35
+    },
+    {
+     "who": "mike",
+     "text": "Done! Mostly.",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  }
+ ]
+}

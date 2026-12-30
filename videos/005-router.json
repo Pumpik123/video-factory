@@ -1,0 +1,147 @@
+{
+ "title": "Meet Rowan the Router",
+ "format": "vertical",
+ "fps": 30,
+ "theme": "home",
+ "voice": {
+  "engine": "qwen",
+  "language": "English"
+ },
+ "music": 0.45,
+ "scenes": [
+  {
+   "shot": "rowan-hello",
+   "music": "sneaky",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "rowan",
+     "text": "Um, hi. I'm Rowan. I'm the router. Sorry.",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "rowan-freeze",
+   "music": "sneaky",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "rowan",
+     "text": "The video stops for one second, and everybody looks at me.",
+     "gap": 0.35
+    },
+    {
+     "who": "rowan",
+     "text": "Is it me? It's me.",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "rowan-cabinet",
+   "music": "sad",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "rowan",
+     "text": "They put me in a cabinet. Behind the TV. Next to a fish tank.",
+     "gap": 0.35
+    },
+    {
+     "who": "rowan",
+     "text": "And then they ask why the signal is weak.",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "rowan-restart",
+   "music": "run",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "rowan",
+     "text": "Then comes the finger.",
+     "gap": 0.35
+    },
+    {
+     "who": "rowan",
+     "text": "Off. Ten seconds. I see my whole life.",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "rowan-alive",
+   "music": "happy",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "rowan",
+     "text": "Oh! Everything works! What did I do?",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "rowan-thanks",
+   "music": "sad",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "rowan",
+     "text": "When the internet works, nobody says thank you.",
+     "gap": 0.35
+    },
+    {
+     "who": "rowan",
+     "text": "Nobody even knows my name.",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "rowan-people",
+   "music": "happy",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "rowan",
+     "text": "But I like people. They just want to be connected.",
+     "gap": 0.35
+    },
+    {
+     "who": "rowan",
+     "text": "Me too.",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "rowan-red",
+   "music": "none",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "rowan",
+     "text": "Wait. Why is my light red?",
+     "gap": 0.35
+    },
+    {
+     "who": "rowan",
+     "text": "Is it me?",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  }
+ ]
+}

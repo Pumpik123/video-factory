@@ -1,0 +1,152 @@
+{
+ "title": "Meet Tony the Toaster",
+ "format": "vertical",
+ "fps": 30,
+ "theme": "home",
+ "voice": {
+  "engine": "qwen",
+  "language": "English"
+ },
+ "music": 0.45,
+ "scenes": [
+  {
+   "shot": "tony-hello",
+   "music": "happy",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "tony",
+     "text": "I'm Tony. I make bread better. You're welcome.",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "tony-dial",
+   "music": "sneaky",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "tony",
+     "text": "You turn my dial to six.",
+     "gap": 0.35
+    },
+    {
+     "who": "tony",
+     "text": "Then you yell, “It's burnt!”",
+     "gap": 0.35
+    },
+    {
+     "who": "tony",
+     "text": "Yeah. You said six.",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "tony-stare",
+   "music": "sneaky",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "tony",
+     "text": "You stand there. You stare at me.",
+     "gap": 0.35
+    },
+    {
+     "who": "tony",
+     "text": "Pal, I don't toast faster when you watch.",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "tony-fork",
+   "music": "run",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "tony",
+     "text": "Hey! Get that fork away from me!",
+     "gap": 0.35
+    },
+    {
+     "who": "tony",
+     "text": "I'm plugged in!",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "tony-crumbs",
+   "music": "sad",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "tony",
+     "text": "When did you last empty my crumb tray?",
+     "gap": 0.35
+    },
+    {
+     "who": "tony",
+     "text": "Never.",
+     "gap": 0.35
+    },
+    {
+     "who": "tony",
+     "text": "There's a whole loaf down there.",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "tony-people",
+   "music": "sneaky",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "tony",
+     "text": "People. You can't cook, so you blame the toaster.",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "tony-morning",
+   "music": "happy",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "tony",
+     "text": "But every morning, who do you run to?",
+     "gap": 0.35
+    },
+    {
+     "who": "tony",
+     "text": "Me.",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "tony-said",
+   "music": "none",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "tony",
+     "text": "I said what I said.",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  }
+ ]
+}

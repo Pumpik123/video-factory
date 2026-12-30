@@ -1,0 +1,147 @@
+{
+ "title": "Meet Walter the Old Laptop",
+ "format": "vertical",
+ "fps": 30,
+ "theme": "home",
+ "voice": {
+  "engine": "qwen",
+  "language": "English"
+ },
+ "music": 0.45,
+ "scenes": [
+  {
+   "shot": "walter-hello",
+   "music": "sad",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "walter",
+     "text": "Name's Walter. I was fast once.",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "walter-fan",
+   "music": "run",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "walter",
+     "text": "That is not an airplane, kid. That is my fan.",
+     "gap": 0.35
+    },
+    {
+     "who": "walter",
+     "text": "You opened one more tab.",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "walter-tabs",
+   "music": "sneaky",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "walter",
+     "text": "Forty-seven tabs. One of them is playing music.",
+     "gap": 0.35
+    },
+    {
+     "who": "walter",
+     "text": "Nobody knows which one.",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "walter-crumbs",
+   "music": "sneaky",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "walter",
+     "text": "You eat over me. There is a sandwich under my G key.",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "walter-update",
+   "music": "sneaky",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "walter",
+     "text": "Update now? Remind me tomorrow.",
+     "gap": 0.35
+    },
+    {
+     "who": "walter",
+     "text": "You have said that for three hundred days.",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "walter-blanket",
+   "music": "sad",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "walter",
+     "text": "You put me on a blanket, and I can't breathe.",
+     "gap": 0.35
+    },
+    {
+     "who": "walter",
+     "text": "And then you call me slow.",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "walter-photos",
+   "music": "happy",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "walter",
+     "text": "But I kept your photos. Every one of them.",
+     "gap": 0.35
+    },
+    {
+     "who": "walter",
+     "text": "Even the haircut.",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "walter-people",
+   "music": "none",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "walter",
+     "text": "People. They always want a new one.",
+     "gap": 0.35
+    },
+    {
+     "who": "walter",
+     "text": "One more tab? Fine. Here we go.",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  }
+ ]
+}

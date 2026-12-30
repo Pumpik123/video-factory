@@ -1,0 +1,137 @@
+{
+ "title": "Meet Bella the Alarm Clock",
+ "format": "vertical",
+ "fps": 30,
+ "theme": "home",
+ "voice": {
+  "engine": "qwen",
+  "language": "English"
+ },
+ "music": 0.45,
+ "scenes": [
+  {
+   "shot": "bella-hello",
+   "music": "run",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "bella",
+     "text": "Rise and suffer! I'm Bella! It is six in the morning!",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "bella-promise",
+   "music": "happy",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "bella",
+     "text": "You set me yourself! You said, “Tomorrow, I start running!”",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "bella-slap",
+   "music": "sneaky",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "bella",
+     "text": "And then you hit me! In the face! Every single day!",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "bella-snooze",
+   "music": "run",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "bella",
+     "text": "Snooze! Nine more minutes! Snooze! Nine more minutes!",
+     "gap": 0.35
+    },
+    {
+     "who": "bella",
+     "text": "That is not sleep, soldier! That is sleep in slices!",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "bella-phone",
+   "music": "sad",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "bella",
+     "text": "Then you gave my job to a phone!",
+     "gap": 0.35
+    },
+    {
+     "who": "bella",
+     "text": "He dies every night!",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "bella-far",
+   "music": "happy",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "bella",
+     "text": "So now I stand across the room! You have to walk to me! Ha!",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "bella-people",
+   "music": "happy",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "bella",
+     "text": "People! You are lazy, loud, and late!",
+     "gap": 0.35
+    },
+    {
+     "who": "bella",
+     "text": "And I believe in every one of you!",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "bella-sunday",
+   "music": "none",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "bella",
+     "text": "Oh. It's Sunday.",
+     "gap": 0.35
+    },
+    {
+     "who": "bella",
+     "text": "Rise and suffer!",
+     "gap": 0.35
+    }
+   ],
+   "sfx": []
+  }
+ ]
+}
