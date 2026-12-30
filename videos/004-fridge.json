@@ -51,7 +51,8 @@
       "lines": [
         {"who": "frida", "text": "Don't.", "gap": 1.5},
         {"who": "frida", "text": "I saw that.", "gap": 1.0},
-        {"who": "frida", "text": "Fifteen.", "gap": 1.6}
+        {"who": "frida", "text": "Fifteen.", "gap": 1.6},
+        {"who": "mike", "text": "Done! ...Mostly.", "say": "Done! Mostly.", "gap": 0.9, "gain": 0.8}
       ] }
   ]
 }

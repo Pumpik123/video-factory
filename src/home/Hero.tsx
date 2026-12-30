@@ -40,7 +40,7 @@ export const Tube = ({points, radius, color, outline = LINE, glow = 0, round = f
   );
 };
 
-const Blob = ({at, scale, color, turn = [0, 0, 0]}: {at: V3; scale: V3; color: string; turn?: V3}) => (
+export const Blob = ({at, scale, color, turn = [0, 0, 0]}: {at: V3; scale: V3; color: string; turn?: V3}) => (
   <group position={at} rotation={turn}>
     <mesh scale={scale} castShadow><sphereGeometry args={[1, 18, 14]} /><meshStandardMaterial color={color} roughness={0.7} /></mesh>
     <mesh scale={[scale[0] + LINE, scale[1] + LINE, scale[2] + LINE]}><sphereGeometry args={[1, 18, 14]} /><meshBasicMaterial color={INK} side={BackSide} /></mesh>
@@ -51,7 +51,7 @@ export type Hand = 'open' | 'fist' | 'point';
 /** Рука: плечо, кисть, прогиб локтя, поворот и жест кисти. */
 export type Arm = {to: V3; bend?: V3; hand?: Hand; turn?: number};
 
-const Limb = ({from, arm, side, sleeve}: {from: V3; arm: Arm; side: -1 | 1; sleeve: string}) => {
+export const Limb = ({from, arm, side, sleeve}: {from: V3; arm: Arm; side: -1 | 1; sleeve: string}) => {
   const {to, bend = [side * 0.25, -0.1, 0.1], hand = 'open', turn = 0} = arm;
   const middle: V3 = [(from[0] + to[0]) / 2 + bend[0], (from[1] + to[1]) / 2 + bend[1], (from[2] + to[2]) / 2 + bend[2]];
   const fingers: [number, number][] = hand === 'open' ? [[-0.42, 0.2], [0, 0.24], [0.42, 0.2]] : hand === 'point' ? [[0, 0.3]] : [];
@@ -67,7 +67,7 @@ const Limb = ({from, arm, side, sleeve}: {from: V3; arm: Arm; side: -1 | 1; slee
   );
 };
 
-const Leg = ({from, to, bend = [0, 0, 0.12], shoe, turn = 0}: {from: V3; to: V3; bend?: V3; shoe: string; turn?: number}) => (
+export const Leg = ({from, to, bend = [0, 0, 0.12], shoe, turn = 0}: {from: V3; to: V3; bend?: V3; shoe: string; turn?: number}) => (
   <>
     <Tube points={[from, [(from[0] + to[0]) / 2 + bend[0], (from[1] + to[1]) / 2 + bend[1], (from[2] + to[2]) / 2 + bend[2]], to]} radius={0.06} color="#2c2850" />
     <Blob at={[to[0], to[1], to[2] + 0.07]} scale={[0.15, 0.11, 0.22]} turn={[turn, 0, 0]} color={shoe} />

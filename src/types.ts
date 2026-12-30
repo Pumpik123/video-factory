@@ -28,7 +28,8 @@ export type Scene = {
   words: Word[];
   frames: number;
 };
-export type Shot = 'dying' | 'flashback' | 'charge' | 'sprint' | 'lecture' | 'toaster' | 'pillow' | 'dark';
+export type Shot = 'dying' | 'flashback' | 'charge' | 'sprint' | 'lecture' | 'toaster' | 'pillow' | 'dark' | FridaShot;
+export type FridaShot = 'fourteen' | 'inside' | 'rounds' | 'magnets' | 'coldair' | 'milkdoor' | 'midnight' | 'fifteen';
 /** Сцена мультсериала: реплики с временем от начала сцены и формой рта на каждый кадр. */
 export type HomeScene = {
   shot: Shot;

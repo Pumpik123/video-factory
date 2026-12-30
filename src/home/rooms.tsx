@@ -2,14 +2,14 @@ import {random} from 'remotion';
 import {Box, Tube} from './Hero';
 import type {V3} from './motion';
 
-const Cylinder = ({top, bottom = top, h, color, at, turn, glow = 0, open = false}: {top: number; bottom?: number; h: number; color: string; at: V3; turn?: V3; glow?: number; open?: boolean}) => (
+export const Cylinder = ({top, bottom = top, h, color, at, turn, glow = 0, open = false}: {top: number; bottom?: number; h: number; color: string; at: V3; turn?: V3; glow?: number; open?: boolean}) => (
   <mesh position={at} rotation={turn} castShadow receiveShadow>
     <cylinderGeometry args={[top, bottom, h, 28, 1, open]} />
     <meshStandardMaterial color={color} roughness={0.7} emissive={color} emissiveIntensity={glow} side={open ? 2 : 0} />
   </mesh>
 );
 
-const Window = ({day, at}: {day: number; at: V3}) => (
+export const Window = ({day, at}: {day: number; at: V3}) => (
   <group position={at}>
     <mesh><planeGeometry args={[4.2, 5]} /><meshBasicMaterial color={day ? '#9fe0ff' : '#1b2a6b'} toneMapped={false} /></mesh>
     <mesh position={[0.8, 1.1, 0.02]}><circleGeometry args={[day ? 0.62 : 0.5, 40]} /><meshBasicMaterial color={day ? '#fff3b0' : '#fff6d6'} toneMapped={false} /></mesh>
