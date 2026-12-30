@@ -59,10 +59,10 @@ jobs:
           npx tsc --noEmit
 
       - name: Кэш готовой озвучки
-        uses: actions/cache@v6
+        uses: actions/cache/restore@v6
         with:
           path: voice-cache
-          key: voice-${{ github.run_id }}
+          key: voice-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: voice-
 
       - name: Озвучить и отрендерить
@@ -78,6 +78,13 @@ jobs:
             echo "::endgroup::"
           done < videos.txt
           ls -lh out
+
+      - name: Сохранить озвучку в кэш
+        if: always() && hashFiles('voice-cache/*.json') != ''
+        uses: actions/cache/save@v6
+        with:
+          path: voice-cache
+          key: voice-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Выложить в Releases
         env:

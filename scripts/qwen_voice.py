@@ -35,7 +35,9 @@ def letters(text):
 
 
 def recognize(path):
-    segments, _ = listener().transcribe(str(path), language="ru", word_timestamps=True, beam_size=5)
+    import librosa
+    audio, _ = librosa.load(path, sr=16000)  # сами читаем wav: чтение файлов в faster-whisper ломается на новом PyAV
+    segments, _ = listener().transcribe(audio, language="ru", word_timestamps=True, beam_size=5)
     words = [w for s in segments for w in s.words]
     return "".join(w.word for w in words).strip(), [(w.start, w.end) for w in words]
 
