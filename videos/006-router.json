@@ -12,136 +12,380 @@
   {
    "shot": "rowan-hello",
    "music": "sneaky",
-   "tail": 0.5,
+   "tail": 0.6,
    "lines": [
     {
      "who": "rowan",
      "text": "Um, hi. I'm Rowan. I'm the router. Sorry.",
-     "gap": 0.35
+     "gap": 0.8
     }
    ],
-   "sfx": []
+   "sfx": [
+    {
+     "name": "blink",
+     "shift": 0.1
+    },
+    {
+     "name": "steps",
+     "line": 0,
+     "at": "start",
+     "shift": 0.3,
+     "gain": 0.35
+    },
+    {
+     "name": "off",
+     "line": 0,
+     "at": "end",
+     "shift": -0.3,
+     "gain": 0.4
+    }
+   ]
   },
   {
    "shot": "rowan-freeze",
    "music": "sneaky",
-   "tail": 0.5,
+   "tail": 0.7,
    "lines": [
     {
      "who": "rowan",
      "text": "The video stops for one second, and everybody looks at me.",
-     "gap": 0.35
+     "gap": 0.45
     },
     {
      "who": "rowan",
      "text": "Is it me? It's me.",
-     "gap": 0.35
+     "gap": 0.65
     }
    ],
-   "sfx": []
+   "sfx": [
+    {
+     "name": "whoosh",
+     "gain": 0.5
+    },
+    {
+     "name": "glitch",
+     "line": 0,
+     "at": "start",
+     "shift": 0.8
+    },
+    {
+     "name": "scratch",
+     "line": 0,
+     "at": "start",
+     "shift": 0.85,
+     "gain": 0.7
+    },
+    {
+     "name": "sting",
+     "line": 0,
+     "at": "end",
+     "shift": -0.7
+    },
+    {
+     "name": "heart",
+     "line": 1,
+     "at": "start",
+     "shift": -0.35
+    },
+    {
+     "name": "heart",
+     "line": 1,
+     "at": "end"
+    }
+   ]
   },
   {
    "shot": "rowan-cabinet",
    "music": "sad",
-   "tail": 0.5,
+   "tail": 0.6,
    "lines": [
     {
      "who": "rowan",
      "text": "They put me in a cabinet. Behind the TV. Next to a fish tank.",
-     "gap": 0.35
+     "gap": 0.55
     },
     {
      "who": "rowan",
      "text": "And then they ask why the signal is weak.",
-     "gap": 0.35
+     "gap": 0.5
     }
    ],
-   "sfx": []
+   "sfx": [
+    {
+     "name": "creak",
+     "shift": 0.05,
+     "gain": 0.7
+    },
+    {
+     "name": "thump",
+     "line": 0,
+     "at": "start",
+     "shift": 1.55
+    },
+    {
+     "name": "thump",
+     "line": 0,
+     "at": "start",
+     "shift": 2.45,
+     "gain": 0.8
+    },
+    {
+     "name": "bubbles",
+     "line": 0,
+     "at": "end",
+     "shift": -0.3
+    },
+    {
+     "name": "wrong",
+     "line": 1,
+     "at": "end",
+     "shift": -0.2,
+     "gain": 0.6
+    }
+   ]
   },
   {
    "shot": "rowan-restart",
    "music": "run",
-   "tail": 0.5,
+   "tail": 0.6,
    "lines": [
     {
      "who": "rowan",
      "text": "Then comes the finger.",
-     "gap": 0.35
+     "gap": 0.6
     },
     {
      "who": "rowan",
      "text": "Off. Ten seconds. I see my whole life.",
-     "gap": 0.35
+     "gap": 0.55
     }
    ],
-   "sfx": []
+   "sfx": [
+    {
+     "name": "tense"
+    },
+    {
+     "name": "heart",
+     "line": 0,
+     "at": "start",
+     "shift": 0.5
+    },
+    {
+     "name": "heart",
+     "line": 0,
+     "at": "end"
+    },
+    {
+     "name": "click",
+     "line": 1,
+     "at": "start",
+     "shift": 0.04
+    },
+    {
+     "name": "off",
+     "line": 1,
+     "at": "start",
+     "shift": 0.08
+    },
+    {
+     "name": "shield",
+     "line": 1,
+     "at": "end",
+     "shift": -1.2,
+     "gain": 0.6
+    }
+   ]
   },
   {
    "shot": "rowan-alive",
    "music": "happy",
-   "tail": 0.5,
+   "tail": 0.7,
    "lines": [
     {
      "who": "rowan",
      "text": "Oh! Everything works! What did I do?",
-     "gap": 0.35
+     "gap": 0.7
     }
    ],
-   "sfx": []
+   "sfx": [
+    {
+     "name": "click",
+     "line": 0,
+     "at": "start",
+     "shift": -0.12
+    },
+    {
+     "name": "power",
+     "line": 0,
+     "at": "start",
+     "shift": -0.05
+    },
+    {
+     "name": "jump",
+     "line": 0,
+     "at": "start",
+     "shift": 0.4,
+     "gain": 0.7
+    },
+    {
+     "name": "jump",
+     "line": 0,
+     "at": "start",
+     "shift": 0.95,
+     "gain": 0.7
+    },
+    {
+     "name": "pop",
+     "line": 0,
+     "at": "end",
+     "shift": -0.3
+    }
+   ]
   },
   {
    "shot": "rowan-thanks",
    "music": "sad",
-   "tail": 0.5,
+   "tail": 0.8,
    "lines": [
     {
      "who": "rowan",
      "text": "When the internet works, nobody says thank you.",
-     "gap": 0.35
+     "gap": 0.45
     },
     {
      "who": "rowan",
      "text": "Nobody even knows my name.",
-     "gap": 0.35
+     "gap": 0.6
     }
    ],
-   "sfx": []
+   "sfx": [
+    {
+     "name": "crickets",
+     "line": 0,
+     "at": "end",
+     "shift": -0.1
+    },
+    {
+     "name": "pop",
+     "line": 1,
+     "at": "start",
+     "shift": 0.35,
+     "gain": 0.6
+    },
+    {
+     "name": "off",
+     "line": 1,
+     "at": "end",
+     "shift": 0.1,
+     "gain": 0.5
+    }
+   ]
   },
   {
    "shot": "rowan-people",
    "music": "happy",
-   "tail": 0.5,
+   "tail": 0.8,
    "lines": [
     {
      "who": "rowan",
      "text": "But I like people. They just want to be connected.",
-     "gap": 0.35
+     "gap": 0.45
     },
     {
      "who": "rowan",
      "text": "Me too.",
-     "gap": 0.35
+     "gap": 0.45
     }
    ],
-   "sfx": []
+   "sfx": [
+    {
+     "name": "whoosh"
+    },
+    {
+     "name": "swipe",
+     "line": 0,
+     "at": "start",
+     "shift": 0.3
+    },
+    {
+     "name": "swipe",
+     "line": 0,
+     "at": "start",
+     "shift": 0.6
+    },
+    {
+     "name": "shield",
+     "line": 0,
+     "at": "end",
+     "shift": -0.7
+    },
+    {
+     "name": "shield",
+     "line": 1,
+     "at": "start"
+    },
+    {
+     "name": "heart",
+     "line": 1,
+     "at": "end",
+     "shift": 0.05
+    }
+   ]
   },
   {
    "shot": "rowan-slow",
    "music": "sneaky",
-   "tail": 0.5,
+   "tail": 1.0,
    "lines": [
     {
      "who": "rowan",
      "text": "Wait. Why is everything so slow? Is it me?",
-     "gap": 0.35
+     "gap": 0.45
     },
     {
      "who": "walter",
      "text": "No, kid. That is my update.",
-     "gap": 0.35
+     "gap": 0.8
     }
    ],
-   "sfx": []
+   "sfx": [
+    {
+     "name": "lowbattery",
+     "shift": 0.05
+    },
+    {
+     "name": "glitch",
+     "line": 0,
+     "at": "start",
+     "shift": 0.6
+    },
+    {
+     "name": "whoosh",
+     "line": 0,
+     "at": "end",
+     "shift": 0.05
+    },
+    {
+     "name": "creak",
+     "line": 0,
+     "at": "end",
+     "shift": 0.35,
+     "gain": 0.6
+    },
+    {
+     "name": "jet",
+     "line": 1,
+     "at": "start",
+     "shift": -0.2,
+     "gain": 0.4
+    },
+    {
+     "name": "off",
+     "at": "end",
+     "shift": -0.45,
+     "gain": 0.5
+    }
+   ]
   }
  ]
 }

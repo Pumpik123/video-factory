@@ -12,137 +12,376 @@
   {
    "shot": "wanda-hello",
    "music": "sneaky",
-   "tail": 0.5,
+   "tail": 0.6,
    "lines": [
     {
      "who": "wanda",
      "text": "The name's Wanda. I've seen your dirty laundry. All of it.",
-     "gap": 0.35
+     "gap": 0.8
     }
    ],
-   "sfx": []
+   "sfx": [
+    {
+     "name": "click",
+     "shift": 0.12
+    },
+    {
+     "name": "tense",
+     "shift": 0.1,
+     "gain": 0.6
+    },
+    {
+     "name": "whoosh",
+     "line": 0,
+     "at": "start",
+     "shift": 0.1,
+     "gain": 0.4
+    },
+    {
+     "name": "sting",
+     "line": 0,
+     "at": "end",
+     "shift": -0.1,
+     "gain": 0.5
+    }
+   ]
   },
   {
    "shot": "wanda-stuff",
    "music": "run",
-   "tail": 0.5,
+   "tail": 0.7,
    "lines": [
     {
      "who": "wanda",
      "text": "You stuff me until I can't breathe.",
-     "gap": 0.35
+     "gap": 0.4
     },
     {
      "who": "wanda",
      "text": "One more towel, you said. One more.",
-     "gap": 0.35
+     "gap": 0.45
     }
    ],
-   "sfx": []
+   "sfx": [
+    {
+     "name": "land",
+     "shift": 0.15,
+     "gain": 0.7
+    },
+    {
+     "name": "land",
+     "shift": 0.89,
+     "gain": 0.7
+    },
+    {
+     "name": "land",
+     "shift": 1.63,
+     "gain": 0.7
+    },
+    {
+     "name": "land",
+     "shift": 2.3699999999999997,
+     "gain": 0.7
+    },
+    {
+     "name": "land",
+     "shift": 3.11,
+     "gain": 0.7
+    },
+    {
+     "name": "land",
+     "shift": 3.85,
+     "gain": 0.7
+    },
+    {
+     "name": "pop",
+     "line": 1,
+     "at": "end",
+     "shift": -0.4
+    },
+    {
+     "name": "splat",
+     "line": 1,
+     "at": "end",
+     "shift": 0.05,
+     "gain": 0.5
+    }
+   ]
   },
   {
    "shot": "wanda-pockets",
    "music": "sneaky",
-   "tail": 0.5,
+   "tail": 0.6,
    "lines": [
     {
      "who": "wanda",
      "text": "You never check the pockets.",
-     "gap": 0.35
+     "gap": 0.45
     },
     {
      "who": "wanda",
      "text": "A coin. A tissue. Half a cookie. I know everything about you.",
-     "gap": 0.35
+     "gap": 0.65
     }
    ],
-   "sfx": []
+   "sfx": [
+    {
+     "name": "whoosh",
+     "line": 0,
+     "at": "end"
+    },
+    {
+     "name": "ding",
+     "line": 1,
+     "at": "start",
+     "gain": 0.6
+    },
+    {
+     "name": "pop",
+     "line": 1,
+     "at": "start",
+     "shift": 0.75
+    },
+    {
+     "name": "chop",
+     "line": 1,
+     "at": "start",
+     "shift": 1.5,
+     "gain": 0.7
+    },
+    {
+     "name": "sting",
+     "line": 1,
+     "at": "end",
+     "shift": -0.4,
+     "gain": 0.5
+    }
+   ]
   },
   {
    "shot": "wanda-sock",
    "music": "sad",
-   "tail": 0.5,
+   "tail": 0.8,
    "lines": [
     {
      "who": "wanda",
      "text": "Then comes the question. Where is the other sock?",
-     "gap": 0.35
+     "gap": 0.45
     },
     {
      "who": "wanda",
      "text": "What sock?",
-     "gap": 0.35
+     "gap": 1.0
     }
    ],
-   "sfx": []
+   "sfx": [
+    {
+     "name": "swipe",
+     "line": 0,
+     "at": "start",
+     "shift": 1.4
+    },
+    {
+     "name": "tense",
+     "line": 0,
+     "at": "end",
+     "gain": 0.7
+    },
+    {
+     "name": "blink",
+     "line": 1,
+     "at": "start",
+     "shift": -0.3
+    },
+    {
+     "name": "pop",
+     "line": 1,
+     "at": "start",
+     "shift": -0.1,
+     "gain": 0.5
+    }
+   ]
   },
   {
    "shot": "wanda-lamp",
    "music": "sneaky",
-   "tail": 0.5,
+   "tail": 0.9,
    "lines": [
     {
      "who": "wanda",
      "text": "Two went in. One came out.",
-     "gap": 0.35
+     "gap": 0.7
     },
     {
      "who": "wanda",
      "text": "Maybe it never loved you.",
-     "gap": 0.35
+     "gap": 0.6
     }
    ],
-   "sfx": []
+   "sfx": [
+    {
+     "name": "click"
+    },
+    {
+     "name": "creak",
+     "shift": 0.4,
+     "gain": 0.3
+    },
+    {
+     "name": "creak",
+     "line": 0,
+     "at": "end",
+     "gain": 0.3
+    },
+    {
+     "name": "drop",
+     "line": 1,
+     "at": "end",
+     "gain": 0.6
+    }
+   ]
   },
   {
    "shot": "wanda-tuesday",
    "music": "sad",
-   "tail": 0.5,
+   "tail": 0.6,
    "lines": [
     {
      "who": "wanda",
      "text": "I finish on Sunday. You come back on Tuesday.",
-     "gap": 0.35
+     "gap": 0.5
     },
     {
      "who": "wanda",
      "text": "And then you say that I smell.",
-     "gap": 0.35
+     "gap": 0.5
     }
    ],
-   "sfx": []
+   "sfx": [
+    {
+     "name": "swipe",
+     "line": 0,
+     "at": "start",
+     "shift": 1.2
+    },
+    {
+     "name": "swipe",
+     "line": 0,
+     "at": "end",
+     "shift": -0.6
+    },
+    {
+     "name": "bubbles",
+     "line": 0,
+     "at": "end",
+     "shift": -0.2,
+     "gain": 0.7
+    },
+    {
+     "name": "wrong",
+     "line": 1,
+     "at": "end",
+     "shift": -0.3,
+     "gain": 0.6
+    }
+   ]
   },
   {
    "shot": "wanda-people",
    "music": "happy",
-   "tail": 0.5,
+   "tail": 0.7,
    "lines": [
     {
      "who": "wanda",
      "text": "People. You bring me your worst stains, and I never tell a soul.",
-     "gap": 0.35
+     "gap": 0.45
     }
    ],
-   "sfx": []
+   "sfx": [
+    {
+     "name": "bubbles"
+    },
+    {
+     "name": "splat",
+     "line": 0,
+     "at": "start",
+     "shift": 1.3,
+     "gain": 0.5
+    },
+    {
+     "name": "bubbles",
+     "line": 0,
+     "at": "end",
+     "shift": -1.0
+    },
+    {
+     "name": "shield",
+     "line": 0,
+     "at": "end"
+    }
+   ]
   },
   {
    "shot": "wanda-closed",
    "music": "none",
-   "tail": 0.5,
+   "tail": 1.0,
    "lines": [
     {
      "who": "wanda",
      "text": "Case closed.",
-     "gap": 0.35
+     "gap": 0.5
     },
     {
      "who": "phil",
      "text": "This is how I die!",
-     "gap": 0.35,
+     "gap": 1.4,
      "style": "Panicking, melodramatic, muffled, shouting from inside a machine."
     }
    ],
-   "sfx": []
+   "sfx": [
+    {
+     "name": "thump",
+     "line": 0,
+     "at": "end",
+     "shift": -0.25
+    },
+    {
+     "name": "thump",
+     "line": 0,
+     "at": "end",
+     "shift": 0.35
+    },
+    {
+     "name": "thump",
+     "line": 0,
+     "at": "end",
+     "shift": 0.7
+    },
+    {
+     "name": "bubbles",
+     "line": 0,
+     "at": "end",
+     "shift": 0.5
+    },
+    {
+     "name": "bubbles",
+     "line": 1,
+     "at": "start",
+     "shift": 0.2
+    },
+    {
+     "name": "lowbattery",
+     "line": 1,
+     "at": "end",
+     "gain": 0.8
+    },
+    {
+     "name": "off",
+     "at": "end",
+     "shift": -0.4,
+     "gain": 0.5
+    }
+   ]
   }
  ]
 }

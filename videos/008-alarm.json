@@ -17,121 +17,396 @@
     {
      "who": "bella",
      "text": "Rise and suffer! I'm Bella! It is six in the morning!",
-     "gap": 0.35
+     "gap": 0.6
     }
    ],
-   "sfx": []
+   "sfx": [
+    {
+     "name": "alarm",
+     "shift": 0.2,
+     "gain": 0.9
+    },
+    {
+     "name": "alarm",
+     "line": 0,
+     "at": "end",
+     "shift": -0.35,
+     "gain": 0.7
+    },
+    {
+     "name": "steps",
+     "line": 0,
+     "at": "start",
+     "shift": 0.7,
+     "gain": 0.4
+    },
+    {
+     "name": "pop",
+     "line": 0,
+     "at": "start",
+     "shift": 2.0
+    }
+   ]
   },
   {
    "shot": "bella-promise",
    "music": "happy",
-   "tail": 0.5,
+   "tail": 0.6,
    "lines": [
     {
      "who": "bella",
      "text": "You set me yourself! You said, “Tomorrow, I start running!”",
-     "gap": 0.35
+     "gap": 0.45
     }
    ],
-   "sfx": []
+   "sfx": [
+    {
+     "name": "ratchet",
+     "shift": 0.1
+    },
+    {
+     "name": "ratchet",
+     "line": 0,
+     "at": "start",
+     "shift": 0.5
+    },
+    {
+     "name": "ding",
+     "line": 0,
+     "at": "start",
+     "shift": 1.4,
+     "gain": 0.4
+    },
+    {
+     "name": "steps",
+     "line": 0,
+     "at": "end",
+     "shift": -1.1,
+     "gain": 0.6
+    }
+   ]
   },
   {
    "shot": "bella-slap",
    "music": "sneaky",
-   "tail": 0.5,
+   "tail": 0.8,
    "lines": [
     {
      "who": "bella",
      "text": "And then you hit me! In the face! Every single day!",
-     "gap": 0.35
+     "gap": 0.45
     }
    ],
-   "sfx": []
+   "sfx": [
+    {
+     "name": "whoosh",
+     "line": 0,
+     "at": "start",
+     "shift": -0.1,
+     "gain": 0.6
+    },
+    {
+     "name": "thump",
+     "line": 0,
+     "at": "start",
+     "shift": 0.18
+    },
+    {
+     "name": "thump",
+     "line": 0,
+     "at": "start",
+     "shift": 1.15
+    },
+    {
+     "name": "thump",
+     "line": 0,
+     "at": "end",
+     "shift": -1.0
+    },
+    {
+     "name": "thump",
+     "line": 0,
+     "at": "end",
+     "shift": -0.5
+    },
+    {
+     "name": "thump",
+     "line": 0,
+     "at": "end",
+     "shift": -0.1
+    },
+    {
+     "name": "ding",
+     "line": 0,
+     "at": "end",
+     "gain": 0.6
+    }
+   ]
   },
   {
    "shot": "bella-snooze",
    "music": "run",
-   "tail": 0.5,
+   "tail": 0.6,
    "lines": [
     {
      "who": "bella",
      "text": "Snooze! Nine more minutes! Snooze! Nine more minutes!",
-     "gap": 0.35
+     "gap": 0.45
     },
     {
      "who": "bella",
      "text": "That is not sleep, soldier! That is sleep in slices!",
-     "gap": 0.35
+     "gap": 0.6
     }
    ],
-   "sfx": []
+   "sfx": [
+    {
+     "name": "alarm",
+     "gain": 0.5
+    },
+    {
+     "name": "click",
+     "line": 0,
+     "at": "start",
+     "shift": 0.05
+    },
+    {
+     "name": "off",
+     "line": 0,
+     "at": "start",
+     "shift": 0.1,
+     "gain": 0.6
+    },
+    {
+     "name": "click",
+     "line": 0,
+     "at": "end",
+     "shift": -1.2
+    },
+    {
+     "name": "off",
+     "line": 0,
+     "at": "end",
+     "shift": -1.15,
+     "gain": 0.6
+    },
+    {
+     "name": "whoosh",
+     "line": 0,
+     "at": "end",
+     "shift": 0.05
+    },
+    {
+     "name": "chop",
+     "line": 1,
+     "at": "end",
+     "shift": -1.4
+    },
+    {
+     "name": "chop",
+     "line": 1,
+     "at": "end",
+     "shift": -1.0499999999999998
+    },
+    {
+     "name": "chop",
+     "line": 1,
+     "at": "end",
+     "shift": -0.7
+    },
+    {
+     "name": "chop",
+     "line": 1,
+     "at": "end",
+     "shift": -0.3500000000000001
+    },
+    {
+     "name": "chop",
+     "line": 1,
+     "at": "end"
+    }
+   ]
   },
   {
    "shot": "bella-phone",
    "music": "sad",
-   "tail": 0.5,
+   "tail": 0.75,
    "lines": [
     {
      "who": "bella",
      "text": "Then you gave my job to a phone!",
-     "gap": 0.35
+     "gap": 0.4
     },
     {
      "who": "bella",
      "text": "He dies every night!",
-     "gap": 0.35
+     "gap": 0.5
     }
    ],
-   "sfx": []
+   "sfx": [
+    {
+     "name": "whoosh",
+     "line": 0,
+     "at": "end",
+     "shift": -1.0
+    },
+    {
+     "name": "power",
+     "line": 0,
+     "at": "end",
+     "shift": -0.7,
+     "gain": 0.6
+    },
+    {
+     "name": "lowbattery",
+     "line": 1,
+     "at": "start",
+     "shift": 0.1
+    },
+    {
+     "name": "land",
+     "line": 1,
+     "at": "end",
+     "shift": 0.05
+    }
+   ]
   },
   {
    "shot": "bella-far",
    "music": "happy",
-   "tail": 0.5,
+   "tail": 0.6,
    "lines": [
     {
      "who": "bella",
      "text": "So now I stand across the room! You have to walk to me! Ha!",
-     "gap": 0.35
+     "gap": 0.55
     }
    ],
-   "sfx": []
+   "sfx": [
+    {
+     "name": "whoosh"
+    },
+    {
+     "name": "steps",
+     "line": 0,
+     "at": "start",
+     "shift": 1.6,
+     "gain": 0.6
+    },
+    {
+     "name": "alarm",
+     "line": 0,
+     "at": "end",
+     "shift": -0.2,
+     "gain": 0.5
+    }
+   ]
   },
   {
    "shot": "bella-people",
    "music": "happy",
-   "tail": 0.5,
+   "tail": 0.8,
    "lines": [
     {
      "who": "bella",
      "text": "People! You are lazy, loud, and late!",
-     "gap": 0.35
+     "gap": 0.4
     },
     {
      "who": "bella",
      "text": "And I believe in every one of you!",
-     "gap": 0.35
+     "gap": 0.55
     }
    ],
-   "sfx": []
+   "sfx": [
+    {
+     "name": "pop",
+     "line": 0,
+     "at": "start",
+     "shift": 0.9
+    },
+    {
+     "name": "pop",
+     "line": 0,
+     "at": "start",
+     "shift": 1.4
+    },
+    {
+     "name": "pop",
+     "line": 0,
+     "at": "end",
+     "shift": -0.3
+    },
+    {
+     "name": "fanfare",
+     "line": 1,
+     "at": "start",
+     "gain": 0.8
+    },
+    {
+     "name": "shield",
+     "line": 1,
+     "at": "end",
+     "shift": -0.3,
+     "gain": 0.8
+    }
+   ]
   },
   {
    "shot": "bella-socks",
    "music": "sneaky",
-   "tail": 0.5,
+   "tail": 1.0,
    "lines": [
     {
      "who": "bella",
      "text": "Now put on your socks! Wait! Where is the other one?",
-     "gap": 0.35
+     "gap": 0.4
     },
     {
      "who": "wanda",
      "text": "What sock?",
-     "gap": 0.35
+     "gap": 1.1
     }
    ],
-   "sfx": []
+   "sfx": [
+    {
+     "name": "jump",
+     "line": 0,
+     "at": "start",
+     "gain": 0.5
+    },
+    {
+     "name": "scratch",
+     "line": 0,
+     "at": "start",
+     "shift": 1.6,
+     "gain": 0.7
+    },
+    {
+     "name": "hum",
+     "line": 0,
+     "at": "end",
+     "shift": 0.15
+    },
+    {
+     "name": "tense",
+     "line": 0,
+     "at": "end",
+     "shift": 0.4
+    },
+    {
+     "name": "blink",
+     "line": 1,
+     "at": "start",
+     "shift": -0.45
+    },
+    {
+     "name": "off",
+     "at": "end",
+     "shift": -0.45,
+     "gain": 0.5
+    }
+   ]
   }
  ]
 }

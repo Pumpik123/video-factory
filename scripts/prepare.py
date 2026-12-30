@@ -21,7 +21,15 @@ VOICES = BUILD / "piper"
 ALLOWED = {
     "format": {"vertical", "horizontal", "square"},
     "theme": {"space", "home"},
-    "shot": {"dying", "flashback", "charge", "sprint", "lecture", "toaster", "pillow", "dark"},
+    "shot": {"dying", "flashback", "charge", "sprint", "lecture", "toaster", "pillow", "dark",
+             *(f"{hero}-{name}" for hero, names in {
+                 "tony": "hello dial stare fork crumbs people morning said",
+                 "mike": "hello show done lava stir second soup people wifi",
+                 "rowan": "hello freeze cabinet restart alive thanks people slow",
+                 "walter": "hello fan tabs crumbs update blanket photos people night",
+                 "bella": "hello promise slap snooze phone far people socks",
+                 "wanda": "hello stuff pockets sock lamp tuesday people closed",
+             }.items() for name in names.split())},
     "engine": {"auto", "edge", "piper", "qwen", "none"},
     "background": {"planet", "clouds", "ocean", "stars"},
     "planet": {"jupiter", "saturn", "earth", "mars", "moon", "neptune", "sun"},
