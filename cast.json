@@ -12,7 +12,7 @@
   },
   "tony": {
     "title": "Tony, тостер",
-    "voice": { "design": "American man, about 50, raspy gravelly hoarse voice, blunt and stubborn, short clipped phrases, New York attitude, offended and very sure of himself." },
+    "voice": { "design": "American man, about 50, raspy gravelly hoarse voice, blunt and stubborn, short clipped phrases, New York attitude, offended and very sure of himself.", "pitch": 0.86 },
     "sample": "I said what I said. Bread goes down, toast comes up. That's science. Don't check it."
   },
   "rowan": {
@@ -32,7 +32,7 @@
   },
   "mike": {
     "title": "Mike, микроволновка",
-    "voice": { "design": "American man, about 35, medium pitch, slick TV commercial announcer, boastful, impatient, punchy, big fake smile in the voice." },
+    "voice": { "design": "American man, about 35, medium pitch, slick TV commercial announcer, boastful, impatient, punchy, big fake smile in the voice.", "pitch": 0.82 },
     "sample": "Done! Mostly. Hot on the outside, frozen in the middle! Only thirty seconds, folks!"
   },
   "walter": {

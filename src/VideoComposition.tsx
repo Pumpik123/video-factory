@@ -1,7 +1,8 @@
 import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {Captions} from './Captions';
 import {SpaceScene} from './space/SpaceScene';
-import type {Video} from './types';
+import {HomeSceneView} from './home/HomeSceneView';
+import type {AnyVideo, HomeVideo, Video} from './types';
 
 /** Короткая вспышка на стыке сцен, чтобы склейка не была резкой. */
 const Flash = () => {
@@ -9,7 +10,7 @@ const Flash = () => {
   return <AbsoluteFill style={{background: '#fff3dc', opacity}} />;
 };
 
-export const VideoComposition = ({video}: {video: Video}) => {
+const SpaceVideo = ({video}: {video: Video}) => {
   let from = 0;
   return (
     <AbsoluteFill style={{background: '#050716'}}>
@@ -33,3 +34,29 @@ export const VideoComposition = ({video}: {video: Video}) => {
     </AbsoluteFill>
   );
 };
+
+/** Мультсериал про вещи: у каждой реплики свой звук. */
+const HomeEpisode = ({video}: {video: HomeVideo}) => {
+  let from = 0;
+  return (
+    <AbsoluteFill style={{background: '#04040f'}}>
+      {video.scenes.map((scene, i) => {
+        const start = from;
+        from += scene.frames;
+        return (
+          <Sequence key={i} from={start} durationInFrames={scene.frames}>
+            <HomeSceneView scene={scene} faces={video.faces ?? []} />
+            <Captions words={scene.words} />
+            {scene.lines.map((line, k) => line.audio && (
+              <Sequence key={k} from={Math.round(line.start * video.fps)}><Audio src={staticFile(line.audio)} /></Sequence>
+            ))}
+          </Sequence>
+        );
+      })}
+      {video.musicFile && <Audio src={staticFile(video.musicFile)} />}
+    </AbsoluteFill>
+  );
+};
+
+export const VideoComposition = ({video}: {video: AnyVideo}) =>
+  video.theme === 'home' ? <HomeEpisode video={video} /> : <SpaceVideo video={video} />;

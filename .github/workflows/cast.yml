@@ -1,9 +1,6 @@
 name: Голоса героев
 
 on:
-  push:
-    branches: ["claude/**"]
-    paths: ["cast.json"]
   workflow_dispatch:
 
 concurrency:
