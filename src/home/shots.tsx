@@ -2,6 +2,7 @@ import type {ReactNode} from 'react';
 import {Easing, random} from 'remotion';
 import type {HomeScene, Shot} from '../types';
 import {Box, Decal, Phone, Toaster, Tube, type Arm} from './Hero';
+import {PhoneHand} from './OwnerHand';
 import {Battery, Bedroom, Bolts, Kitchen} from './rooms';
 import {drawFace} from './faces';
 import {clamp, faceAt, go, keys, mix, mix3, pop, ring, type V3} from './motion';
@@ -88,7 +89,6 @@ const flashback = ({scene, t, fps, end}: Context): Staged => {
   const punch = go(t, no.start - 0.08, no.start + 0.06) * (1 - go(t, more.start - 0.2, more.start + 0.1));
   const count = Math.round(keys(t, [[forty.start - 0.1, 1], [forty.start + 0.75, 40]]));
   const sky = ['#8fdcff', '#ffb26b', '#e0608a', '#241b56'], s = Math.min(2.999, hour * 3), at = Math.floor(s);
-  const skin = '#f0b48c';
   return {
     sky: sky[at], ambient: ['#ffe8d0', 1.45], sun: ['#ffe0b0', 2.2, [mix(-6, 6, hour), 7, 6]], fill: ['#ff9f6b', 1.5, [4, 1, 5]],
     camera: [Math.sin(t * 0.9) * 0.7, 1.7 + Math.sin(t * 1.3) * 0.12, mix(9.4, 6.1, punch) - go(t, forty.start, end) * 1.2], look: [0, mix(1.15, 1.35, punch), 0], roll: mix(Math.sin(t * 1.1) * 0.03, -0.07, punch) + ring(t, forty.start + 0.75) * 0.03,
@@ -108,10 +108,7 @@ const flashback = ({scene, t, fps, end}: Context): Staged => {
         {/* рука хозяина */}
         <group position={[0, -0.05 + flick * 0.03, 0]} rotation={[-0.1 + flick * 0.03, Math.sin(t * 0.8) * 0.12, -0.05]}>
           <Phone face={face} screen={{percent, feed, faceY: 480, faceScale: 0.8}} limbs={{}} glow={0.5} />
-          <Tube points={[[1.9, -3.6, -0.6], [1.3, -1.4, -0.65], [0.5, 0.5, -0.6]]} radius={0.62} color={skin} />
-          <Tube points={[[2.3, -4.6, -0.7], [1.55, -2, -0.68]]} radius={0.82} color="#7a5cff" />
-          {[0.55, 1.05, 1.55].map((y, i) => <Tube key={y} points={[[-0.3, y - 0.5, -0.45], [-0.95, y - 0.1, -0.2], [-0.86, y, 0.2], [-0.66, y + 0.02, 0.27]]} radius={0.17 - i * 0.012} color={skin} round />)}
-          <Tube points={[[1.1, -0.9, -0.3], [1.15, 0, 0.35], [mix(0.75, 0.5, flick), mix(0.45, 1.05, flick), 0.5]]} radius={0.2} color={skin} round />
+          <PhoneHand swipe={flick} />
         </group>
         {t > forty.start - 0.1 && <Sign at={[0.32, 3.55, 0.5]} text={`VIDEO ${count}`} color="#e0315c" w={2.7} size={pop(t, forty.start - 0.1) * (0.8 + Math.max(0, ring(t, forty.start + 0.75, 14, 5)) * 0.3)} turn={0.08 + Math.sin(t * 8) * 0.03} />}
       </>
