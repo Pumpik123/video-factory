@@ -1,0 +1,57 @@
+name: Образцы голосов
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: voices-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {set: edge, packages: edge-tts==7.4.3}
+          - {set: light, packages: piper-tts==1.9.3 silero==0.5.5 silero-stress==1.5 soundfile}
+          - {set: qwen-ready, packages: qwen-tts==0.1.1 soundfile}
+          - {set: qwen-design, packages: qwen-tts==0.1.1 soundfile}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q imageio-ffmpeg==0.8.2 ${{ matrix.packages }}
+      - run: python scripts/voice_samples.py ${{ matrix.set }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: voices-${{ matrix.set }}
+          path: samples/*.mp3
+
+  publish:
+    needs: record
+    if: always() && needs.record.result != 'skipped' && needs.record.result != 'cancelled'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: samples
+          merge-multiple: true
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view voice-samples >/dev/null 2>&1 || gh release create voice-samples --prerelease --title "Образцы голосов" --notes "Одна фраза разными бесплатными голосами."
+          gh release upload voice-samples samples/*.mp3 --clobber

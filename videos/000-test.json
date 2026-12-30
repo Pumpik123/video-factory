@@ -1,0 +1,28 @@
+{
+  "title": "Что будет, если упасть в Юпитер?",
+  "format": "vertical",
+  "fps": 30,
+  "theme": "space",
+  "voice": { "engine": "piper", "name": "ru-RU-DmitryNeural", "speed": 0.88 },
+  "music": true,
+  "scenes": [
+    {
+      "text": "Что будет, если упасть в Юпитер?",
+      "background": { "type": "planet", "planet": "jupiter", "moons": 2, "asteroids": 14 },
+      "camera": "push",
+      "character": { "type": "astronaut", "pose": "wave", "face": "happy" }
+    },
+    {
+      "text": "Твёрдой земли там нет. Только газ и вечные бури.",
+      "background": { "type": "planet", "planet": "jupiter", "size": 1.7, "asteroids": 6 },
+      "camera": "orbit",
+      "character": { "type": "astronaut", "pose": "float", "face": "surprised" }
+    },
+    {
+      "text": "Ты будешь падать, пока тебя не раздавит давление!",
+      "background": { "type": "clouds", "planet": "jupiter", "lightning": true },
+      "camera": "shake",
+      "character": { "type": "astronaut", "pose": "fall", "face": "scared" }
+    }
+  ]
+}

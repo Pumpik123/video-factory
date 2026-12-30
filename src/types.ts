@@ -1,0 +1,38 @@
+export type Planet = 'jupiter' | 'saturn' | 'earth' | 'mars' | 'moon' | 'neptune' | 'sun';
+export type Word = {text: string; start: number; end: number};
+export type Background = {
+  type: 'planet' | 'clouds' | 'ocean' | 'stars';
+  planet: Planet;
+  size?: number;
+  moons?: number;
+  asteroids?: number;
+  lightning?: boolean;
+  depth?: number;
+  probe?: boolean;
+};
+export type Camera = 'push' | 'pull' | 'orbit' | 'rise' | 'shake' | 'still';
+export type Character = {
+  type: 'astronaut' | 'rocket' | 'satellite' | 'probe';
+  pose: 'float' | 'wave' | 'fall' | 'squash';
+  face: 'happy' | 'surprised' | 'scared';
+  color?: string;
+  fire?: boolean;
+  scale?: number;
+};
+export type Scene = {
+  text: string;
+  background: Background;
+  camera: Camera;
+  character?: Character;
+  audio?: string;
+  words: Word[];
+  frames: number;
+};
+export type Video = {
+  title: string;
+  format: 'vertical' | 'horizontal' | 'square';
+  fps: number;
+  voiceDelay: number;
+  musicFile?: string;
+  scenes: Scene[];
+};
