@@ -218,7 +218,7 @@ const fourteen = ({scene, t, fps, end}: Context): Staged => {
           <Fridge face={face} tone={NIGHT_TONE} door={door} inside={<Food t={t} />} left={REST.left}
             right={arm(REST.right, {to: [1.0 + Math.sin(t * 10) * 0.05, 2.5 + Math.sin(t * 10) * 0.1, 1.9], bend: [0.6, -0.25, 0], hand: 'point', turn: 0.15}, accuse)} />
         </group>
-        {t < SHUT + 0.5 && <OwnerHand from={[4.6 + leave * 2, 2.1, 4.4]} to={[edge[0] + 0.45 + leave * 3, edge[1] - 0.2, edge[2] + 0.25]} />}
+        {t < SHUT + 0.5 && <OwnerHand from={[4.6 + leave * 2, 2.1, 4.4]} to={[edge[0] + 0.45 + leave * 3, edge[1] - 0.2, edge[2] + 0.6]} />}
         {t > you.start + 0.5 && <Sign at={[0.5, 5.12 + show * 0.25, 0.9]} text="×14" color="#e0315c" w={1.5} size={pop(t, you.start + 0.55) * (1 + ring(t, you.start + 0.9, 16, 5) * 0.25)} turn={-0.09} />}
       </>
     ),
@@ -263,13 +263,13 @@ const rounds = ({scene, t, fps, end}: Context): Staged => {
   const from = [0, cut2, cut3][n], T = t - from;
   const behind = eleven.start + (eleven.end - eleven.start) * 0.58; // «and looked behind it»
   const shut = [nine.end + 0.1, ten.end + 0.05, end + 9][n];
-  const door = [1.0, 1.25, 2.35][n] * outer(t, from + 0.15, from + 0.45) * (1 - go(t, shut - 0.2, shut, Easing.in(Easing.quad)));
+  const door = [1.0, 1.05, 2.35][n] * outer(t, from + 0.15, from + 0.45) * (1 - go(t, shut - 0.2, shut, Easing.in(Easing.quad)));
   const mood = ([['calm', 'sarcasm'], ['tired', 'anger'], ['surprise', 'hurt']] as const)[n];
   const face = faceAt(scene, 'frida', t, fps, [[from, mood[0]], [from + 0.6, mood[1]]], {look: n < 2 ? [0.9, 0.1] : undefined});
   const lift = go(t, eleven.start + 0.75, eleven.start + 1.15), poke = go(t, behind - 0.1, behind + 0.25);
-  const lemonAt: V3 = [mix(-0.35, -0.5, lift), 2.76 + lift * 0.42, 0.35 + lift * 0.5];
+  const lemonAt: V3 = [mix(-0.35, -0.2, lift), 2.76 + lift * 0.42, 0.35 + lift * 0.5];
   const cam = ([[-2.6, 3.4, 9.6], [-3.6, 1.5, 8.4], [mix(1.5, 0.7, go(T, 0.4, 1.4)), mix(4, 3.6, go(T, 0.4, 1.4)), mix(8.4, 5.6, go(T, 0.4, 1.4))]] as V3[])[n];
-  const look = ([[-0.5, 2.7, 0.5], [-0.6, 3.1, 0.5], [-0.12, mix(3, 3.12, go(T, 0.4, 1.4)), 0.4]] as V3[])[n];
+  const look = ([[-0.5, 2.7, 0.5], [-0.28, 3.1, 0.5], [-0.12, mix(3, 3.12, go(T, 0.4, 1.4)), 0.4]] as V3[])[n];
   const reach = outer(t, from, from + 0.25) * (1 - go(t, shut, shut + 0.3));
   return {
     ...MOON, fill: ['#ffb070', 1, [-4, 5, 5]], camera: [cam[0] + T * 0.15, cam[1], cam[2] - T * 0.12], look, roll: [0.03, -0.08, 0][n] + ring(t, shut, 26, 7) * 0.03,
@@ -277,14 +277,14 @@ const rounds = ({scene, t, fps, end}: Context): Staged => {
       <>
         <Galley hour={9 + n + 0.02} />
         <group rotation={[0, 0, ring(t, shut, 26, 7) * 0.03]}>
-          <Fridge face={face} tone={NIGHT_TONE} door={door} inside={<Food t={t} soup={n === 2 ? 0.6 : 0} lemonAt={lemonAt} lemon={n === 2 && lift > 0.3 ? 'shock' : 'sad'} />} left={REST.left}
+          <Fridge face={face} tone={NIGHT_TONE} door={door} light={n === 2 ? 0.22 : 1} inside={<Food t={t} soup={n === 2 ? 0.6 : 0} lemonAt={lemonAt} lemon={n === 2 && lift > 0.3 ? 'shock' : 'sad'} />} left={REST.left}
             right={n === 1 ? {to: [1.25, 1.75, 0.9], bend: [0.75, 0, 0], hand: 'fist'} : REST.right} />
         </group>
-        {n < 2 && <OwnerHand from={[3.9, 1.2, 4]} to={mix3([3.4, 1.8, 3.2], [-1.2 + 2.2 * Math.cos(door), 2.9, 1.3 + 2.2 * Math.sin(door)], reach)} grip={1} />}
+        {n < 2 && <OwnerHand from={[3.9, 1.2, 4]} to={mix3([3.4, 1.8, 3.2], [-1.2 + 2.2 * Math.cos(door), 2.9, 1.5 + n * 0.08 + 2.2 * Math.sin(door)], reach)} grip={1} />}
         {n === 2 && <>
-          <OwnerHand from={[-2.6, 1.6, 4.2]} to={[mix(-1.9, lemonAt[0] - 0.42, outer(t, eleven.start + 0.35, eleven.start + 0.75)), lemonAt[1] + 0.12 + (1 - lift) * 0.2, lemonAt[2] + 0.35]} grip={lift * 0.8} size={0.62} />
+          <OwnerHand from={[-2.6, 1.6, 4.2]} to={[mix(-1.9, lemonAt[0] - mix(0.68, 0.36, lift), outer(t, eleven.start + 0.35, eleven.start + 0.75)), lemonAt[1] + 0.12 + (1 - lift) * 0.2, lemonAt[2] + 0.55]} grip={lift * 0.8} size={0.62} />
           {poke > 0 && <OwnerHand from={[3, 1.9, 4]} to={[mix(1.8, 0.62, poke) + Math.sin(t * 13) * 0.06 * poke, 3.2, 0.75]} point size={0.6} />}
-          {t > behind + 0.3 && <Sign at={[0.1, 4.05, 1.3]} text="?" color="#7a5cff" w={0.8} size={pop(t, behind + 0.35) * 0.6} turn={0.12} />}
+          {t > behind + 0.3 && <Sign at={[0.27, 4.02, 1.3]} text="?" color="#7a5cff" w={0.8} size={pop(t, behind + 0.35) * 0.46} turn={0.12} />}
         </>}
       </>
     ),
@@ -331,7 +331,7 @@ const magnets = ({scene, t, fps}: Context): Staged => {
             })} />
         </group>
         {t > stick(0) - 0.3 && busy && <OwnerHand from={[4.2, 0.6, 4.6]} to={[target.at[0] + 0.75 + (1 - near) * 0.5, LIFT + DOOR_Y + DOOR_H / 2 + target.at[1] - 0.25, 1.45 + (1 - near) * 0.7]} point size={0.85} />}
-        {t > slam.start - 0.35 && t < HIT + 0.5 && <OwnerHand from={[4.4, 1.5, 5]} to={[mix(-1.2 + 2.2 * Math.cos(open * 1.1), 3.6, go(t, HIT + 0.05, HIT + 0.45)) + 0.35, 3.1, 1.4 + 2.2 * Math.sin(open * 1.1)]} size={0.95} />}
+        {t > slam.start - 0.35 && t < HIT + 0.5 && <OwnerHand from={[4.4, 1.5, 5]} to={[mix(-1.2 + 2.2 * Math.cos(open * 1.1), 3.6, go(t, HIT + 0.05, HIT + 0.45)) + 0.35, 3.1, 1.75 + 2.2 * Math.sin(open * 1.1)]} size={0.95} />}
         {/* гудение */}
         {hum > 0 && [-1, 1].map((s) => [0, 1, 2].map((i) => { const life = (t * 1.5 + i / 3) % 1; return <mesh key={`${s}${i}`} position={[s * (1.35 + life * 0.75), 2.7, 0.9]} rotation={[0, 0, s > 0 ? -0.7 : Math.PI - 0.7]} scale={0.5 + life * 0.75}><torusGeometry args={[0.6, 0.045, 8, 24, 1.4]} /><meshBasicMaterial color="#4a86e8" transparent opacity={hum * (1 - life)} /></mesh>; }))}
       </>
@@ -470,7 +470,7 @@ const fifteen = ({scene, t, fps}: Context): Staged => {
   const face = faceAt(scene, 'frida', t, fps, [[0, 'tired'], [dont.start - 0.15, 'anger'], [saw.start - 0.2, 'special'], [saw.end + 0.2, 'sarcasm'], [GRAB, 'surprise'], [num.start - 0.1, 'special'], [DING + 0.1, 'calm'], [mike.start + 0.5, 'tired'], [mike.end, 'special']],
     {blink: t < dont.start - 0.12 ? 1 : 0, look: t > dont.start - 0.12 && t < GRAB ? [1, 0.25] : t > DING ? [-1.1, 0] : undefined});
   const hand: V3 = [mix(x, 1.35, dash), 2.55 + (t < dont.start ? Math.abs(Math.sin(t * 9)) * 0.1 : 0), 1.65];
-  const held: V3 = [-1.2 + 2.2 * Math.cos(door), 2.6, 1.35 + 2.2 * Math.sin(door)];
+  const held: V3 = [-1.2 + 2.2 * Math.cos(door), 2.6, 1.47 + 2.2 * Math.sin(door)];
   return {
     ...MOON, ambient: ['#7a80f5', mix(0.55, 0.85, wide)], fill: glow > 0 ? ['#ffc21f', 1 + glow * 7, [-3.6, 3.4, 3]] : ['#7ad7ff', 0.6 + wide, [-3, 4, 5]],
     camera: [mix(0.9, -1.7, wide), mix(3.1, 2.9, wide), mix(10.4 - creep * 1.2, 9.8, wide)], look: [mix(0.4, -0.2, wide), 2.75, 0.2], roll: mix(-0.04, 0.03, wide) + ring(t, GRAB + 0.2, 26, 6) * 0.03,
