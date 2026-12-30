@@ -273,13 +273,13 @@ const rounds = ({scene, t, fps, end}: Context): Staged => {
   const from = [0, cut2, cut3][n], T = t - from;
   const behind = eleven.start + (eleven.end - eleven.start) * 0.58; // «and looked behind it»
   const shut = [nine.end + 0.1, ten.end + 0.05, end + 9][n];
-  const door = [1.0, 1.25, 1.75][n] * outer(t, from + 0.15, from + 0.45) * (1 - go(t, shut - 0.2, shut, Easing.in(Easing.quad)));
+  const door = [1.0, 1.25, 2.35][n] * outer(t, from + 0.15, from + 0.45) * (1 - go(t, shut - 0.2, shut, Easing.in(Easing.quad)));
   const mood = ([['calm', 'sarcasm'], ['tired', 'anger'], ['surprise', 'hurt']] as const)[n];
   const face = faceAt(scene, 'frida', t, fps, [[from, mood[0]], [from + 0.6, mood[1]]], {look: n < 2 ? [0.9, 0.1] : undefined});
   const lift = go(t, eleven.start + 0.75, eleven.start + 1.15), poke = go(t, behind - 0.1, behind + 0.25);
-  const lemonAt: V3 = [mix(-0.35, -0.62, lift), 2.76 + lift * 0.42, 0.35 + lift * 0.5];
+  const lemonAt: V3 = [mix(-0.35, -0.5, lift), 2.76 + lift * 0.42, 0.35 + lift * 0.5];
   const cam = ([[-2.6, 3.4, 9.6], [-3.6, 1.5, 8.4], [mix(1.5, 0.7, go(T, 0.4, 1.4)), mix(4, 3.6, go(T, 0.4, 1.4)), mix(8.4, 5.6, go(T, 0.4, 1.4))]] as V3[])[n];
-  const look = ([[-0.5, 2.7, 0.5], [-0.6, 3.1, 0.5], [-0.42, mix(3, 3.12, go(T, 0.4, 1.4)), 0.4]] as V3[])[n];
+  const look = ([[-0.5, 2.7, 0.5], [-0.6, 3.1, 0.5], [-0.12, mix(3, 3.12, go(T, 0.4, 1.4)), 0.4]] as V3[])[n];
   const reach = outer(t, from, from + 0.25) * (1 - go(t, shut, shut + 0.3));
   return {
     ...MOON, fill: ['#ffb070', 1, [-4, 5, 5]], camera: [cam[0] + T * 0.15, cam[1], cam[2] - T * 0.12], look, roll: [0.03, -0.08, 0][n] + ring(t, shut, 26, 7) * 0.03,
@@ -293,7 +293,7 @@ const rounds = ({scene, t, fps, end}: Context): Staged => {
         {n < 2 && <OwnerHand from={[3.9, 1.2, 4]} to={mix3([3.4, 1.8, 3.2], [-1.2 + 2.2 * Math.cos(door), 2.9, 1.3 + 2.2 * Math.sin(door)], reach)} grip={1} />}
         {n === 2 && <>
           <OwnerHand from={[-2.6, 1.6, 4.2]} to={[mix(-1.9, lemonAt[0] - 0.42, outer(t, eleven.start + 0.35, eleven.start + 0.75)), lemonAt[1] + 0.12 + (1 - lift) * 0.2, lemonAt[2] + 0.35]} grip={lift * 0.8} size={0.62} />
-          {poke > 0 && <OwnerHand from={[3, 1.9, 4]} to={[mix(1.8, 0.35, poke) + Math.sin(t * 13) * 0.06 * poke, 3.2, 0.75]} point size={0.6} />}
+          {poke > 0 && <OwnerHand from={[3, 1.9, 4]} to={[mix(1.8, 0.62, poke) + Math.sin(t * 13) * 0.06 * poke, 3.2, 0.75]} point size={0.6} />}
           {t > behind + 0.3 && <Sign at={[0.1, 4.05, 1.3]} text="?" color="#7a5cff" w={0.8} size={pop(t, behind + 0.35) * 0.6} turn={0.12} />}
         </>}
       </>
