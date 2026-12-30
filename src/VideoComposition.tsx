@@ -19,7 +19,7 @@ export const VideoComposition = ({video}: {video: Video}) => {
         return (
           <Sequence key={i} from={start} durationInFrames={scene.frames}>
             <SpaceScene scene={scene} seed={i + 1} />
-            {i > 0 && <Flash />}
+            {i > 0 && video.scenes[i - 1].background.type !== scene.background.type && <Flash />}
             <Captions words={scene.words} />
             {scene.audio && (
               <Sequence from={Math.round(video.voiceDelay * video.fps)}>

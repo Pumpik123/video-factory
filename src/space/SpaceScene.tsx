@@ -2,8 +2,8 @@ import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import {useLayoutEffect, useMemo} from 'react';
 import {AbsoluteFill, Easing, interpolate, random, useCurrentFrame, useVideoConfig} from 'remotion';
-import {AdditiveBlending, BackSide, BufferAttribute, BufferGeometry, Color, PerspectiveCamera} from 'three';
-import type {Background, Camera, Scene} from '../types';
+import {AdditiveBlending, BackSide, BufferAttribute, BufferGeometry, Color, PerspectiveCamera, PlaneGeometry} from 'three';
+import type {Background, Camera, Character, Scene} from '../types';
 import {LOOKS, planetTexture} from './planets';
 import {Puppet} from './Puppet';
 import {useSprites} from './sprites';
@@ -115,10 +115,55 @@ const Asteroids = ({count, seed}: {count: number; seed: number}) => {
   })}</>;
 };
 
+/** Цвета неба: depth от 0 (верхние облака) до 1 (почти полная темнота). */
+const skyColors = (bg: Background) => LOOKS[bg.planet].sky.map((c, i) => {
+  const color = new Color(c).lerp(new Color(['#4a2140', '#0d0716'][i]), bg.depth ?? 0);
+  return `#${color.getHexString()}`;
+});
+
+/** Раскалённый металлический океан на дне атмосферы. */
+const Ocean = ({bg}: {bg: Background}) => {
+  const t = useCurrentFrame() / useVideoConfig().fps;
+  const geometry = useMemo(() => {
+    const g = new PlaneGeometry(60, 44, 72, 52);
+    g.setAttribute('color', new BufferAttribute(new Float32Array(g.attributes.position.count * 3), 3));
+    return g;
+  }, []);
+  const position = geometry.attributes.position, colors = geometry.attributes.color;
+  const low = new Color('#4a0d2e'), mid = new Color('#ff5a1f'), high = new Color('#ffe08a'), c = new Color();
+  for (let i = 0; i < position.count; i++) {
+    const x = position.getX(i), y = position.getY(i);
+    const wave = Math.sin(x * 0.55 + t * 1.3) * 0.5 + Math.sin(y * 0.7 - t * 1.7 + x * 0.3) * 0.45 + Math.sin((x - y) * 1.3 + t * 2.1) * 0.22;
+    position.setZ(i, wave);
+    const h = (wave + 1.17) / 2.34;
+    if (h < 0.55) c.copy(low).lerp(mid, h / 0.55); else c.copy(mid).lerp(high, (h - 0.55) / 0.45);
+    colors.setXYZ(i, c.r, c.g, c.b);
+  }
+  position.needsUpdate = true;
+  colors.needsUpdate = true;
+  return (
+    <>
+      <mesh geometry={geometry} position={[0, -3.6, -14]} rotation={[-Math.PI / 2 + 0.12, 0, 0]}>
+        <meshStandardMaterial vertexColors flatShading metalness={0.35} roughness={0.4} emissive="#7a1c10" emissiveIntensity={0.55} />
+      </mesh>
+      {Array.from({length: 60}, (_, i) => {
+        const r = (k: string) => random(`ember-${bg.planet}-${i}-${k}`);
+        const s = 0.03 + r('s') * 0.06;
+        return (
+          <mesh key={i} position={[(r('x') - 0.5) * 14 + Math.sin(t + i) * 0.3, ((r('y') * 12 + t * (0.8 + r('v'))) % 12) - 4, 3 - r('z') * 14]} scale={s}>
+            <octahedronGeometry args={[1, 0]} />
+            <meshBasicMaterial color="#ffc46b" toneMapped={false} />
+          </mesh>
+        );
+      })}
+    </>
+  );
+};
+
 /** Падение сквозь облака: объёмные клубы летят вверх с разной скоростью. */
 const Clouds = ({bg, seed}: {bg: Background; seed: number}) => {
   const t = useCurrentFrame() / useVideoConfig().fps;
-  const [light, dark] = LOOKS[bg.planet].sky;
+  const [light, dark] = skyColors(bg);
   const RANGE = 26;
   return (
     <>
@@ -145,7 +190,7 @@ const Clouds = ({bg, seed}: {bg: Background; seed: number}) => {
       {Array.from({length: 26}, (_, i) => {
         const r = (k: string) => random(`streak-${seed}-${i}-${k}`);
         return (
-          <mesh key={i} position={[(r('x') - 0.5) * 8, ((r('y') * 16 + t * 26) % 16) - 8, -1 + r('z') * 3]}>
+          <mesh key={i} position={[(r('x') - 0.5) * 8, ((r('y') * 16 + t * 26) % 16) - 8, -0.6 - r('z') * 3]}>
             <boxGeometry args={[0.018, 0.9 + r('l'), 0.018]} />
             <meshBasicMaterial color="#fff6e6" transparent opacity={0.45} />
           </mesh>
@@ -161,16 +206,26 @@ const flash = (t: number) => {
   return p < 0.07 ? 1 : p > 0.13 && p < 0.2 ? 0.6 : 0;
 };
 
+const PROBE: Character = {type: 'probe', pose: 'float', face: 'happy'};
+
 export const SpaceScene = ({scene, seed}: {scene: Scene; seed: number}) => {
   const {width, height, fps} = useVideoConfig();
   const t = useCurrentFrame() / fps;
-  const textures = useSprites(scene.character);
   const bg = scene.background;
+  const sprites = useSprites(scene.character);
+  const probeSprites = useSprites(bg.probe ? PROBE : undefined);
+  const textures = probeSprites && sprites;
   const look = LOOKS[bg.planet];
   const inClouds = bg.type === 'clouds';
+  const inOcean = bg.type === 'ocean';
+  const inSpace = !inClouds && !inOcean;
+  const depth = bg.depth ?? 0;
+  const clouds = skyColors(bg);
   const bolt = inClouds && bg.lightning ? flash(t) : 0;
-  const sky = inClouds
-    ? `linear-gradient(${look.sky[0]}, ${look.sky[1]})`
+  const sky = inOcean
+    ? 'linear-gradient(#12061c 5%, #4d1230 38%, #ff7a35 62%, #6b1a2a)'
+    : inClouds
+    ? `linear-gradient(${clouds[0]}, ${clouds[1]})`
     : `radial-gradient(circle at 65% 25%, ${look.glow}38, transparent 55%), radial-gradient(circle at 15% 85%, #5b2fa055, transparent 50%), linear-gradient(#070a22, #0d1236 60%, #160f33)`;
 
   return (
@@ -178,15 +233,23 @@ export const SpaceScene = ({scene, seed}: {scene: Scene; seed: number}) => {
       {textures && (
         <ThreeCanvas width={width} height={height} gl={{antialias: true, alpha: true}}>
           <CameraRig move={scene.camera} frames={scene.frames} />
-          {inClouds && <fog attach="fog" args={[look.sky[1], 12, 34]} />}
-          <ambientLight intensity={inClouds ? 1.3 + bolt * 3 : 0.35} />
-          <directionalLight position={[-9, 7, 8]} intensity={inClouds ? 2 : 3} color="#fff1dc" />
+          {inClouds && <fog attach="fog" args={[clouds[1], 12, 34]} />}
+          {inOcean && <fog attach="fog" args={['#c2502c', 14, 38]} />}
+          <ambientLight intensity={inClouds ? 1.3 - depth * 0.7 + bolt * 3 : inOcean ? 0.9 : 0.35} />
+          <directionalLight position={[-9, 7, 8]} intensity={inClouds ? 2 - depth : inOcean ? 1.2 : 3} color="#fff1dc" />
           <directionalLight position={[8, -4, -3]} intensity={0.7} color={look.glow} />
-          {!inClouds && <Stars seed={seed} />}
+          {inSpace && <Stars seed={seed} />}
           {bg.type === 'planet' && <PlanetBall bg={bg} />}
-          {inClouds ? <Clouds bg={bg} seed={seed} /> : <Asteroids count={bg.asteroids ?? 0} seed={seed} />}
+          {inClouds && <Clouds bg={bg} seed={seed} />}
+          {inOcean && <Ocean bg={bg} />}
+          {inSpace && <Asteroids count={bg.asteroids ?? 0} seed={seed} />}
+          {bg.probe && probeSprites && (
+            <group position={[1.75 - t * 0.12, -4.2 + t * 1.9, -1.5]} rotation={[0, 0, Math.sin(t * 2) * 0.12]} scale={0.95}>
+              <Puppet character={PROBE} textures={probeSprites} />
+            </group>
+          )}
           {scene.character && (
-            <group position={[0, -0.1, 0]} scale={width < height ? 0.92 : 1}>
+            <group position={[0, -0.1, 0]} scale={(width < height ? 0.92 : 1) * (scene.character.scale ?? 1)}>
               <Puppet character={scene.character} textures={textures} />
             </group>
           )}

@@ -32,6 +32,13 @@ export const spritesFor = (c: Character): Record<string, Sprite> => {
         <rect x="104" y="426" width="92" height="34" rx="8" fill="#6b7394" ${line}/>`},
     };
   }
+  if (c.type === 'probe') {
+    return {body: {w: 320, h: 460, pivot: [0.5, 0.6], svg: `<path d="M70 150 L130 300 M250 150 L190 300 M160 150 V300" ${stroke(5)}/>
+      <path d="M20 150 Q30 14 160 14 Q290 14 300 150 Q265 128 230 150 Q195 128 160 150 Q125 128 90 150 Q55 128 20 150 Z" fill="${accent}" ${line}/>
+      <path d="M160 14 Q110 60 90 150 M160 14 Q210 60 230 150" ${stroke(5)} fill="none"/>
+      <path d="M96 300 H224 L246 366 H74 Z" fill="#f0c35a" ${line}/><path d="M66 366 H254 Q230 448 160 450 Q90 448 66 366 Z" fill="#8b93b5" ${line}/>
+      <circle cx="134" cy="334" r="11" fill="#ff5a5a"/><circle cx="182" cy="334" r="11" fill="#6fd3ff"/>`}};
+  }
   if (c.type === 'satellite') {
     const panel = (x: number) => `<rect x="${x}" y="80" width="170" height="110" rx="6" fill="#3566d6" ${line}/><path d="M${x + 57} 80 V190 M${x + 113} 80 V190 M${x} 135 H${x + 170}" stroke="${INK}" stroke-width="5"/>`;
     return {body: {w: 520, h: 280, pivot: [0.5, 0.5], svg: `<path d="M180 135 H340" ${line}/>${panel(10)}${panel(340)}
@@ -41,6 +48,10 @@ export const spritesFor = (c: Character): Record<string, Sprite> => {
   const limb = (tip: string) => `<path d="M46 34 V150" stroke="${INK}" stroke-width="70" stroke-linecap="round"/><path d="M46 34 V150" stroke="#e9edff" stroke-width="52" stroke-linecap="round"/>
     <path d="M22 112 H70" stroke="${accent}" stroke-width="14"/>${tip}`;
   return {
+    // Огненный хвост: персонаж летит вниз, пламя уходит вверх
+    fire: {w: 460, h: 760, pivot: [0.5, 0.86], svg: `<path d="M230 750 Q20 740 14 540 Q10 400 90 270 Q96 350 130 380 Q130 190 230 10 Q250 180 320 370 Q356 330 362 240 Q450 400 446 540 Q440 740 230 750 Z" fill="#ff5a1f" opacity=".85"/>
+      <path d="M230 736 Q66 720 70 550 Q74 460 126 400 Q140 450 166 466 Q170 300 236 170 Q250 320 296 456 Q326 430 338 390 Q392 460 390 550 Q388 720 230 736 Z" fill="#ffb02e" opacity=".9"/>
+      <path d="M230 716 Q116 700 120 580 Q128 500 180 520 Q196 420 232 350 Q250 440 284 520 Q340 510 340 580 Q340 700 230 716 Z" fill="#fff0a8" opacity=".9"/>`},
     arm: {w: 92, h: 214, pivot: [0.5, 0.16], svg: limb(`<circle cx="46" cy="174" r="31" fill="${accent}" ${line}/>`)},
     leg: {w: 110, h: 214, pivot: [0.42, 0.16], svg: limb(`<path d="M14 156 H70 Q102 164 100 196 H14 Z" fill="${accent}" ${line}/>`)},
     pack: {w: 260, h: 240, pivot: [0.5, 0.5], svg: `<rect x="10" y="10" width="240" height="220" rx="44" fill="#8e98c4" ${line}/>`},

@@ -21,11 +21,11 @@ ALLOWED = {
     "format": {"vertical", "horizontal", "square"},
     "theme": {"space"},
     "engine": {"auto", "edge", "piper", "none"},
-    "background": {"planet", "clouds", "stars"},
+    "background": {"planet", "clouds", "ocean", "stars"},
     "planet": {"jupiter", "saturn", "earth", "mars", "moon", "neptune", "sun"},
     "camera": {"push", "pull", "orbit", "rise", "shake", "still"},
-    "character": {"astronaut", "rocket", "satellite"},
-    "pose": {"float", "wave", "fall"},
+    "character": {"astronaut", "rocket", "satellite", "probe"},
+    "pose": {"float", "wave", "fall", "squash"},
     "face": {"happy", "surprised", "scared"},
 }
 LEAD, TAIL = 0.15, 0.3  # паузы до и после фразы, сек

@@ -1,4 +1,4 @@
-import {useCurrentFrame, useVideoConfig} from 'remotion';
+import {interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {Texture} from 'three';
 import type {Character} from '../types';
 import {spritesFor, type Sprite} from './sprites';
@@ -36,16 +36,19 @@ export const Puppet = ({character, textures}: {character: Character; textures: R
       </group>
     );
   }
-  if (type === 'satellite') {
-    return <group position={position} rotation={[0, 0, tilt + 0.25]}><Part sprite={s.body} map={textures.body} at={[0, 0]} order={1} /></group>;
+  if (type === 'satellite' || type === 'probe') {
+    return <group position={position} rotation={[0, 0, tilt + (type === 'probe' ? 0 : 0.25)]}><Part sprite={s.body} map={textures.body} at={[0, 0]} order={1} /></group>;
   }
 
   // Угол 0: рука вниз. Правая сторона экрана положительная.
   const right = falling ? 2.5 + wobble(13, 0.35) : pose === 'wave' ? 2.45 + wobble(9, 0.35) : 0.75 + wobble(1.6, 0.18);
   const left = falling ? -2.4 + wobble(12, 0.35, 1) : -0.7 + wobble(1.5, 0.18, 2);
+  // Давление сплющивает: чем дальше, тем сильнее
+  const press = pose === 'squash' ? interpolate(t, [0.2, 2.2], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) * (1 + wobble(17, 0.07)) : 0;
   const legs = falling ? wobble(11, 0.4) : wobble(1.8, 0.14);
   return (
-    <group position={position} rotation={[0, 0, tilt]}>
+    <group position={position} rotation={[0, 0, tilt]} scale={[1 + press * 0.42, 1 - press * 0.5, 1]}>
+      {character.fire && <Part sprite={s.fire} map={textures.fire} at={[wobble(37, 5), -120]} angle={-tilt + wobble(19, 0.05)} order={-1} stretch={1 + wobble(29, 0.1) + wobble(47, 0.06)} />}
       <Part sprite={s.pack} map={textures.pack} at={[0, -20]} order={0} />
       <Part sprite={s.leg} map={textures.leg} at={[-48, -112]} angle={-0.22 + legs} order={1} flip />
       <Part sprite={s.leg} map={textures.leg} at={[48, -112]} angle={0.22 + legs * 0.8} order={2} />

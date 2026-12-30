@@ -31,11 +31,13 @@
 | `text` | фраза: она звучит и идёт в субтитры |
 | `seconds` | минимальная длина сцены (обязательна, если нет `text`) |
 | `camera` | `push`, `pull`, `orbit`, `rise`, `shake`, `still` |
-| `background.type` | `planet`, `clouds` (падение сквозь облака), `stars` |
+| `background.type` | `planet`, `clouds` (падение сквозь облака), `ocean` (раскалённый океан), `stars` |
 | `background.planet` | `jupiter`, `saturn`, `earth`, `mars`, `moon`, `neptune`, `sun` |
 | `background.size`, `moons`, `asteroids`, `lightning` | размер планеты (1 = обычный), число спутников и астероидов, молнии в облаках |
-| `character.type` | `astronaut`, `rocket`, `satellite` |
-| `character.pose`, `face`, `color` | `float`/`wave`/`fall`; `happy`/`surprised`/`scared`; цвет деталей, например `#ff7a3d` |
+| `background.depth`, `probe` | темнота облаков от 0 до 1; `true`, чтобы мимо пролетел зонд |
+| `character.type` | `astronaut`, `rocket`, `satellite`, `probe` |
+| `character.pose`, `face`, `color` | `float`/`wave`/`fall`/`squash` (сплющивает); `happy`/`surprised`/`scared`; цвет деталей, например `#ff7a3d` |
+| `character.fire`, `scale` | `true` для огненного следа; размер (1 = обычный) |
 
 ## Устройство
 
