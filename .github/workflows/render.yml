@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths: ["videos/*.json"]
   pull_request:
-    paths: ["videos/*.json", "src/**", "scripts/**", "package*.json", "requirements.txt", ".github/workflows/render.yml"]
+    paths: ["videos/*.json", "src/**", "scripts/**", "package*.json", "requirements*.txt", "voices/**", ".github/workflows/render.yml"]
   workflow_dispatch:
     inputs:
       video:
@@ -51,17 +51,19 @@ jobs:
         run: |
           npm ci
           pip install -q -r requirements.txt
+          if xargs grep -lE '"engine": *"qwen"' < videos.txt; then
+            pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+            pip install -q -r requirements-qwen.txt
+          fi
           npx remotion browser ensure
           npx tsc --noEmit
 
-      - name: Проверить голоса
-        if: github.event_name == 'pull_request'
-        run: |
-          for voice in ru-RU-DmitryNeural ru-RU-SvetlanaNeural en-US-GuyNeural; do
-            timeout 40 edge-tts --voice "$voice" --text "Проверка, one two" --write-media /tmp/check.mp3 >/dev/null 2>/tmp/err \
-              && echo "Edge $voice: работает" || echo "Edge $voice: сбой: $(tail -1 /tmp/err | cut -c1-200)"
-          done
-          python scripts/prepare.py "$(head -1 videos.txt)" --engine piper
+      - name: Кэш готовой озвучки
+        uses: actions/cache@v6
+        with:
+          path: voice-cache
+          key: voice-${{ github.run_id }}
+          restore-keys: voice-
 
       - name: Озвучить и отрендерить
         run: |
@@ -69,7 +71,7 @@ jobs:
           while read -r file; do
             slug=$(basename "$file" .json)
             echo "::group::$slug"
-            python scripts/prepare.py "$file"
+            python scripts/prepare.py "$file" < /dev/null
             npx remotion render src/index.ts Video "out/$slug.mp4" --props=build/props.json \
               --gl=swangle --concurrency=100% --codec=h264 --crf=20 --color-space=bt709 --pixel-format=yuv420p --log=info < /dev/null
             cp build/engine.txt "out/$slug.engine"

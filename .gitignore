@@ -3,3 +3,4 @@ build/
 out/
 public/generated/
 __pycache__/
+voice-cache/

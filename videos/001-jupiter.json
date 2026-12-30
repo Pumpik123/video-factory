@@ -4,9 +4,9 @@
   "fps": 30,
   "theme": "space",
   "voice": {
-    "engine": "auto",
-    "name": "ru-RU-DmitryNeural",
-    "speed": 0.88
+    "engine": "qwen",
+    "name": "rasskazchik",
+    "speed": 1
   },
   "music": true,
   "scenes": [

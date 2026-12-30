@@ -19,8 +19,8 @@
 |---|---|
 | `format` | `vertical` (Shorts, TikTok), `horizontal` (YouTube), `square` |
 | `theme` | `space` (другие темы добавляются в `src/`) |
-| `voice.engine` | `auto` (Edge-TTS, при сбое Piper), `edge`, `piper`, `none` (без голоса) |
-| `voice.name` | голос Edge, например `ru-RU-SvetlanaNeural` |
+| `voice.engine` | `auto` (Edge-TTS, при сбое Piper), `edge`, `piper`, `qwen` (живой голос по образцу, сборка дольше), `none` (без голоса) |
+| `voice.name` | голос Edge, например `ru-RU-SvetlanaNeural`; для `qwen` имя образца из `voices/`, например `rasskazchik` |
 | `voice.speed` | скорость речи: 1 = обычная, 0.88 = чуть медленнее |
 | `voice.backup` | голос Piper, по умолчанию `ru_RU-dmitri-medium` |
 | `music` | `true` или `false`, тихий синтезированный фон |

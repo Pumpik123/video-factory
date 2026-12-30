@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react';
-import {continueRender, delayRender} from 'remotion';
+import {cancelRender, continueRender, delayRender} from 'remotion';
 import {CanvasTexture, SRGBColorSpace, type Texture} from 'three';
 import type {Character} from '../types';
 
@@ -84,12 +84,16 @@ const rasterize = async (s: Sprite) => {
 /** Превращает рисунки персонажа в текстуры; кадр не снимается, пока они не готовы. */
 export const useSprites = (character?: Character) => {
   const [textures, setTextures] = useState<Record<string, Texture> | null>(character ? null : {});
+  // Блокируем съёмку сразу, ещё до первой отрисовки, и отпускаем только когда сцена с текстурами уже в DOM.
+  const [handle] = useState(() => (character ? delayRender('Рисунки персонажа') : null));
   useEffect(() => {
     if (!character) return;
-    const handle = delayRender('Рисунки персонажа');
     Promise.all(Object.entries(spritesFor(character)).map(async ([name, s]) => [name, await rasterize(s)] as const))
       .then((list) => setTextures(Object.fromEntries(list)))
-      .finally(() => continueRender(handle));
+      .catch(cancelRender);
   }, []);
+  useEffect(() => {
+    if (textures && handle !== null) continueRender(handle);
+  }, [textures, handle]);
   return textures;
 };

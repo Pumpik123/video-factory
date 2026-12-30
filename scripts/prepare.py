@@ -1,6 +1,6 @@
 """Готовит ролик к рендеру: проверяет файл данных, озвучивает текст, считает тайминги.
 
-Запуск:  python scripts/prepare.py videos/000-test.json [--engine auto|edge|piper|none]
+Запуск:  python scripts/prepare.py videos/000-test.json [--engine auto|edge|piper|qwen|none]
 Итог:    public/generated/*.wav и build/props.json (его читает Remotion).
 """
 import argparse
@@ -21,7 +21,7 @@ VOICES = BUILD / "piper"
 ALLOWED = {
     "format": {"vertical", "horizontal", "square"},
     "theme": {"space"},
-    "engine": {"auto", "edge", "piper", "none"},
+    "engine": {"auto", "edge", "piper", "qwen", "none"},
     "background": {"planet", "clouds", "ocean", "stars"},
     "planet": {"jupiter", "saturn", "earth", "mars", "moon", "neptune", "sun"},
     "camera": {"push", "pull", "orbit", "rise", "shake", "still"},
@@ -83,10 +83,11 @@ def duration(path):
         return f.getnframes() / f.getframerate()
 
 
-def polish(src, dst):
-    """Обрезает тишину в конце и выравнивает громкость."""
+def polish(src, dst, tempo=1):
+    """Обрезает тишину в конце, выравнивает громкость и при необходимости меняет темп."""
     run(ffmpeg(), "-v", "error", "-y", "-i", src, "-af",
         "areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
+        f"atempo={tempo},"
         "loudnorm=I=-15:TP=-1.5:LRA=11", "-ar", "48000", "-ac", "1", dst)
 
 
@@ -117,14 +118,14 @@ async def edge_line(text, voice, dst):
 
 
 def say_edge(text, voice, raw):
-    for attempt in range(3):
+    for attempt in range(8):  # связь рвётся часто, но обычно не каждый раз
         try:
             return asyncio.run(asyncio.wait_for(edge_line(text, voice, raw), 60))
         except Exception as err:  # сервис неофициальный, ошибки бывают любые
             print(f"Edge-TTS, попытка {attempt + 1}: {type(err).__name__}: {err}", flush=True)
-            if attempt == 2:
+            if attempt == 7:
                 raise
-            time.sleep(3 * (attempt + 1))
+            time.sleep(3)
 
 
 def say_piper(text, voice, raw):
@@ -137,8 +138,16 @@ def say_piper(text, voice, raw):
     return []
 
 
+def say_qwen(text, voice, raw):
+    from qwen_voice import say
+    name = voice.get("name", "rasskazchik")
+    if not (ROOT / "voices" / f"{name}.wav").exists():
+        sys.exit(f"Ошибка: нет образца голоса voices/{name}.wav")
+    return say(text, name, raw, ROOT / "voice-cache")
+
+
 def voice_all(scenes, voice, engine):
-    speak = {"edge": say_edge, "piper": say_piper}[engine]
+    speak = {"edge": say_edge, "piper": say_piper, "qwen": say_qwen}[engine]
     for i, scene in enumerate(scenes):
         text = scene["text"].strip()
         if not text:
@@ -146,7 +155,9 @@ def voice_all(scenes, voice, engine):
         raw = BUILD / f"raw-{i}.{'mp3' if engine == 'edge' else 'wav'}"
         marks = speak(scene.get("say", text), voice, raw)
         name = f"voice-{i}.wav"
-        polish(raw, AUDIO / name)
+        tempo = voice["speed"] if engine == "qwen" else 1  # Edge и Piper меняют темп сами
+        polish(raw, AUDIO / name, tempo)
+        marks = [(a / tempo, min(b / tempo, 1e6)) for a, b in marks]
         length = duration(AUDIO / name)
         if length < 0.2:
             raise RuntimeError(f"пустая озвучка в сцене {i + 1}")
