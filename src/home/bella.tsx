@@ -83,7 +83,7 @@ const slap = (c: Context): Staged => {
         <group position={[0, 0, 0.4]} rotation={[nod, 0, squash * 0.1 * (last % 2 ? 1 : -1)]} scale={[S * (1 + squash * 0.16), S * (1 - squash * 0.24), S]}>
           <Alarm face={face} t={t} ringing={hand} limbs={{left: {to: [-1.75, 1.6 + squash * 0.4, 0.5], bend: [-0.3, -0.3, 0], turn: 0.4}, right: {to: [1.75, 1.6 + squash * 0.4, 0.5], bend: [0.3, -0.3, 0], turn: -0.4}, feet: FEET}} />
         </group>
-        <OwnerHand at={[0.1, mix(3.35, 5.8, hand) - Math.max(0, squash) * 0.35, 0.65]} turn={[-0.9, 0, Math.PI - 0.1]} size={0.8} />
+        <OwnerHand back at={[0.1, mix(3.35, 5.8, hand) - Math.max(0, squash) * 0.35, 0.65]} turn={[-0.9, 0, Math.PI - 0.1]} size={0.8} />
         {hits.map((at) => <Burst key={at} t={t} from={at} at={[0, 2.9, 1]} color={['#fff27a', '#fff']} n={12} seed={`h${at}`} />)}
         {t > hits[1] && [0, 1, 2, 3].map((i) => <Icon key={i} name="star" color="#fff27a" at={[Math.cos(t * 3.4 + i * 1.57) * 1.25, 2.75 + Math.sin(t * 3.4 + i * 1.57) * 0.25, 0.6 + Math.sin(t * 3.4 + i * 1.57) * 0.7]} size={0.42} turn={t * 3} />)}
       </>
@@ -159,7 +159,7 @@ const far = (c: Context): Staged => {
           <Alarm face={face} t={t} ringing={0.7} limbs={{left: t > ha - 0.1 ? {to: [-0.6, 0.75, 0.9], bend: [-0.9, 0, 0.2], turn: -0.7} : hips.left, right: t > walk ? {to: [1.85, 1.75, 0.8], bend: [0.3, -0.35, 0], hand: t > ha ? 'open' : 'point', turn: Math.sin(t * 10) * 0.3} : hips.right, feet: march(t, near * 0.7)}} />
         </group>
         {/* рука из кровати не дотягивается */}
-        <OwnerHand at={[-0.55 + stretch * 0.4, -1.55 + stretch - near * 2.4, 3.6]} turn={[-0.35, 0, -0.15 + Math.sin(t * 7) * 0.05]} size={0.62} />
+        <OwnerHand back at={[-0.55 + stretch * 0.4, -1.55 + stretch - near * 2.4, 3.6]} turn={[-0.35, 0, -0.15 + Math.sin(t * 7) * 0.05]} size={0.62} />
         {t > walk && [0, 1, 2, 3].map((i) => { const k = pop(t, walk + i * 0.16); return k > 0 && <group key={i} position={[(i % 2 ? 0.28 : -0.28) + 0.9, -1.6 + i * 0.62, 1.4 - i * 0.25]} rotation={[0, 0, i % 2 ? -0.2 : 0.2]} scale={k * 0.55}><Blob at={[0, 0, 0]} scale={[0.2, 0.32, 0.03]} color="#fff" /><Blob at={[0, -0.5, 0]} scale={[0.15, 0.17, 0.03]} color="#fff" /></group>; })}
       </>
     ),

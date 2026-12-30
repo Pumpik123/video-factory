@@ -148,7 +148,7 @@ const update = (c: Context): Staged => {
             for (const [bx, label, color] of [[120, 'YES', '#b8b0a0'], [394, 'TOMORROW', pressed ? '#1f8f56' : '#39c98a']] as const) { x.fillStyle = color; x.beginPath(); x.roundRect(bx, 428, 246, 66, 18); x.fill(); x.fillStyle = '#fff'; x.font = '800 36px Rubik'; x.fillText(label, bx + 123, 463); }
           }} />
         </group>
-        {old === 0 && <OwnerHand pose="point" at={[mix(3.4, 1.35, go(t, ask.start, click - 0.05)) + go(t, click + 0.15, click + 0.5) * 3, 0.42 - (pressed ? 0.03 : 0), 1.7]} turn={[0.25, 0, 0.75]} size={0.5} />}
+        {old === 0 && <OwnerHand pose="point" at={[mix(3.4, 0.72, go(t, ask.start, click - 0.05)) + go(t, click + 0.15, click + 0.5) * 3, 0.62 - (pressed ? 0.03 : 0), 1.95]} turn={[-0.5, 0, 0.75]} size={0.5} />}
         {/* отрывной календарь */}
         {old > 0 && <group position={[0.85, 2.95, 0]} scale={pop(t, said.start)} rotation={[0, 0, 0.05 + Math.sin(t * 30) * 0.02 * (old < 0.9 ? 1 : 0)]}>
           <Box size={[1.5, 1.45, 0.12]} radius={0.05} color="#fff" outline={0.04} /><Box size={[1.5, 0.36, 0.14]} radius={0.05} color="#e0315c" at={[0, 0.55, 0]} />
@@ -239,7 +239,7 @@ const people = (c: Context): Staged => {
           <group position={[0, 0.1, -0.35]} rotation={[-0.18, 0, 0]}><Box size={[2.3, 1.65, 0.06]} radius={0.025} color="#f4f6ff" at={[0, 0.82, 0]} outline={0.03} rough={0.15} /><Decal w={2.16} h={1.5} px={[432, 300]} at={[0, 0.83, 0.04]} draw={(x) => { const g = x.createLinearGradient(0, 0, 432, 300); g.addColorStop(0, '#6fd3ff'); g.addColorStop(1, '#b57aff'); x.fillStyle = g; x.fillRect(0, 0, 432, 300); x.fillStyle = '#fff'; x.font = '800 96px Rubik'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('NEW', 216, 156); }} /></group>
           {[0, 1, 2, 3].map((i) => <Icon key={i} name="star" color="#fff" at={[[-1.1, 1.2, 1.0, -0.8][i], [1.9, 1.7, 0.4, 0.6][i], 0.5]} size={0.35 * Math.abs(Math.sin(t * 4 + i * 1.4)) + 0.05} turn={t} />)}
         </group>}
-        {arrive > 0.3 && [-0.2, 0.9].map((x, i) => <OwnerHand key={x} at={[1.0 + x * 0.9, -0.4 + Math.abs(Math.sin(t * 9 + i)) * 0.12, 2.2]} turn={[0.2, 0, i ? -0.25 : 0.2]} size={0.42} sleeve={i ? '#ff7a3d' : '#7a5cff'} />)}
+        {arrive > 0.3 && [-0.2, 0.9].map((x, i) => <OwnerHand back key={x} at={[1.0 + x * 0.9, -0.4 + Math.abs(Math.sin(t * 9 + i)) * 0.12, 2.2]} turn={[-0.35, 0, i ? -0.25 : 0.2]} size={0.42} sleeve={i ? '#ff7a3d' : '#7a5cff'} />)}
       </>
     ),
   };
