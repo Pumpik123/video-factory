@@ -1,0 +1,50 @@
+{
+  "title": "Your Fridge Saw That",
+  "format": "vertical",
+  "fps": 30,
+  "theme": "home",
+  "voice": {"engine": "qwen", "language": "English"},
+  "music": 0.45,
+  "scenes": [
+    { "shot": "fourteen", "music": "sneaky", "tail": 0.6,
+      "lines": [
+        {"who": "frida", "text": "Fourteen.", "gap": 0.7},
+        {"who": "frida", "text": "You opened me fourteen times tonight.", "gap": 0.45},
+        {"who": "frida", "text": "The food did not change.", "gap": 0.5}
+      ] },
+    { "shot": "inside", "music": "sad", "tail": 0.7,
+      "lines": [
+        {"who": "frida", "text": "Still one lemon.", "gap": 0.8},
+        {"who": "frida", "text": "Still mustard.", "gap": 0.35},
+        {"who": "frida", "text": "And a soup... with a past.", "gap": 0.4}
+      ] },
+    { "shot": "rounds", "music": "sneaky", "tail": 0.7,
+      "lines": [
+        {"who": "frida", "text": "At nine, you looked.", "gap": 0.35},
+        {"who": "frida", "text": "At ten, you looked again.", "gap": 0.35},
+        {"who": "frida", "text": "At eleven, you moved the lemon... and looked behind it.", "gap": 0.35}
+      ] },
+    { "shot": "coldair", "music": "run", "tail": 0.6,
+      "lines": [
+        {"who": "frida", "text": "Every time, my cold air falls out onto the floor.", "gap": 0.5},
+        {"who": "frida", "text": "And I start cooling all over again.", "gap": 0.4}
+      ] },
+    { "shot": "milkdoor", "music": "sneaky", "tail": 0.3,
+      "lines": [
+        {"who": "frida", "text": "And the milk does not live in my door.", "gap": 0.4},
+        {"who": "frida", "text": "That is my warmest spot.", "gap": 0.35},
+        {"who": "frida", "text": "Who put it there?", "gap": 0.4}
+      ] },
+    { "shot": "fits", "music": "none", "tail": 0.9,
+      "lines": [
+        {"who": "tony", "text": "It fits. I said it fits.", "gap": 0.7, "gain": 0.85},
+        {"who": "frida", "text": "So do you. In the trash.", "gap": 0.6}
+      ] },
+    { "shot": "fifteen", "music": "none", "tail": 1.3,
+      "lines": [
+        {"who": "frida", "text": "Don't.", "gap": 1.5},
+        {"who": "frida", "text": "I saw that.", "gap": 1.0},
+        {"who": "frida", "text": "Fifteen.", "gap": 1.6}
+      ] }
+  ]
+}

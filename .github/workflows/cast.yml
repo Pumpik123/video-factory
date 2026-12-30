@@ -2,6 +2,9 @@ name: Голоса героев
 
 on:
   workflow_dispatch:
+  push:
+    branches: [claude/project-thread-dcf189]
+    paths: ["videos/003-fridge.json"]
 
 concurrency:
   group: cast-${{ github.ref }}
@@ -55,6 +58,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          tar czf takes.tar.gz -C samples .
+          file="takes-${GITHUB_REF_NAME##*-}.tar.gz"
+          tar czf "$file" -C samples .
           gh release view cast-voices >/dev/null 2>&1 || gh release create cast-voices --prerelease --title "Голоса героев" --notes "Рабочие дубли озвучки."
-          gh release upload cast-voices takes.tar.gz --clobber
+          gh release upload cast-voices "$file" --clobber
