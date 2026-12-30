@@ -90,6 +90,15 @@ EFFECTS = {
     "crickets": lambda: layer(*[(b * .75 + i * .05, beep(4300, .03) * .5) for b in range(5) for i in range(3)]) * .16,
     "blink": lambda: layer((0, note(84, .15)), (.09, note(79, .15))) * .4,
     "off": lambda: sweep(700, 90, .35) * fall(.35, 7) * .5,
+    # холодильник
+    "door": lambda: layer((0, noise(.06, 500, 3000) * fall(.06, 50) * .8), (.03, noise(.3, 250, 1600) * bump(.3) * .5), (.08, note(83, .5, "bell") * .12)),
+    "slam": lambda: layer((0, sweep(130, 38, .3) * fall(.3, 11)), (0, noise(.12, 200, 2500) * fall(.12, 35)), (.06, layer(*[(i * .045, note(92 + i % 3, .1) * .25) for i in range(5)]))),
+    "stick": lambda: layer((0, noise(.03, 1200, 6000) * fall(.03, 130)), (0, sweep(420, 210, .07) * fall(.07, 45) * .8)) * .8,
+    "hum": lambda: (np.sin(2 * np.pi * 60 * clock(2.2)) + .6 * np.sin(2 * np.pi * 120 * clock(2.2)) + .35 * np.sin(2 * np.pi * 240 * clock(2.2))) * (.75 + .25 * np.sin(2 * np.pi * 7 * clock(2.2))) * bump(2.2) ** .3 * .4,
+    "creep": lambda: layer(*[(i * .34, sweep(210 + 30 * (i % 2), 260 + 40 * (i % 2), .16) * bump(.16) * (.6 + .4 * np.sign(np.sin(2 * np.pi * 38 * clock(.16)))) * .35) for i in range(3)]),
+    "chill": lambda: layer((0, noise(1.4, 700, 3500) * bump(1.4) * .35), *[(.1 + i * .13, note((91, 95, 98, 103, 98, 107)[i], .5, "bell") * .13) for i in range(6)]),
+    "bubble": lambda: layer(*[(i * .17, sweep(170 + 40 * (i % 3), 430 + 60 * (i % 2), .11) * bump(.11) * .5) for i in range(6)]),
+    "ding": lambda: layer((0, note(88, 1.4, "bell")), (0, note(100, .7, "bell") * .3)) * .8,
 }
 
 

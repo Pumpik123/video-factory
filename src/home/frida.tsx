@@ -9,7 +9,7 @@ import {clamp, faceAt, go, keys, mix, mix3, pop, ring, type V3} from './motion';
 import {Sign, type Context, type Staged} from './shots';
 
 const INK = '#1a1833', SKIN = '#f0b48c', SLEEVE = '#7a5cff';
-const BODY = LOOKS.frida.skin;
+const BODY = '#9adcfa';
 const LIFT = 0.42, DOOR_Y = 1.42, DOOR_H = 2.86, ARM = 1.45;
 
 type FridgeProps = {
@@ -18,7 +18,7 @@ type FridgeProps = {
 };
 
 /** Ноль координат на полу. door: угол открытой дверцы в радианах, петли слева. */
-const Fridge = ({face, tone = BODY, door = 0, light = 1, inside, rack, magnets, left, right, feet = [[-0.62, 0.12, 0.1], [0.62, 0.12, 0.1]]}: FridgeProps) => {
+const Fridge = ({face, tone = LOOKS.frida.skin, door = 0, light = 1, inside, rack, magnets, left, right, feet = [[-0.62, 0.12, 0.1], [0.62, 0.12, 0.1]]}: FridgeProps) => {
   const lit = clamp(door * 3) * light, small = (a: Arm): Arm => ({...a, to: a.to.map((v) => v / ARM) as V3, bend: a.bend?.map((v) => v / ARM) as V3 | undefined});
   return (
     <group>
@@ -135,7 +135,7 @@ const Soup = ({at, size = 1, t, peek}: {at: V3; size?: number; t: number; peek: 
       <Cylinder top={0.62} bottom={0.56} h={0.7} color="#c65b4b" at={[0, 0.35, 0]} />
       <Cylinder top={0.58} h={0.04} color="#7fd13b" at={[0, 0.7, 0]} glow={0.6} />
       {[-1, 1].map((s) => <Box key={s} size={[0.24, 0.12, 0.2]} radius={0.05} color="#7a2f26" at={[s * 0.7, 0.5, 0]} outline={0.025} />)}
-      {peek > 0.05 && <mesh position={[0, 0.72 + lid / 2, 0.3]}><boxGeometry args={[0.95, lid, 0.3]} /><meshBasicMaterial color="#16240f" /></mesh>}
+      {peek > 0.05 && <mesh position={[0, 0.72 + lid / 2, 0.3]}><boxGeometry args={[0.86, lid, 0.3]} /><meshBasicMaterial color="#16240f" /></mesh>}
       {peek > 0.05 && [-1, 1].map((s) => <group key={s} position={[s * 0.18 + Math.sin(t * 2.4) * 0.08, 0.72 + lid * 0.5, 0.47]} scale={[1, Math.min(1, lid * 3.6) * (t % 1.7 < 0.1 ? 0.1 : 1), 1]}>
         <mesh><circleGeometry args={[0.1, 24]} /><meshBasicMaterial color="#e6ff5c" toneMapped={false} /></mesh>
         <mesh position={[Math.sin(t * 2.4) * 0.03, 0, 0.01]}><circleGeometry args={[0.04, 16]} /><meshBasicMaterial color={INK} /></mesh>
@@ -229,7 +229,7 @@ const fourteen = ({scene, t, fps, end}: Context): Staged => {
             right={arm(REST.right, {to: [1.0 + Math.sin(t * 10) * 0.05, 2.5 + Math.sin(t * 10) * 0.1, 1.9], bend: [0.6, -0.25, 0], hand: 'point', turn: 0.15}, accuse)} />
         </group>
         {t < SHUT + 0.5 && <OwnerHand from={[4.6 + leave * 2, 2.1, 4.4]} to={[edge[0] + 0.45 + leave * 3, edge[1] - 0.2, edge[2] + 0.25]} />}
-        {t > you.start + 0.5 && <Sign at={[0.55, 5.85, 0.8]} text="×14" color="#e0315c" w={1.5} size={pop(t, you.start + 0.55) * (1.25 + ring(t, you.start + 0.9, 16, 5) * 0.25)} turn={-0.09} />}
+        {t > you.start + 0.5 && <Sign at={[0.5, 5.12 + show * 0.55, 0.9]} text="×14" color="#e0315c" w={1.5} size={pop(t, you.start + 0.55) * (1 + ring(t, you.start + 0.9, 16, 5) * 0.25)} turn={-0.09} />}
       </>
     ),
   };
@@ -242,8 +242,8 @@ const inside = ({scene, t, fps}: Context): Staged => {
   const on = t < 0.3 ? 0.12 : t < 0.36 ? 1 : t < 0.44 ? 0.25 : 1;
   const wave = go(t, lemon.start, lemon.start + 0.2) * (1 - go(t, lemon.end, lemon.end + 0.2));
   return {
-    sky: '#bfeefa', ambient: ['#e8fbff', 1.5 * on], sun: ['#ffffff', 1.7 * on, [2, 9, 7]], fill: creep > 0 ? ['#9dff4a', creep * 3, [1, -4, 3]] : undefined,
-    camera: [mix(mix(-0.5, 0.75, a), 0, b), mix(mix(3.6, 3.9, a), -2.1, b), mix(mix(7, 6.2, a), 6.6, b) - creep * 1.1 - go(t, 0.3, lemon.end) * 0.6], look: [mix(mix(-0.15, 0.55, a), 0, b), mix(mix(3.2, 3.6, a), -2.7, b), 0], roll: Math.sin(t * 1.1) * 0.02 + creep * 0.06,
+    sky: '#bfeefa', ambient: ['#e8fbff', 2.2 * on], sun: ['#ffffff', 1.7 * on, [2, 9, 7]], fill: creep > 0 ? ['#9dff4a', creep * 3, [1, -4, 3]] : undefined,
+    camera: [mix(mix(-0.9, 1.1, a), 0, b), mix(mix(3.6, 3.9, a), -2.1, b), mix(mix(7, 6.2, a), 6.6, b) + 0.5 * b - creep * 0.5 - go(t, 0.3, lemon.end) * 0.6], look: [mix(mix(-0.55, 0.85, a), 0, b), mix(mix(3.2, 3.6, a), -2.7, b), 0], roll: Math.sin(t * 1.1) * 0.02 + creep * 0.06,
     node: (
       <>
         <mesh position={[0, 0, -2]}><planeGeometry args={[14, 24]} /><meshStandardMaterial color="#d9f5fc" /></mesh>
@@ -279,7 +279,7 @@ const rounds = ({scene, t, fps, end}: Context): Staged => {
   const lift = go(t, eleven.start + 0.75, eleven.start + 1.15), poke = go(t, behind - 0.1, behind + 0.25);
   const lemonAt: V3 = [mix(-0.35, -0.62, lift), 2.76 + lift * 0.42, 0.35 + lift * 0.5];
   const cam = ([[-2.6, 3.4, 9.6], [-3.6, 1.5, 8.4], [mix(1.5, 0.7, go(T, 0.4, 1.4)), mix(4, 3.6, go(T, 0.4, 1.4)), mix(8.4, 5.6, go(T, 0.4, 1.4))]] as V3[])[n];
-  const look = ([[-0.5, 2.7, 0.5], [-0.6, 3.1, 0.5], [0.05, mix(3, 3.12, go(T, 0.4, 1.4)), 0.4]] as V3[])[n];
+  const look = ([[-0.5, 2.7, 0.5], [-0.6, 3.1, 0.5], [-0.2, mix(3, 3.12, go(T, 0.4, 1.4)), 0.4]] as V3[])[n];
   const reach = outer(t, from, from + 0.25) * (1 - go(t, shut, shut + 0.3));
   return {
     ...MOON, fill: ['#ffb070', 1, [-4, 5, 5]], camera: [cam[0] + T * 0.15, cam[1], cam[2] - T * 0.12], look, roll: [0.03, -0.08, 0][n] + ring(t, shut, 26, 7) * 0.03,
@@ -306,7 +306,7 @@ const rounds = ({scene, t, fps, end}: Context): Staged => {
 
 const MAGNETS: {at: [number, number]; kind: string; color: string; turn: number}[] = [
   {at: [-0.75, 1.08], kind: 'heart', color: '#ff4d6d', turn: 0.2}, {at: [0.72, 1.1], kind: 'PIZZA', color: '#ff9f43', turn: -0.18},
-  {at: [-0.8, -0.35], kind: 'star', color: '#ffd23f', turn: -0.3}, {at: [0.1, 1.12], kind: 'A+', color: '#39c98a', turn: 0.1},
+  {at: [-0.8, -0.35], kind: 'star', color: '#ffd23f', turn: -0.3}, {at: [-0.12, 1.14], kind: 'A+', color: '#39c98a', turn: 0.1},
   {at: [0.62, -0.95], kind: 'NYC', color: '#4a86e8', turn: 0.15}, {at: [0.02, 0.05], kind: 'star', color: '#ff7ad1', turn: 0.4},
 ];
 const Magnet = ({kind, color}: {kind: string; color: string}) => kind === 'heart' ? (
@@ -351,7 +351,7 @@ const magnets = ({scene, t, fps}: Context): Staged => {
 
 const Puff = ({at, size, t, mood, seed}: {at: V3; size: number; t: number; mood: Mini; seed: string}) => (
   <group position={at} scale={size}>
-    {[[0, 0, 0, 0.42], [-0.36, -0.08, 0, 0.29], [0.36, -0.08, 0, 0.3], [0.12, 0.24, -0.05, 0.3]].map(([x, y, z, r]) => <mesh key={x} position={[x, y, z]}><sphereGeometry args={[r, 20, 14]} /><meshStandardMaterial color="#e6f8ff" emissive="#7fc9ea" emissiveIntensity={0.35} /></mesh>)}
+    {[[0, 0, 0, 0.42], [-0.36, -0.08, 0, 0.29], [0.36, -0.08, 0, 0.3], [0.12, 0.24, -0.05, 0.3]].map(([x, y, z, r]) => <mesh key={x} position={[x, y, z]}><sphereGeometry args={[r, 20, 14]} /><meshStandardMaterial color="#f4fcff" emissive="#a9e2ff" emissiveIntensity={0.5} /></mesh>)}
     <MiniFace at={[0, 0, 0.44]} size={0.62} mood={mood} t={t} seed={seed} />
   </group>
 );
@@ -408,7 +408,7 @@ const milkdoor = ({scene, t, fps, end}: Context): Staged => {
         <mesh position={[1.05, 3.0, -1.15]}><circleGeometry args={[0.48, 32]} /><meshBasicMaterial color="#ffe14d" toneMapped={false} /></mesh>
         <Box size={[9, 0.3, 2.4]} radius={0.08} color="#8fcbe0" at={[0, -0.75, 0]} />
         <Box size={[9, 0.62, 0.14]} radius={0.05} color="#a9dcec" at={[0, -0.4, 1.1]} />
-        <Milk at={[-0.15, -0.6 + Math.sin(t * 5) * 0.03, 0.1]} size={1.75} t={t} mood="sad" hot={1} />
+        <Milk at={[-0.15, -0.6 + Math.sin(t * 5) * 0.03, 0.1]} size={1.5} t={t} mood="sad" hot={1} />
         <Cylinder top={0.24} bottom={0.3} h={1.3} color="#e0413a" at={[-1.35, 0.05, 0]} /><Cylinder top={0.1} bottom={0.18} h={0.3} color="#fff" at={[-1.35, 0.85, 0]} />
         {/* зонтик */}
         <Tube points={[[0.95, -0.6, -0.2], [0.8, 0.8, -0.2], [0.65, 2.05, -0.2]]} radius={0.04} color="#fff" outline={0.02} />
@@ -420,7 +420,7 @@ const milkdoor = ({scene, t, fps, end}: Context): Staged => {
   const chill = happy ? pop(t, BACK + 0.1) : 0;
   return {
     ...SUNNY, fill: ['#ffb48f', 1.1, [-5, 3, 5]],
-    camera: happy ? [-0.6 + T * 0.3, 2.9, 7.6 - T * 0.3] : [mix(1.4, 0.3, go(t, 0, CUT)), 3, mix(9.6, 8.2, go(t, 0, CUT))], look: [happy ? 0.25 : 0.2, 2.75, 0.4], roll: happy ? 0.04 : -0.03,
+    camera: happy ? [-0.4 + T * 0.3, 2.9, 8.8 - T * 0.4] : [mix(1.4, 0.3, go(t, 0, CUT)), 3, mix(9.6, 8.2, go(t, 0, CUT))], look: [happy ? 0.4 : 0.2, 2.75, 0.4], roll: happy ? 0.04 : -0.03,
     node: (
       <>
         <Galley day={1} hour={8.2} />
@@ -454,14 +454,14 @@ const midnight = ({scene, t, fps, end}: Context): Staged => {
   const face = faceAt(scene, 'frida', t, fps, [[0, 'tired'], [why.start, 'calm'], [thinking.start, 'sad'], [cold.start - 0.2, 'calm'], [cold.start + (cold.end - cold.start) * 0.55, 'joy'], [cold.end + 0.1, 'hurt']], {look: shy > 0.3 ? [-0.9, -0.1] : [0.75, 0.55]});
   return {
     ...MOON, ambient: ['#7f86f0', 0.7], fill: ['#ffc58a', 0.8, [-4, 4, 6]],
-    camera: [mix(-3.4, -2.3, go(t, 0, end)), mix(3.6, 2.9, go(t, 0, end)), mix(11.6, 9.6, go(t, 0, end, Easing.inOut(Easing.sin)))], look: [0.1, 2.35, 0.6], roll: 0.02,
+    camera: [mix(-2.2, -1.1, go(t, 0, end)), mix(3.8, 3.1, go(t, 0, end)), mix(12.2, 10.4, go(t, 0, end, Easing.inOut(Easing.sin)))], look: [0.15, 2.4, 0.6], roll: 0.02,
     node: (
       <>
         <Galley hour={0.02} />
-        <Fridge face={face} tone={NIGHT_TONE} door={0.72} light={1.5} inside={<Food t={t} lemon={pat > 0.5 ? 'love' : 'sad'} />} left={REST.left}
+        <Fridge face={face} tone={NIGHT_TONE} door={0.92} light={1.8} inside={<Food t={t} lemon={pat > 0.5 ? 'love' : 'sad'} />} right={REST.right}
           magnets={<group position={[-0.75, 1.08, 0.04]} rotation={[0, 0, 0.2]} scale={1 + pat * 0.25 * Math.abs(Math.sin(t * 5))}><Magnet kind="heart" color="#ff4d6d" /></group>}
-          right={arm(REST.right, {to: [1.75, 2.05 + tap, 2.75], bend: [0.75, 0.6, 0], turn: 0.9}, pat)} />
-        <group position={[1.05, 0, 2.75]}><OwnerBack sigh={Math.sin(t * 2)} turn={-0.12 + Math.sin(t * 0.9) * 0.03} /></group>
+          left={arm(REST.left, {to: [0.42, 1.75 + tap, 3.4], bend: [-0.55, -0.35, 0.3], turn: -1.1}, pat)} />
+        <group position={[0.98, 0, 2.7]} scale={0.88}><OwnerBack sigh={Math.sin(t * 2)} turn={-0.12 + Math.sin(t * 0.9) * 0.03} /></group>
         {/* мысли хозяина */}
         {t > thinking.start && t < cold.start + 0.3 && [0, 1, 2].map((i) => <mesh key={i} position={[1.35 + i * 0.22, 3.55 + i * 0.42 + Math.sin(t * 2 + i) * 0.05, 2.6]} scale={pop(t, thinking.start + 0.1 + i * 0.18) * (0.09 + i * 0.09) * (1 - go(t, cold.start, cold.start + 0.3))}><sphereGeometry args={[1, 18, 12]} /><meshBasicMaterial color="#fff" /></mesh>)}
         {Array.from({length: 14}, (_, i) => { const life = (t * 0.16 + random(`dm${i}`)) % 1; return <mesh key={i} position={[(random(`dx${i}`) - 0.3) * 3, 0.6 + life * 4, 1.6 + random(`dz${i}`)]} scale={0.03 * Math.sin(life * Math.PI)}><sphereGeometry args={[1, 8, 6]} /><meshBasicMaterial color="#e6fbff" toneMapped={false} /></mesh>; })}
@@ -483,7 +483,7 @@ const fifteen = ({scene, t, fps}: Context): Staged => {
   const held: V3 = [-1.2 + 2.2 * Math.cos(door), 2.6, 1.35 + 2.2 * Math.sin(door)];
   return {
     ...MOON, ambient: ['#7a80f5', mix(0.55, 0.85, wide)], fill: glow > 0 ? ['#ffc21f', 1 + glow * 7, [-3.6, 3.4, 3]] : ['#7ad7ff', 0.6 + wide, [-3, 4, 5]],
-    camera: [mix(0.9, -1.7, wide), mix(3.1, 2.9, wide), mix(9.4 - creep * 1.2, 9.6, wide)], look: [mix(0.45, -0.2, wide), 2.75, 0.2], roll: mix(-0.04, 0.03, wide) + ring(t, GRAB + 0.2, 26, 6) * 0.03,
+    camera: [mix(0.9, -1.7, wide), mix(3.1, 2.9, wide), mix(10.4 - creep * 1.2, 9.8, wide)], look: [mix(0.4, -0.2, wide), 2.75, 0.2], roll: mix(-0.04, 0.03, wide) + ring(t, GRAB + 0.2, 26, 6) * 0.03,
     node: (
       <>
         <Galley hour={2.4} />
@@ -491,7 +491,7 @@ const fifteen = ({scene, t, fps}: Context): Staged => {
           <Fridge face={face} tone={NIGHT_TONE} door={door} inside={<Food t={t} lemon="happy" lemonAt={[-0.35, 2.76 + Math.abs(Math.sin(t * 8)) * 0.12, 0.35]} />} {...REST} />
         </group>
         {(t < saw.end + 0.4 || t > GRAB - 0.3) && <OwnerHand from={[hand[0] + 3.2, 1.7, 4.4]} to={t > GRAB ? held : [hand[0] + frozen, hand[1] + frozen, hand[2]]} grip={t > GRAB - 0.05 ? 1 : 0.15 + Math.sin(t * 9) * 0.15 * (t < dont.start - 0.1 ? 1 : 0)} />}
-        {t > num.start - 0.05 && <Sign at={[0.55, 5.85, 0.8]} text="×15" color="#e0315c" w={1.5} size={pop(t, num.start) * 1.3} turn={-0.09} />}
+        {t > num.start - 0.05 && <Sign at={[0.55, 5.65, 0.9]} text="×15" color="#e0315c" w={1.5} size={pop(t, num.start) * 1.05} turn={-0.09} />}
       </>
     ),
     over: glow > 0 ? <div style={{position: 'absolute', inset: 0, background: `linear-gradient(90deg, rgba(255,196,40,${0.55 * glow}), transparent 55%)`}} /> : undefined,
