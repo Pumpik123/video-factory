@@ -1,0 +1,82 @@
+name: Собрать видео
+
+on:
+  push:
+    branches: [main]
+    paths: ["videos/*.json"]
+  pull_request:
+    paths: ["videos/*.json", "src/**", "scripts/**", "package*.json", "requirements.txt", ".github/workflows/render.yml"]
+  workflow_dispatch:
+    inputs:
+      video:
+        description: "Имя файла из папки videos без .json (пусто = самый новый)"
+        required: false
+
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    # Из чужих форков ничего не запускаем
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    permissions:
+      contents: write # нужно, чтобы выложить MP4 в Releases
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Выбрать ролики
+        env:
+          INPUT: ${{ inputs.video }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: bash scripts/pick.sh | tee videos.txt
+
+      - name: Установить инструменты
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
+          npm ci
+          pip install -q -r requirements.txt
+          npx remotion browser ensure
+          npx tsc --noEmit
+
+      - name: Проверить запасной голос
+        if: github.event_name == 'pull_request'
+        run: python scripts/prepare.py "$(head -1 videos.txt)" --engine piper
+
+      - name: Озвучить и отрендерить
+        run: |
+          mkdir -p out
+          while read -r file; do
+            slug=$(basename "$file" .json)
+            echo "::group::$slug"
+            python scripts/prepare.py "$file"
+            npx remotion render src/index.ts Video "out/$slug.mp4" --props=build/props.json \
+              --gl=swangle --concurrency=100% --codec=h264 --crf=20 --color-space=bt709 --pixel-format=yuv420p --log=info < /dev/null
+            cp build/engine.txt "out/$slug.engine"
+            echo "::endgroup::"
+          done < videos.txt
+          ls -lh out
+
+      - name: Выложить в Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          PREVIEW: ${{ github.event_name == 'pull_request' }}
+        run: bash scripts/publish.sh
