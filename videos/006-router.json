@@ -126,18 +126,18 @@
    "sfx": []
   },
   {
-   "shot": "rowan-red",
-   "music": "none",
+   "shot": "rowan-slow",
+   "music": "sneaky",
    "tail": 0.5,
    "lines": [
     {
      "who": "rowan",
-     "text": "Wait. Why is my light red?",
+     "text": "Wait. Why is everything so slow? Is it me?",
      "gap": 0.35
     },
     {
-     "who": "rowan",
-     "text": "Is it me?",
+     "who": "walter",
+     "text": "No, kid. That is my update.",
      "gap": 0.35
     }
    ],

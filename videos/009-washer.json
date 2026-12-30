@@ -136,9 +136,10 @@
      "gap": 0.35
     },
     {
-     "who": "wanda",
-     "text": "You saw nothing.",
-     "gap": 0.35
+     "who": "phil",
+     "text": "This is how I die!",
+     "gap": 0.35,
+     "style": "Panicking, melodramatic, muffled, shouting from inside a machine."
     }
    ],
    "sfx": []

@@ -144,6 +144,11 @@
      "who": "tony",
      "text": "I said what I said.",
      "gap": 0.35
+    },
+    {
+     "who": "frida",
+     "text": "I saw that.",
+     "gap": 0.35
     }
    ],
    "sfx": []

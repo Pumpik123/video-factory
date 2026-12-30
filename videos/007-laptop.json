@@ -127,17 +127,30 @@
   },
   {
    "shot": "walter-people",
-   "music": "none",
+   "music": "sneaky",
    "tail": 0.5,
    "lines": [
     {
      "who": "walter",
      "text": "People. They always want a new one.",
      "gap": 0.35
-    },
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "walter-night",
+   "music": "none",
+   "tail": 0.5,
+   "lines": [
     {
      "who": "walter",
-     "text": "One more tab? Fine. Here we go.",
+     "text": "Finally. Some peace and quiet.",
+     "gap": 0.35
+    },
+    {
+     "who": "bella",
+     "text": "Rise and suffer!",
      "gap": 0.35
     }
    ],

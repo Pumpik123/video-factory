@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        video: [004-toaster, 005-router, 006-alarm, 007-washer, 008-microwave, 009-laptop]
+        video: [003-toaster, 005-microwave, 006-router, 007-laptop, 008-alarm, 009-washer]
     steps:
       - uses: actions/checkout@v7
         with:

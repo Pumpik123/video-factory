@@ -116,18 +116,18 @@
    "sfx": []
   },
   {
-   "shot": "bella-sunday",
-   "music": "none",
+   "shot": "bella-socks",
+   "music": "sneaky",
    "tail": 0.5,
    "lines": [
     {
      "who": "bella",
-     "text": "Oh. It's Sunday.",
+     "text": "Now put on your socks! Wait! Where is the other one?",
      "gap": 0.35
     },
     {
-     "who": "bella",
-     "text": "Rise and suffer!",
+     "who": "wanda",
+     "text": "What sock?",
      "gap": 0.35
     }
    ],

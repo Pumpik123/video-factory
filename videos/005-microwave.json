@@ -134,10 +134,23 @@
      "who": "mike",
      "text": "People! Always hungry, never patient! I love you!",
      "gap": 0.35
-    },
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "shot": "mike-wifi",
+   "music": "sneaky",
+   "tail": 0.5,
+   "lines": [
     {
      "who": "mike",
-     "text": "Done! Mostly.",
+     "text": "And when I run, the Wi-Fi goes crazy! Who did that?",
+     "gap": 0.35
+    },
+    {
+     "who": "rowan",
+     "text": "Is it me? It's me.",
      "gap": 0.35
     }
    ],
