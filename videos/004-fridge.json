@@ -9,8 +9,8 @@
     { "shot": "fourteen", "music": "sneaky", "tail": 0.6,
       "lines": [
         {"who": "frida", "text": "Fourteen.", "gap": 0.7},
-        {"who": "frida", "text": "You opened me fourteen times tonight.", "gap": 0.45},
-        {"who": "frida", "text": "The food did not change.", "gap": 0.5}
+        {"who": "frida", "text": "You opened me fourteen times tonight.", "tempo": 1.07, "gap": 0.45},
+        {"who": "frida", "text": "The food did not change.", "tempo": 1.07, "gap": 0.5}
       ],
       "sfx": [
         {"name": "slam", "shift": 0.34},
@@ -20,11 +20,11 @@
         {"name": "door", "line": 2, "at": "start", "shift": -0.25},
         {"name": "slam", "line": 2, "at": "end", "shift": 0.43, "gain": 0.7}
       ] },
-    { "shot": "inside", "music": "sad", "tail": 0.7,
+    { "shot": "inside", "music": "sad", "tail": 0.55,
       "lines": [
-        {"who": "frida", "text": "Still one lemon.", "gap": 0.8},
-        {"who": "frida", "text": "Still mustard.", "gap": 0.35},
-        {"who": "frida", "text": "And a soup... with a past.", "gap": 0.4}
+        {"who": "frida", "text": "Still one lemon.", "tempo": 1.07, "gap": 0.8},
+        {"who": "frida", "text": "Still mustard.", "tempo": 1.07, "gap": 0.35},
+        {"who": "frida", "text": "And a soup... with a past.", "tempo": 1.07, "gap": 0.4}
       ],
       "sfx": [
         {"name": "door", "shift": 0},
@@ -34,11 +34,11 @@
         {"name": "whoosh", "line": 2, "at": "start", "shift": -0.4, "gain": 0.6},
         {"name": "bubble", "line": 2, "at": "start", "shift": 0.45}
       ] },
-    { "shot": "rounds", "music": "sneaky", "tail": 0.7,
+    { "shot": "rounds", "music": "sneaky", "tail": 0.55,
       "lines": [
-        {"who": "frida", "text": "At nine, you looked.", "gap": 0.35},
-        {"who": "frida", "text": "At ten, you looked again.", "gap": 0.35},
-        {"who": "frida", "text": "At eleven, you moved the lemon... and looked behind it.", "gap": 0.35}
+        {"who": "frida", "text": "At nine, you looked.", "tempo": 1.07, "gap": 0.35},
+        {"who": "frida", "text": "At ten, you looked again.", "tempo": 1.07, "gap": 0.35},
+        {"who": "frida", "text": "At eleven, you moved the lemon... and looked behind it.", "tempo": 1.07, "gap": 0.35}
       ],
       "sfx": [
         {"name": "door", "shift": 0.12},
@@ -51,9 +51,9 @@
       ] },
     { "shot": "magnets", "music": "sneaky", "tail": 0.6,
       "lines": [
-        {"who": "frida", "text": "You cover me in magnets.", "gap": 0.4},
-        {"who": "frida", "text": "You slam my door.", "gap": 0.4},
-        {"who": "frida", "text": "And you say I'm noisy.", "gap": 0.6}
+        {"who": "frida", "text": "You cover me in magnets.", "tempo": 1.07, "gap": 0.4},
+        {"who": "frida", "text": "You slam my door.", "tempo": 1.07, "gap": 0.4},
+        {"who": "frida", "text": "And you say I'm noisy.", "tempo": 1.07, "gap": 0.6}
       ],
       "sfx": [
         {"name": "stick", "line": 0, "at": "start", "shift": -0.15},
@@ -68,8 +68,8 @@
       ] },
     { "shot": "coldair", "music": "run", "tail": 0.6,
       "lines": [
-        {"who": "frida", "text": "Every time, my cold air falls out onto the floor.", "gap": 0.5},
-        {"who": "frida", "text": "And I start cooling all over again.", "gap": 0.4}
+        {"who": "frida", "text": "Every time, my cold air falls out onto the floor.", "tempo": 1.07, "gap": 0.5},
+        {"who": "frida", "text": "And I start cooling all over again.", "tempo": 1.07, "gap": 0.4}
       ],
       "sfx": [
         {"name": "door", "shift": 0.08},
@@ -84,9 +84,9 @@
       ] },
     { "shot": "milkdoor", "music": "sneaky", "tail": 0.3,
       "lines": [
-        {"who": "frida", "text": "And the milk does not live in my door.", "gap": 0.4},
-        {"who": "frida", "text": "That is my warmest spot.", "gap": 0.35},
-        {"who": "frida", "text": "You're welcome.", "gap": 0.4}
+        {"who": "frida", "text": "And the milk does not live in my door.", "tempo": 1.07, "gap": 0.4},
+        {"who": "frida", "text": "That is my warmest spot.", "tempo": 1.07, "gap": 0.35},
+        {"who": "frida", "text": "You're welcome.", "tempo": 1.07, "gap": 0.4}
       ],
       "sfx": [
         {"name": "wrong", "line": 0, "at": "start", "shift": -0.3, "gain": 0.6},
@@ -94,21 +94,21 @@
         {"name": "fan", "line": 1, "at": "start", "shift": 0, "gain": 0.6},
         {"name": "chill", "line": 2, "at": "start", "shift": -0.15, "gain": 0.9}
       ] },
-    { "shot": "midnight", "music": "sad", "tail": 0.8,
+    { "shot": "midnight", "music": "sad", "tail": 0.7,
       "lines": [
-        {"who": "frida", "text": "But I know why you come here.", "gap": 0.6},
-        {"who": "frida", "text": "You are not hungry. You are thinking.", "gap": 0.4},
-        {"who": "frida", "text": "I am cold. Not heartless.", "gap": 0.6}
+        {"who": "frida", "text": "But I know why you come here.", "tempo": 1.07, "gap": 0.6},
+        {"who": "frida", "text": "You are not hungry. You are thinking.", "tempo": 1.07, "gap": 0.4},
+        {"who": "frida", "text": "I am cold. Not heartless.", "tempo": 1.07, "gap": 0.6}
       ],
       "sfx": [
         {"name": "crickets", "shift": 0.1, "gain": 0.7},
         {"name": "heart", "line": 2, "at": "end", "shift": -0.55, "gain": 0.8}
       ] },
-    { "shot": "fifteen", "music": "none", "tail": 1.3,
+    { "shot": "fifteen", "music": "none", "tail": 1.1,
       "lines": [
-        {"who": "frida", "text": "Don't.", "gap": 1.5},
-        {"who": "frida", "text": "I saw that.", "gap": 1.0},
-        {"who": "frida", "text": "Fifteen.", "gap": 1.6},
+        {"who": "frida", "text": "Don't.", "gap": 1.2},
+        {"who": "frida", "text": "I saw that.", "gap": 0.8},
+        {"who": "frida", "text": "Fifteen.", "gap": 1.3},
         {"who": "mike", "text": "Done! ...Mostly.", "say": "Done! Mostly.", "gap": 0.9, "gain": 0.8}
       ],
       "sfx": [

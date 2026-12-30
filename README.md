@@ -48,7 +48,7 @@
 | Поле сцены | Значения |
 |---|---|
 | `shot` | готовая постановка из `src/home/shots.tsx`: `dying`, `flashback`, `charge`, `sprint`, `lecture`, `toaster`, `pillow`, `dark`; холодильник (`src/home/frida.tsx`): `fourteen`, `inside`, `rounds`, `magnets`, `coldair`, `milkdoor`, `midnight`, `fifteen` |
-| `lines` | реплики: `who` (герой), `text` (субтитр), `say` (как произнести), `style` (как сыграть), `gap` (пауза до), `gain` (громкость), `cut` (оборвать последнее слово через столько секунд) |
+| `lines` | реплики: `who` (герой), `text` (субтитр), `say` (как произнести), `style` (как сыграть), `gap` (пауза до), `gain` (громкость), `tempo` (темп, 1 = как записано), `cut` (оборвать последнее слово через столько секунд) |
 | `music` | `sad`, `sneaky`, `run`, `happy`, `none` |
 | `sfx` | звуки: `name`, `line`, `at` (`start`/`end`), `shift`, `gain`; список в `scripts/sound.py` |
 | `tail` | пауза в конце сцены, секунды |

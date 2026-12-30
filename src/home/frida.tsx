@@ -229,7 +229,7 @@ const fourteen = ({scene, t, fps, end}: Context): Staged => {
             right={arm(REST.right, {to: [1.0 + Math.sin(t * 10) * 0.05, 2.5 + Math.sin(t * 10) * 0.1, 1.9], bend: [0.6, -0.25, 0], hand: 'point', turn: 0.15}, accuse)} />
         </group>
         {t < SHUT + 0.5 && <OwnerHand from={[4.6 + leave * 2, 2.1, 4.4]} to={[edge[0] + 0.45 + leave * 3, edge[1] - 0.2, edge[2] + 0.25]} />}
-        {t > you.start + 0.5 && <Sign at={[0.5, 5.12 + show * 0.55, 0.9]} text="×14" color="#e0315c" w={1.5} size={pop(t, you.start + 0.55) * (1 + ring(t, you.start + 0.9, 16, 5) * 0.25)} turn={-0.09} />}
+        {t > you.start + 0.5 && <Sign at={[0.5, 5.12 + show * 0.25, 0.9]} text="×14" color="#e0315c" w={1.5} size={pop(t, you.start + 0.55) * (1 + ring(t, you.start + 0.9, 16, 5) * 0.25)} turn={-0.09} />}
       </>
     ),
   };
@@ -279,7 +279,7 @@ const rounds = ({scene, t, fps, end}: Context): Staged => {
   const lift = go(t, eleven.start + 0.75, eleven.start + 1.15), poke = go(t, behind - 0.1, behind + 0.25);
   const lemonAt: V3 = [mix(-0.35, -0.62, lift), 2.76 + lift * 0.42, 0.35 + lift * 0.5];
   const cam = ([[-2.6, 3.4, 9.6], [-3.6, 1.5, 8.4], [mix(1.5, 0.7, go(T, 0.4, 1.4)), mix(4, 3.6, go(T, 0.4, 1.4)), mix(8.4, 5.6, go(T, 0.4, 1.4))]] as V3[])[n];
-  const look = ([[-0.5, 2.7, 0.5], [-0.6, 3.1, 0.5], [-0.2, mix(3, 3.12, go(T, 0.4, 1.4)), 0.4]] as V3[])[n];
+  const look = ([[-0.5, 2.7, 0.5], [-0.6, 3.1, 0.5], [-0.42, mix(3, 3.12, go(T, 0.4, 1.4)), 0.4]] as V3[])[n];
   const reach = outer(t, from, from + 0.25) * (1 - go(t, shut, shut + 0.3));
   return {
     ...MOON, fill: ['#ffb070', 1, [-4, 5, 5]], camera: [cam[0] + T * 0.15, cam[1], cam[2] - T * 0.12], look, roll: [0.03, -0.08, 0][n] + ring(t, shut, 26, 7) * 0.03,
@@ -477,7 +477,7 @@ const fifteen = ({scene, t, fps}: Context): Staged => {
   const creep = go(t, 0.1, dont.start - 0.25, Easing.linear) , back = go(t, saw.start + 0.1, saw.end + 0.25), dash = go(t, GRAB - 0.28, GRAB, Easing.in(Easing.quad));
   const x = mix(mix(4.3, 1.75, creep) + Math.sin(t * 9) * 0.1 * (t < dont.start ? 1 : 0), 4.6, back), frozen = t > dont.start - 0.1 && t < saw.start ? Math.sin(t * 55) * 0.02 : 0;
   const door = 1.15 * go(t, GRAB, GRAB + 0.28, Easing.out(Easing.back(1.5))), wide = go(t, GRAB, GRAB + 0.3);
-  const face = faceAt(scene, 'frida', t, fps, [[0, 'tired'], [dont.start - 0.15, 'anger'], [saw.start - 0.2, 'special'], [saw.end + 0.2, 'sarcasm'], [GRAB, 'surprise'], [num.start - 0.1, 'special'], [DING + 0.1, 'surprise'], [mike.start + 0.5, 'tired'], [mike.end, 'special']],
+  const face = faceAt(scene, 'frida', t, fps, [[0, 'tired'], [dont.start - 0.15, 'anger'], [saw.start - 0.2, 'special'], [saw.end + 0.2, 'sarcasm'], [GRAB, 'surprise'], [num.start - 0.1, 'special'], [DING + 0.1, 'calm'], [mike.start + 0.5, 'tired'], [mike.end, 'special']],
     {blink: t < dont.start - 0.12 ? 1 : 0, look: t > dont.start - 0.12 && t < GRAB ? [1, 0.25] : t > DING ? [-1.1, 0] : undefined});
   const hand: V3 = [mix(x, 1.35, dash), 2.55 + (t < dont.start ? Math.abs(Math.sin(t * 9)) * 0.1 : 0), 1.65];
   const held: V3 = [-1.2 + 2.2 * Math.cos(door), 2.6, 1.35 + 2.2 * Math.sin(door)];

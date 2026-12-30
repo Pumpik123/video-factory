@@ -2,9 +2,6 @@ name: Голоса героев
 
 on:
   workflow_dispatch:
-  push:
-    branches: [claude/project-thread-dcf189]
-    paths: ["videos/004-fridge.json"]
 
 concurrency:
   group: cast-${{ github.ref }}
