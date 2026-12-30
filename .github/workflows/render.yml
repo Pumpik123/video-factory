@@ -20,9 +20,32 @@ permissions:
   contents: read
 
 jobs:
-  render:
+  pick:
     # Из чужих форков ничего не запускаем
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    outputs:
+      videos: ${{ steps.pick.outputs.videos }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Выбрать ролики
+        id: pick
+        env:
+          INPUT: ${{ inputs.video }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          bash scripts/pick.sh | tee videos.txt
+          echo "videos=$(jq -Rnc '[inputs]' < videos.txt)" >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: pick
+    strategy: # каждый ролик рендерится на своей машине, поэтому они не ждут друг друга
+      fail-fast: false
+      matrix:
+        video: ${{ fromJSON(needs.pick.outputs.videos) }}
     runs-on: ubuntu-latest
     timeout-minutes: 330
     permissions:
@@ -30,7 +53,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v7
         with:
@@ -41,11 +63,10 @@ jobs:
           python-version: "3.12"
           cache: pip
 
-      - name: Выбрать ролики
+      - name: Записать имя ролика
         env:
-          INPUT: ${{ inputs.video }}
-          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
-        run: bash scripts/pick.sh | tee videos.txt
+          VIDEO: ${{ matrix.video }}
+        run: echo "$VIDEO" > videos.txt
 
       - name: Установить инструменты
         run: |
@@ -62,7 +83,7 @@ jobs:
         uses: actions/cache/restore@v6
         with:
           path: voice-cache
-          key: voice-${{ github.run_id }}-${{ github.run_attempt }}
+          key: voice-${{ github.run_id }}-${{ github.run_attempt }}-${{ strategy.job-index }}
           restore-keys: voice-
 
       - name: Озвучить и отрендерить
@@ -84,7 +105,7 @@ jobs:
         uses: actions/cache/save@v6
         with:
           path: voice-cache
-          key: voice-${{ github.run_id }}-${{ github.run_attempt }}
+          key: voice-${{ github.run_id }}-${{ github.run_attempt }}-${{ strategy.job-index }}
 
       - name: Выложить в Releases
         env:

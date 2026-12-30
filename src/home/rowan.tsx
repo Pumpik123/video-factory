@@ -130,7 +130,7 @@ const cabinet = (c: Context): Staged => {
 /** 4. Палец тянется к кнопке: выкл, десять секунд. */
 const restart = (c: Context): Staged => {
   const {scene, t, fps, end} = c, [finger, off] = scene.lines, {nod} = talk(c, 'rowan'), press = off.start + 0.05, dark = go(t, press, press + 0.18), life = go(t, inside(off, 0.5), inside(off, 0.62));
-  const come = go(t, 0.2, press - 0.08, Easing.in(Easing.quad)), jolt = ring(t, press, 26, 5), count = Math.max(1, 10 - Math.floor(go(t, press, off.end + 0.3, Easing.linear) * 10));
+  const come = go(t, 0.2, press - 0.08, Easing.out(Easing.quad)), jolt = ring(t, press, 26, 5), count = Math.max(1, 10 - Math.floor(go(t, press, off.end + 0.3, Easing.linear) * 10));
   const face = faceAt(scene, 'rowan', t, fps, [[0, 'surprise'], [finger.start, 'fear'], [press, 'special'], [press + 0.5, 'tired'], [inside(off, 0.5), 'surprise']], {look: t < press ? [1, mix(-1, -0.3, come)] : undefined});
   const memories = [['heart', '#ff5d73'], ['star', '#ffd23f'], ['wifi', '#7fd8ff'], ['note', '#8dff9e']] as const;
   return {
@@ -142,7 +142,7 @@ const restart = (c: Context): Staged => {
         <group position={[Math.sin(t * 47) * 0.03 * come * (1 - dark), life * (0.25 + Math.sin(t * 2.4) * 0.12), 0.4]} rotation={[nod - life * 0.2, -come * 0.1 * (1 - dark), jolt * 0.08 + life * Math.sin(t * 1.5) * 0.08]} scale={S}>
           <Router face={face} skin={dark > 0.5 && life < 0.5 ? '#8f82b8' : undefined} on={dark > 0.5 ? [0, 0, 0, 0] : blinkLights(t * 2)} ears={[0.2 + dark * 0.55, 0.2 + dark * 0.65]} limbs={dark < 0.5 ? panic(t) : {left: {to: [-1.75, 0.5 + life * 0.8, 0.3]}, right: {to: [1.75, 0.5 + life * 0.8, 0.3]}}} />
         </group>
-        <OwnerHand pose="point" at={[mix(4.0, 1.98, come) + dark * go(t, press + 0.2, press + 0.6) * 4, mix(3.6, 1.75, come), 1.0]} turn={[0, 0, 1.75]} size={0.72} />
+        <OwnerHand pose="point" at={[mix(4.0, 1.85, come) + dark * go(t, press + 0.2, press + 0.6) * 4, mix(3.6, 1.75, come), 1.0]} turn={[0, 0, 1.75]} size={0.72} />
         {/* вся жизнь перед глазами */}
         {life > 0 && memories.map(([name, color], i) => { const a = t * 1.5 + i * 1.57; return <group key={name} position={[Math.cos(a) * 1.55, 2.0 + Math.sin(a) * 1.25, 1.2 + Math.sin(a) * 0.3]} scale={life}><Box size={[0.95, 0.75, 0.05]} radius={0.02} color="#fff" outline={0.025} turn={[0, 0, Math.sin(a) * 0.2]} /><Icon name={name} color={color} at={[0, 0, 0.06]} size={0.6} /></group>; })}
         {dark > 0.4 && <Sign at={[0, 3.05, -0.6]} text={`${count}`} color="#4a3b9c" w={1.1} size={0.95 + ring((t * 3) % 1, 0, 20, 8) * 0.06} />}
@@ -219,7 +219,7 @@ const people = (c: Context): Staged => {
         {/* руки с телефонами, соединённые светящимися нитями */}
         {spots.map(([x, y, color], i) => { const inn = go(t, 0.1 + i * 0.1, 0.55 + i * 0.1, Easing.out(Easing.back(1.4))), k = go(link, i * 0.2, i * 0.2 + 0.4); return (
           <group key={color}>
-            <OwnerHand pose="grab" at={[mix(x * 3, x, inn), y - 0.45, 0.8]} turn={[0, 0, y > 2 ? -Math.sign(x) * 0.95 : -x * 0.35]} size={0.36} sleeve={color}><Box size={[1, 1.7, 0.16]} radius={0.07} color="#1a1833" at={[0, 1.05, 0.35]} /><Box size={[0.86, 1.5, 0.05]} radius={0.02} color="#fff" glow={0.5} at={[0, 1.05, 0.44]} /><Icon name="heart" color="#ff5d73" at={[0, 1.05, 0.5]} size={0.7 * (k > 0.95 ? 1 + Math.sin(t * 8 + i) * 0.12 : 0.001)} /></OwnerHand>
+            <OwnerHand pose="grab" at={[mix(x * 3, x, inn), y - 0.45, 0.8]} turn={[0, 0, y > 2 ? Math.sign(x) * 0.95 : -x * 0.35]} size={0.36} sleeve={color}><Box size={[1, 1.7, 0.16]} radius={0.07} color="#1a1833" at={[0, 1.05, 0.35]} /><Box size={[0.86, 1.5, 0.05]} radius={0.02} color="#fff" glow={0.5} at={[0, 1.05, 0.44]} /><Icon name="heart" color="#ff5d73" at={[0, 1.05, 0.5]} size={0.7 * (k > 0.95 ? 1 + Math.sin(t * 8 + i) * 0.12 : 0.001)} /></OwnerHand>
             {k > 0.05 && <Tube points={arc(x, y).map((p) => mix3([0, 1.7, 0.2], p, k))} radius={0.03} color="#ffb8e6" outline={0} glow={1.2} />}
           </group>); })}
         <Rising t={t} from={me.start} at={[0, 1.9, 1.3]} name="heart" color="#ff5d93" n={6} />
