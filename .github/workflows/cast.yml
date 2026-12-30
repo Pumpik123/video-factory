@@ -1,0 +1,63 @@
+name: Голоса героев
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["cast.json"]
+  workflow_dispatch:
+
+concurrency:
+  group: cast-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        job: [cast, lines 1, lines 2, lines 3]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q -r requirements-qwen.txt
+      - name: Записать
+        env:
+          JOB: ${{ matrix.job }}
+        run: |
+          video=$(ls videos/*.json | sort | tail -1)
+          # shellcheck disable=SC2086
+          python scripts/cast_voices.py $JOB "$video"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.job }}
+          path: samples/*
+
+  publish:
+    needs: record
+    if: always() && needs.record.result != 'skipped' && needs.record.result != 'cancelled'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: samples
+          merge-multiple: true
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tar czf takes.tar.gz -C samples .
+          gh release view cast-voices >/dev/null 2>&1 || gh release create cast-voices --prerelease --title "Голоса героев" --notes "Рабочие дубли озвучки."
+          gh release upload cast-voices takes.tar.gz --clobber

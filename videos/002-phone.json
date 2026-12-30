@@ -1,0 +1,43 @@
+{
+  "title": "Your Phone at 1%",
+  "format": "vertical",
+  "fps": 30,
+  "theme": "home",
+  "voice": { "engine": "qwen", "language": "English", "speed": 1 },
+  "music": true,
+  "scenes": [
+    { "shot": "dying", "lines": [
+      { "who": "phil", "text": "One percent.", "style": "Dying, weak, gasping whisper, dramatic pause, very tragic." },
+      { "who": "phil", "text": "Tell my apps... I loved them.", "style": "Last words on a deathbed, melodramatic, trembling, sobbing, long pause in the middle." }
+    ] },
+    { "shot": "flashback", "lines": [
+      { "who": "phil", "text": "You had all day to charge me.", "style": "Accusing, bitter, fast, indignant." },
+      { "who": "phil", "text": "But no.", "style": "Flat, bitter, sarcastic." },
+      { "who": "phil", "text": "“One more video.”", "style": "Mocking imitation of a silly whiny person, exaggerated sing-song." },
+      { "who": "phil", "text": "That was forty videos ago.", "style": "Outraged, voice rising and cracking on the word forty." }
+    ] },
+    { "shot": "charge", "lines": [
+      { "who": "phil", "text": "Oh! Sweet electricity! I'm back!", "style": "Ecstatic, shouting with joy, reborn, triumphant, very high energy." }
+    ] },
+    { "shot": "sprint", "lines": [
+      { "who": "phil", "text": "I sprint to about eighty percent.", "style": "Fast, excited, out of breath from running, like a sports commentator." },
+      { "who": "phil", "text": "Then I slow down.", "style": "Suddenly slow, relaxed, smug, stretched words." },
+      { "who": "phil", "text": "That's not laziness. That's me protecting my battery.", "style": "Dignified, proud, slightly defensive, explaining clearly." }
+    ] },
+    { "shot": "lecture", "lines": [
+      { "who": "phil", "text": "And you don't have to drain me to zero first.", "style": "Stern strict teacher, lecturing, emphasis on zero." },
+      { "who": "phil", "text": "Who told you that?", "style": "Suspicious, interrogating, sharp." },
+      { "who": "phil", "text": "The toaster?", "style": "Incredulous, contemptuous, voice jumping up." }
+    ] },
+    { "shot": "toaster", "lines": [
+      { "who": "tony", "text": "I said what I said." }
+    ] },
+    { "shot": "pillow", "lines": [
+      { "who": "phil", "text": "Just keep me cool.", "style": "Calm, friendly, reasonable." },
+      { "who": "phil", "text": "So please, not under the pi—", "say": "So please, not under the pillow!", "cut": 0.17, "style": "Pleading, quickly growing into panic, alarmed." }
+    ] },
+    { "shot": "dark", "lines": [
+      { "who": "phil", "text": "...Every night.", "say": "Every night.", "style": "Quiet, muffled, deadpan, tired, resigned, slow." }
+    ] }
+  ]
+}
