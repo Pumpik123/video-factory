@@ -1,6 +1,6 @@
 """Записывает короткие образцы бесплатных голосов, чтобы выбрать на слух.
 
-Запуск: python scripts/voice_samples.py light|qwen-ready|qwen-design
+Запуск: python scripts/voice_samples.py edge|light|qwen-ready|qwen-design
 """
 import subprocess
 import sys
@@ -31,6 +31,23 @@ def attempt(name, make):
         print(f"{name}: {time.time() - start:.0f} с", flush=True)
     except Exception as err:
         print(f"::warning::{name}: {type(err).__name__}: {err}", flush=True)
+
+
+def edge():
+    voices = ["ru-RU-DmitryNeural", "ru-RU-SvetlanaNeural"]
+    voices += [f"en-US-{n}MultilingualNeural" for n in ("Andrew", "Brian", "Ava", "Emma")]
+    for voice in voices:
+        name = "edge-" + voice.split("-")[2].replace("MultilingualNeural", "").replace("Neural", "").lower()
+
+        def make():
+            for left in (2, 1, 0):
+                done = subprocess.run(["edge-tts", "--voice", voice, "--rate=-10%", "--text", TEXT,
+                                       "--write-media", "raw.mp3"], timeout=60, capture_output=True, text=True)
+                if done.returncode == 0:
+                    return finish("raw.mp3", name)
+                time.sleep(5 if left else 0)
+            raise RuntimeError(done.stderr.strip().splitlines()[-1][:200])
+        attempt(name, make)
 
 
 def light():
@@ -82,6 +99,6 @@ def qwen(kind):
         attempt(name, make)
 
 
-{"light": light, "qwen-ready": lambda: qwen("CustomVoice"), "qwen-design": lambda: qwen("VoiceDesign")}[sys.argv[1]]()
+{"edge": edge, "light": light, "qwen-ready": lambda: qwen("CustomVoice"), "qwen-design": lambda: qwen("VoiceDesign")}[sys.argv[1]]()
 if not list(OUT.glob("*.mp3")):
     sys.exit("Ни один образец не записан")

@@ -7,6 +7,7 @@ on:
 
 concurrency:
   group: voices-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -20,6 +21,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - {set: edge, packages: edge-tts==7.4.3}
           - {set: light, packages: piper-tts==1.9.3 silero==0.5.5 silero-stress==1.5 soundfile}
           - {set: qwen-ready, packages: qwen-tts==0.1.1 soundfile}
           - {set: qwen-design, packages: qwen-tts==0.1.1 soundfile}
