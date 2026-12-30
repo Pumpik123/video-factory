@@ -157,6 +157,7 @@ def soundtrack(video, dst):
     # Под голосом музыка становится тише
     width = int(.12 * RATE)
     voice = np.convolve(voice[::48], np.ones(width // 48) / (width // 48), "same").repeat(48)[:len(music)]
+    music *= float(video["music"])  # true = 1, 0.5 = вдвое тише
     mix = music * (.5 - .27 * voice) + effects * (.42 - .14 * voice)
     mix = np.tanh(mix[:n] * 1.1)
     tail = int(.15 * RATE)

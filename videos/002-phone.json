@@ -4,7 +4,7 @@
   "fps": 30,
   "theme": "home",
   "voice": {"engine": "qwen", "language": "English"},
-  "music": true,
+  "music": 0.45,
   "scenes": [
     { "shot": "dying", "music": "sad", "tail": 0.7,
       "lines": [
