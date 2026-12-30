@@ -2,9 +2,6 @@ name: Голоса героев
 
 on:
   workflow_dispatch:
-  push:
-    branches: [claude/project-thread-8fvekj]
-    paths: ["videos/*.json", ".github/workflows/cast.yml"]
 
 concurrency:
   group: cast-${{ github.ref }}
