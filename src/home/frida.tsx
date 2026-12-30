@@ -65,19 +65,21 @@ const Fridge = ({face, tone = LOOKS.frida.skin, door = 0, light = 1, inside, rac
 
 /** Рука хозяина: тянется из from к to. grip: насколько согнуты пальцы. */
 const OwnerHand = ({from, to, grip = 0, point = false, size = 1}: {from: V3; to: V3; grip?: number; point?: boolean; size?: number}) => {
-  const angle = Math.atan2(to[1] - from[1], to[0] - from[0]), wrist = mix3(from, to, 0.42);
+  const angle = Math.atan2(to[1] - from[1], to[0] - from[0]), wrist = mix3(from, to, 0.66);
+  const side = to[0] > from[0] ? -1 : 1, tuck = point ? 0.8 : grip; // слева тянется левая рука, справа правая: большой палец всегда снизу
   const sag: V3 = [(from[0] + wrist[0]) / 2, (from[1] + wrist[1]) / 2 - 0.12, (from[2] + wrist[2]) / 2];
   return (
     <>
-      <Tube points={[mix3(from, to, 0.3), mix3(from, to, 0.6), to]} radius={0.2 * size} color={SKIN} />
-      <Tube points={[from, sag, wrist]} radius={0.34 * size} color={SLEEVE} />
-      <group position={to} rotation={[0, 0, angle]} scale={size}>
+      <Tube points={[mix3(from, to, 0.55), mix3(from, to, 0.8), to]} radius={0.19 * size} color={SKIN} />
+      <Tube points={[from, sag, wrist]} radius={0.31 * size} color={SLEEVE} round />
+      <Tube points={[mix3(from, to, 0.6), mix3(from, to, 0.64), mix3(from, to, 0.68)]} radius={0.35 * size} color="#6748e0" round />
+      <group position={to} rotation={[0, 0, angle]} scale={[size, size * side, size]}>
         <Blob at={[0.08, 0, 0]} scale={[0.34, 0.31, 0.17]} color={SKIN} />
         {[0.24, 0.08, -0.08, -0.23].map((y, i) => {
-          const g = point && i > 0 ? 1 : grip, l = 0.42 - Math.abs(i - 1.3) * 0.05;
+          const g = point && i > 0 ? 1 : grip, l = 0.42 - Math.abs(i - 1.3) * 0.05 + (point && i === 0 ? 0.12 : 0);
           return <Tube key={y} points={[[0.26, y, 0.02], [0.26 + l * (0.65 - g * 0.15), y * 1.12, 0.05 + g * 0.1], [0.26 + l * (1.25 - g * 1.05), y * 1.18, 0.04 - g * 0.24]]} radius={0.083} color={SKIN} outline={0.028} round />;
         })}
-        <Tube points={[[0, 0.24, 0.05], [0.18, 0.44, 0.12], [mix(0.36, 0.3, grip), mix(0.5, 0.3, grip), 0.16]]} radius={0.09} color={SKIN} outline={0.028} round />
+        <Tube points={[[-0.02, 0.2, 0.04], [mix(0.16, 0.2, tuck), mix(0.42, 0.35, tuck), 0.1], [mix(0.4, 0.46, tuck), mix(0.52, 0.24, tuck), mix(0.1, 0.17, tuck)]]} radius={0.09} color={SKIN} outline={0.028} round />
       </group>
     </>
   );
