@@ -6,7 +6,7 @@
   "voice": {
     "engine": "auto",
     "name": "ru-RU-DmitryNeural",
-    "rate": "+8%"
+    "speed": 0.88
   },
   "music": true,
   "scenes": [

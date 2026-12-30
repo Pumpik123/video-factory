@@ -3,7 +3,7 @@
   "format": "vertical",
   "fps": 30,
   "theme": "space",
-  "voice": { "engine": "auto", "name": "ru-RU-DmitryNeural", "rate": "+8%" },
+  "voice": { "engine": "auto", "name": "ru-RU-DmitryNeural", "speed": 0.88 },
   "music": true,
   "scenes": [
     {

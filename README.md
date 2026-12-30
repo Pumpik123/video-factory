@@ -20,7 +20,8 @@
 | `format` | `vertical` (Shorts, TikTok), `horizontal` (YouTube), `square` |
 | `theme` | `space` (другие темы добавляются в `src/`) |
 | `voice.engine` | `auto` (Edge-TTS, при сбое Piper), `edge`, `piper`, `none` (без голоса) |
-| `voice.name`, `voice.rate` | голос Edge, например `ru-RU-SvetlanaNeural`, и скорость, например `+8%` |
+| `voice.name` | голос Edge, например `ru-RU-SvetlanaNeural` |
+| `voice.speed` | скорость речи: 1 = обычная, 0.88 = чуть медленнее |
 | `voice.backup` | голос Piper, по умолчанию `ru_RU-dmitri-medium` |
 | `music` | `true` или `false`, тихий синтезированный фон |
 

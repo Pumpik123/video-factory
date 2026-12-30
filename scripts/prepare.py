@@ -46,6 +46,9 @@ def validate(video):
     video.setdefault("title", "")
     video.setdefault("music", True)
     check("engine", video.setdefault("voice", {}).setdefault("engine", "auto"), "voice.engine")
+    speed = video["voice"].setdefault("speed", 0.88)
+    if not isinstance(speed, (int, float)) or not 0.5 <= speed <= 1.5:
+        sys.exit("Ошибка: voice.speed должен быть числом от 0.5 до 1.5")
     for i, scene in enumerate(video["scenes"], 1):
         where = f"сцена {i}"
         scene.setdefault("text", "")
@@ -104,7 +107,7 @@ async def edge_line(text, voice, dst):
     marks = []
     with open(dst, "wb") as f:
         talk = edge_tts.Communicate(text, voice.get("name", "ru-RU-DmitryNeural"),
-                                    rate=voice.get("rate", "+0%"), boundary="WordBoundary")
+                                    rate=f"{(voice['speed'] - 1) * 100:+.0f}%", boundary="WordBoundary")
         async for chunk in talk.stream():
             if chunk["type"] == "audio":
                 f.write(chunk["data"])
@@ -128,8 +131,9 @@ def say_piper(text, voice, raw):
     model = voice.get("backup", "ru_RU-dmitri-medium")
     VOICES.mkdir(parents=True, exist_ok=True)
     if not (VOICES / f"{model}.onnx").exists():
-        run(sys.executable, "-m", "piper.download_voices", model, "--data-dir", VOICES)
-    run(sys.executable, "-m", "piper", "-m", model, "--data-dir", VOICES, "-f", raw, input=text.encode())
+        run(sys.executable, "-m", "piper_tts.download_voices", model, "--data-dir", VOICES)
+    run(sys.executable, "-m", "piper_tts", "-m", model, "--data-dir", VOICES,
+        "--length-scale", round(1 / voice["speed"], 3), "-f", raw, input=text.encode())
     return []
 
 
