@@ -5,8 +5,8 @@ import {Color} from 'three';
 import {Box, Decal, INK, LINE, Tube, type Arm} from './Hero';
 import {Burst, Icon, inside, OwnerHand, Rising, Smoke, talk} from './kit';
 import {LOOKS} from './faces';
-import {Kettle, Mirror} from './newcomers';
-import {Cylinder, Kitchen, Window} from './rooms';
+import {Cup, Kettle, Mirror} from './newcomers';
+import {Kitchen, Window} from './rooms';
 import {clamp, faceAt, go, mix, mix3, pop, ring, type V3} from './motion';
 import {DAY, NIGHT, Sign, type Context, type Staged} from './shots';
 
@@ -96,14 +96,13 @@ const lookIn = (c: Context): Staged => {
   const {scene, t, fps, end} = c, [want] = scene.lines, {nod, bob} = talk(c, 'dolores'), open = go(t, inside(want, 0.72), inside(want, 0.92), Easing.out(Easing.back(1.4))), dive = go(t, want.end - 0.05, end, Easing.in(Easing.cubic));
   const face = faceAt(scene, 'dolores', t, fps, [[0, 'sarcasm'], [want.start, 'calm'], [inside(want, 0.4), 'anger'], [inside(want, 0.7), 'sarcasm']], {look: open > 0.3 ? [0, -0.9] : undefined});
   return {
-    ...DAY, camera: [mix(0.8, 0, go(t, 0, want.end)), mix(mix(2.4, 4.6, open), 4.2, dive), mix(mix(9.2, 9.0, open), 1.2, dive)], look: [0, mix(mix(1.3, 1.5, open), 1.9, dive), 0.2], roll: Math.sin(t * 3) * 0.015, fill: ['#fff2d0', 1.4, [-3, 4, 5]],
+    ...DAY, camera: [mix(0.8, 0, go(t, 0, want.end)), mix(mix(2.4, 7.4, open), 4.0, dive), mix(mix(9.2, 7.6, open), 0.9, dive)], look: [0, mix(mix(1.3, 1.35, open), 1.7, dive), 0.2 - open * 0.1], roll: Math.sin(t * 3) * 0.015, fill: ['#fff2d0', 1.4, [-3, 4, 5]],
     node: (
       <>
         <Room />
         <group position={[0, bob * 0.4, 0.2]} rotation={[nod * 0.5, Math.sin(t * 26) * 0.012, 0]} scale={0.92}>
-          <Kettle face={face} skin={heat(0.35 + Math.sin(t * 8) * 0.06)} on lid={open * 2.3} limbs={{left: hips.left, right: open > 0.3 ? {to: [1.0, 3.55, 0.35], bend: [0.95, 0, 0.1], hand: 'point', turn: 0.8} : {to: [1.75, 1.9, 0.9], bend: [0.25, -0.4, 0], hand: 'point', turn: 0.2 + Math.sin(t * 8) * 0.25}}} />
+          <Kettle face={face} skin={heat(0.35 + Math.sin(t * 8) * 0.06)} on lid={open * 2.3} t={t} water={open > 0.02 ? 1.55 : undefined} limbs={{left: hips.left, right: open > 0.3 ? {to: [1.0, 3.55, 0.35], bend: [0.95, 0, 0.1], hand: 'point', turn: 0.8} : {to: [1.75, 1.9, 0.9], bend: [0.25, -0.4, 0], hand: 'point', turn: 0.2 + Math.sin(t * 8) * 0.25}}} />
           <Steam t={t} power={0.45} />
-          {open > 0.2 && <><mesh position={[0, 2.475, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.86, 40]} /><meshBasicMaterial color="#3f9fe8" toneMapped={false} /></mesh>{Array.from({length: 7}, (_, i) => { const life = (t * 1.4 + i / 7) % 1; return <mesh key={i} position={[Math.cos(i * 2.4) * 0.55, 2.49, Math.sin(i * 2.4) * 0.55]} rotation={[-Math.PI / 2, 0, 0]} scale={0.05 + life * 0.13}><ringGeometry args={[0.7, 1, 20]} /><meshBasicMaterial color="#fff" transparent opacity={1 - life} toneMapped={false} /></mesh>; })}</>}
         </group>
       </>
     ),
@@ -188,7 +187,7 @@ const forget = (c: Context): Staged => {
         <group position={[0, Math.max(0, jolt) * 0.12, 0.2]} rotation={[nod * 0.5, 0, jolt * 0.06 + Math.sin(t * 36) * 0.006 * n]} scale={0.92}><Kettle face={face} skin={heat(k * cool)} on={n > 0} lid={n * 0.12 * (0.5 + 0.5 * Math.sin(t * 33))} limbs={n > 1 ? rage(t) : hips} /><Steam t={t} power={n * 0.3} /></group>
         {hand > 0 && <OwnerHand pose="point" at={[mix(3.8, 1.62, Math.min(1, hand * 1.8)), 0.36 - down * 0.12, 1.94 - down * 0.06]} turn={[-0.35, 0, 1.38]} size={0.62} />}
         {/* пустая чашка так и стоит */}
-        <group position={[-1.75, 0, 1.0]}><Cylinder top={0.36} bottom={0.28} h={0.62} color="#6fd3e8" at={[0, 0.31, 0]} /><mesh position={[0, 0.31, 0]}><cylinderGeometry args={[0.39, 0.31, 0.68, 28]} /><meshBasicMaterial color={INK} side={1} /></mesh><mesh position={[0, 0.625, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.3, 28]} /><meshBasicMaterial color="#2c5e73" /></mesh></group>
+        <group position={[-1.75, 0, 1.0]}><Cup top={0.38} bottom={0.3} h={0.64} color="#6fd3e8" inner="#3f8ba3" /></group>
         {n > 0 && <Sign at={[0.95, 3.75, 0]} text={`x${n + 1}`} color="#e0315c" w={1.4} size={0.75 * pop(t, last)} turn={-0.1} />}
       </>
     ),
@@ -197,20 +196,27 @@ const forget = (c: Context): Staged => {
 
 /** 8. Но когда грустно, вы идёте ко мне. */
 const tea = (c: Context): Staged => {
-  const {scene, t, fps, end} = c, [but] = scene.lines, {nod} = talk(c, 'dolores'), sad = inside(but, 0.3), first = inside(but, 0.72), tip = go(t, 0.1, 0.55) * (1 - go(t, first, first + 0.45)), near = go(t, first, but.end);
+  const {scene, t, fps, end} = c, [but] = scene.lines, {nod} = talk(c, 'dolores'), sad = inside(but, 0.3), first = inside(but, 0.72), cup: V3 = [-1.48, 0, 0.35], tip = go(t, 0.1, 0.55) * (1 - go(t, first + 0.06, first + 0.5)), near = go(t, first, but.end), flow = go(t, 0.5, 0.68, Easing.in(Easing.quad)), dry = go(t, first + 0.02, first + 0.18, Easing.in(Easing.quad)), level = 0.84 * go(t, 0.68, first + 0.16, (x) => x), H = 0.95, wet = 0.06 + (H - 0.11) * level;
+  // Струя: сверху вниз от носика до поверхности чая; flow выпускает её начало, dry отпускает конец
+  const path = (u: number): V3 => [mix(-1.44, cup[0], Math.min(1, u * 1.6)) - Math.sin(u * Math.PI) * 0.03, mix(2.36, wet, Math.pow(u, 1.25)), mix(0.32, cup[2], u)];
   const face = faceAt(scene, 'dolores', t, fps, [[0, 'calm'], [but.start, 'sad'], [first, 'calm'], [but.end - 0.1, 'joy']], {look: t < but.end ? [-0.8, 0.6] : undefined});
-  const cup: V3 = [-1.48, 0, 0.35];
   return {
-    ...NIGHT, sky: '#2a2466', ambient: ['#ffd9c0', 1.15], sun: ['#ffc890', 1.9, [-3, 8, 6]], fill: ['#ffb070', 2.4, [-2.5, 2.5, 3.5]], camera: [mix(0.8, -0.1, go(t, 0, end)), 2.3, mix(10.6, 9.6, go(t, 0, end))], look: [-0.1, 1.35, 0], roll: 0.01 * Math.sin(t),
+    ...NIGHT, sky: '#2a2466', ambient: ['#ffd9c0', 1.15], sun: ['#ffc890', 1.9, [-3, 8, 6]], fill: ['#ffb070', 2.4, [-2.5, 2.5, 3.5]], camera: [mix(0.8, -0.1, go(t, 0, end)), 3.5, mix(10.6, 9.6, go(t, 0, end))], look: [-0.1, 1.35, 0], roll: 0.01 * Math.sin(t),
     node: (
       <>
         <Room><group position={[0.4, 3.85, -3.7]} scale={0.62}><Box size={[4.9, 5.6, 0.1]} color="#e8e0f5" /><Window day={0} at={[0, 0, 0.08]} />{Array.from({length: 18}, (_, i) => { const d = (t * 1.1 + random(`rn${i}`)) % 1; return <Box key={i} size={[0.04, 0.4, 0.02]} radius={0.01} color="#9fc4ff" at={[(random(`rx${i}`) - 0.5) * 4, 2.3 - d * 4.6, 0.3]} />; })}</group></Room>
         <group position={[0.55 + tip * 0.2, tip * 1.05, 0.1]} rotation={[nod * 0.4, 0.1, tip * 0.42]} scale={0.85}><Kettle face={face} skin={heat(0.05)} base={tip < 0.02} limbs={{left: near > 0.3 ? {to: [-1.78, 0.62, 0.75], bend: [-0.1, -0.15, 0.2], turn: 1.2} : hips.left, right: hips.right}} />{tip < 0.1 && <Smoke t={t * 0.6} at={SPOUT} color="#fff" power={0.4} n={6} spread={0.3} />}</group>
         {/* струя, чашка и руки, которые её греют */}
-        {tip > 0.85 && <Tube points={[[-1.42, 2.36, 0.32], [-1.5, 2.2, 0.34], [cup[0] - 0.04, 1.6, cup[2]], [cup[0], 0.6, cup[2]]]} radius={0.055} color="#ffb46b" outline={0.018} glow={0.25} />}
+        {flow > 0.05 && dry < 0.98 && <Tube points={[0, 1, 2, 3, 4, 5].map((i) => path(mix(dry, flow, i / 5)))} radius={0.05} color="#e8964a" outline={0.018} glow={0.25} round />}
         <group position={cup}>
-          <Cylinder top={0.46} bottom={0.36} h={0.8} color="#ff8fae" at={[0, 0.4, 0]} /><mesh position={[0, 0.4, 0]}><cylinderGeometry args={[0.495, 0.395, 0.87, 32]} /><meshBasicMaterial color={INK} side={1} /></mesh><mesh position={[0, 0.81, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.4, 28]} /><meshBasicMaterial color="#c9772e" /></mesh>
-          <Icon name="heart" color="#fff" at={[0, 0.4, 0.46]} size={0.34} /><Smoke t={t * 0.7} at={[0, 0.85, 0]} color="#fff" power={0.42} n={6} spread={0.4} />
+          <Cup glass top={0.47} bottom={0.38} h={H} color="#d8f1ff" inner="#f3e4ec" level={level} t={t} stir={flow * (1 - dry)} paint={(x) => {
+            x.fillStyle = '#ffffff99'; x.beginPath(); x.roundRect(70, 26, 20, 120, 10); x.fill(); x.beginPath(); x.roundRect(100, 26, 9, 66, 5); x.fill();
+          }}>
+            <Tube points={[[-0.42, 0.72, 0], [-0.72, 0.7, 0], [-0.74, 0.36, 0], [-0.39, 0.26, 0]]} radius={0.05} color="#d8f1ff" />
+            {/* брызги там, куда падает струя */}
+            {flow === 1 && dry < 0.5 && Array.from({length: 7}, (_, i) => { const k = (t * 2.6 + i / 7) % 1, a = i * 2.4; return <mesh key={i} position={[Math.cos(a) * k * 0.24, wet + 0.04 + Math.sin(k * Math.PI) * 0.2, Math.sin(a) * k * 0.24]} scale={0.03 * (1 - k * 0.5)}><sphereGeometry args={[1, 10, 8]} /><meshBasicMaterial color="#ffd7a0" toneMapped={false} /></mesh>; })}
+          </Cup>
+          <Icon name="heart" color="#ff5d93" at={[0, 0.5, 0.475]} size={0.32} /><Smoke t={t * 0.7} at={[0, 1.0, 0]} color="#fff" power={0.42 * level} n={6} spread={0.4} />
         </group>
         {t > sad && near < 0.05 && <Icon name="sweat" color="#8fe3ff" at={[-0.55, 3.6 - ((t - sad) % 1) * 0.7, 1.4]} size={0.26} />}
         <Rising t={t} from={but.end - 0.25} at={[-0.9, 1.6, 1.4]} name="heart" color="#ff5d93" n={5} size={0.42} spread={1.4} />

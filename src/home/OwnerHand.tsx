@@ -121,21 +121,34 @@ const THUMB_NAIL: Record<Pose, V3> = {open: [0.25, 0, -1], point: [0.2, 0.1, 1],
  * Рука хозяина для любой сцены: центр ладони в начале координат, ладонь смотрит на +z, пальцы на +y, предплечье уходит вниз.
  * Большой палец справа (правая рука ладонью к зрителю); mirror делает левую. children: предмет в руке.
  */
-export const OwnerHand = ({at = [0, 0, 0], turn = [0, 0, 0], pose = 'open', size = 1, sleeve = SLEEVE, mirror = false, children}: {
-  at?: V3; turn?: V3; pose?: Pose; size?: number; sleeve?: string; mirror?: boolean; children?: ReactNode;
-}) => (
-  <group position={at} rotation={turn} scale={size}>
+/** Складка между соседними пальцами: иначе прижатые пальцы сливаются в лопатку. Рисуется с обеих сторон кисти. */
+const Grooves = ({pose}: {pose: Pose}) => <>{[0, 1, 2].flatMap((i) => [-1, 1].map((s) => {
+  const [a, b] = [finger(i, pose), finger(i + 1, pose)];
+  if (a.points.length !== b.points.length) return null;
+  // Кривая идёт посередине между пальцами и заканчивается у кончика того, что короче
+  const line = a.points.map((p, k) => [0, 1, 2].map((n) => (p[n] + b.points[k][n]) / 2) as V3), curve = new CatmullRomCurve3(line.map((p) => new Vector3(...p)), false, 'centripetal');
+  const points = Array.from({length: 14}, (_, k) => { const u = 0.3 + k / 13 * 0.58, p = curve.getPointAt(u), d = curve.getTangentAt(u), n = new Vector3(1, 0, 0).cross(d).normalize().multiplyScalar(s * 0.062); return p.add(n); });
+  return <mesh key={`${i}${s}`} geometry={new TubeGeometry(new CatmullRomCurve3(points), 26, 0.02, 6)}><meshBasicMaterial color="#7d3f34" /></mesh>;
+}))}</>;
+
+/** reach: на сколько радиан предплечье отогнуто в запястье к тыльной стороне. detail: складки между пальцами и ровное запястье. */
+export const OwnerHand = ({at = [0, 0, 0], turn = [0, 0, 0], pose = 'open', size = 1, sleeve = SLEEVE, mirror = false, reach = 0, detail = false, children}: {
+  at?: V3; turn?: V3; pose?: Pose; size?: number; sleeve?: string; mirror?: boolean; reach?: number; detail?: boolean; children?: ReactNode;
+}) => {
+  const arm = (d: number): V3 => (d < 0.75 ? [0, -d, 0] : [0, -0.75 - (d - 0.75) * Math.cos(reach), -(d - 0.75) * Math.sin(reach)]);
+  return <group position={at} rotation={turn} scale={size}>
     <group scale={[mirror ? -1 : 1, 1, 1]}>
-      <Flesh points={[[0, -3.4, 0], [0, -1.8, 0], [0, -0.75, 0], [0, -0.2, 0]]} radii={[0.42, 0.36, 0.27, 0.3]} />
-      <Flesh points={[[0, -9, 0], [0, -5, 0], [0, -1.75, 0]]} radii={[0.7, 0.6, 0.5]} color={sleeve} />
+      <Flesh points={[arm(3.4), arm(1.8), arm(0.75), arm(0.2)]} radii={detail ? [0.42, 0.36, 0.27, 0.17] : [0.42, 0.36, 0.27, 0.3]} />
+      <Flesh points={[arm(9), arm(5), arm(1.75)]} radii={[0.7, 0.6, 0.5]} color={sleeve} />
       <group scale={[1, 1, 0.5]}><Flesh points={[[0, -1.1, 0], [0, -0.55, 0], [0, 0, 0], [0.01, 0.5, 0]]} radii={[0.2, 0.31, 0.47, 0.46]} /></group>
       {X.map((_, i) => {
         const f = finger(i, pose);
         return <group key={i}><Flesh points={f.points} radii={[f.r * 1.12, f.r * 1.05, f.r, f.r * 0.9]} />{f.nail && <TipNail points={f.points} r={f.r * 0.92} back={f.r * 0.95} size={[f.r * 0.6, f.r * 0.7]} out={f.nail} />}</group>;
       })}
+      {detail && <Grooves pose={pose} />}
       <Flesh points={THUMB[pose]} radii={[0.12, 0.23, 0.19, 0.14, 0.125]} />
       <TipNail points={THUMB[pose]} r={0.127} back={0.12} size={[0.078, 0.088]} out={THUMB_NAIL[pose]} />
     </group>
     {children}
-  </group>
-);
+  </group>;
+};

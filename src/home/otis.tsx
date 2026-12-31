@@ -2,8 +2,8 @@
 import type {ReactNode} from 'react';
 import {random} from 'remotion';
 import {Color} from 'three';
-import {Box, Decal, INK, LINE, Phone, Tube, type Arm} from './Hero';
-import {Burst, Icon, inside, OwnerHand, OwnerHead, Rising, talk} from './kit';
+import {Blob, Box, Decal, INK, LINE, Phone, Tube, type Arm} from './Hero';
+import {Burst, Icon, inside, OwnerHand, Rising, talk} from './kit';
 import {drawFace, LOOKS, type FaceState} from './faces';
 import {Vacuum} from './kevin';
 import {Alarm, Laptop} from './models';
@@ -77,9 +77,12 @@ const press = (c: Context): Staged => {
   };
 };
 
+/** Пижамы соседей: основной цвет, рисунок, фон карточки. */
+const PJ = [['#7fb4ff', '#3f6fd1', '#fff3c4'], ['#ff9dbb', '#d9457c', '#d9f7ea'], ['#ffe08a', '#e09a1f', '#e6dcff']];
+
 /** Карточка с пижамой: рубашка и штаны в рисунок. */
 const Pyjamas = ({at, kind, size, turn}: {at: V3; kind: 0 | 1 | 2; size: number; turn: number}) => {
-  const [main, dark, back] = [['#7fb4ff', '#3f6fd1', '#fff3c4'], ['#ff9dbb', '#d9457c', '#d9f7ea'], ['#ffe08a', '#e09a1f', '#e6dcff']][kind];
+  const [main, dark, back] = PJ[kind];
   return (
     <group position={at} rotation={[0, 0, turn]} scale={Math.max(0.001, size)}>
       <Box size={[1.5, 2.0, 0.12]} radius={0.05} color={back} outline={LINE} />
@@ -177,19 +180,58 @@ const shaft = (c: Context): Staged => {
 /** Номер этажа на табличке. */
 const Label3 = ({text, at}: {text: string; at: V3}) => <group position={at}><Box size={[0.46, 0.46, 0.05]} radius={0.02} color="#3a3560" /><Decal w={0.42} h={0.42} px={[96, 96]} at={[0, 0, 0.035]} draw={(x) => { x.fillStyle = '#ffd23f'; x.font = '800 78px Rubik'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 48, 52); }} /></group>;
 
+/** Сосед со спины, в пижаме. Начало координат на полу между тапками. gaze: насколько голова задрана к табло. */
+const Neighbor = ({kind, skin, hair, style, gaze = 0, lean = 0, tap = 0}: {kind: 0 | 1 | 2; skin: string; hair: string; style: 'short' | 'bun' | 'curly'; gaze?: number; lean?: number; tap?: number}) => {
+  const [main, dark] = PJ[kind];
+  return (
+    <group rotation={[0, 0, lean]}>
+      {[-1, 1].map((s) => <group key={s}>
+        <Tube points={[[s * 0.24, 0.95, 0], [s * 0.25, 0.5, 0], [s * 0.25, 0.14, 0]]} radius={0.17} color={main} />
+        <Box size={[0.36, 0.17, 0.52]} radius={0.08} color={dark} at={[s * 0.26, 0.09 + (s > 0 ? tap * 0.05 : 0), -0.06]} turn={[s > 0 ? tap * 0.3 : 0, 0, 0]} outline={LINE} />
+        {/* рукава отдельно от спины */}
+        <Tube points={[[s * 0.47, 2.0, 0], [s * 0.62, 1.6, 0.02], [s * 0.6, 1.16, 0.02]]} radius={0.13} color={main} round />
+        <Blob at={[s * 0.6, 1.0, 0.03]} scale={[0.12, 0.14, 0.12]} color={skin} />
+      </group>)}
+      <Box size={[0.98, 1.36, 0.52]} radius={0.2} color={main} at={[0, 1.5, 0]} outline={LINE} />
+      <Decal w={0.86} h={1.24} px={[215, 310]} at={[0, 1.5, 0.265]} draw={(x) => {
+        x.beginPath(); x.roundRect(0, 0, 215, 310, 34); x.clip(); x.fillStyle = dark;
+        if (kind === 0) for (let i = 0; i < 6; i++) x.fillRect(10 + i * 38, 0, 11, 310);
+        else if (kind === 1) for (let i = 0; i < 35; i++) { x.beginPath(); x.arc((i % 5) * 50 + (Math.floor(i / 5) % 2) * 25, Math.floor(i / 5) * 46 + 18, 10, 0, 7); x.fill(); }
+        else for (let i = 0; i < 15; i++) { const a = (i % 3) * 74 + (Math.floor(i / 3) % 2) * 34 + 16, b = Math.floor(i / 3) * 64 + 36; x.fillStyle = dark; x.beginPath(); x.ellipse(a, b, 18, 12, 0, 0, 7); x.fill(); x.beginPath(); x.arc(a + 15, b - 13, 10, 0, 7); x.fill(); x.fillStyle = '#e0315c'; x.fillRect(a + 23, b - 16, 10, 6); }
+        x.strokeStyle = '#1a183355'; x.lineWidth = 5; x.lineCap = 'round'; x.beginPath(); x.moveTo(26, 40); x.quadraticCurveTo(107, 66, 189, 40); x.stroke(); // шов кокетки
+      }} />
+      <Tube points={[[0, 2.1, 0], [0, 2.24, 0], [0, 2.36, 0]]} radius={0.17} color={skin} />
+      <Box size={[0.52, 0.17, 0.44]} radius={0.08} color={dark} at={[0, 2.17, 0]} outline={LINE} />
+      <group position={[0, 2.36, 0]} rotation={[gaze * 0.35, 0, 0]}>
+        <Blob at={[0, 0.34, -0.03]} scale={[0.41, 0.44, 0.38]} color={skin} />
+        {[-1, 1].map((s) => <Blob key={s} at={[s * 0.44, 0.3, 0]} scale={[0.075, 0.13, 0.07]} color={skin} />)}
+        <Blob at={[0, 0.42, 0.05]} scale={[0.43, 0.42, 0.39]} color={hair} />
+        {style === 'short' && [-0.2, 0.02, 0.22].map((x, i) => <Blob key={x} at={[x, 0.82 - Math.abs(x) * 0.35, 0.04]} scale={[0.11, 0.15, 0.11]} turn={[0, 0, -x * 1.6 + i * 0.1]} color={hair} />)}
+        {style === 'bun' && <><Blob at={[0, 0.92, 0.04]} scale={[0.21, 0.19, 0.2]} color={hair} /><Box size={[0.3, 0.07, 0.3]} radius={0.03} color="#ff5d93" at={[0, 0.8, 0.04]} outline={0.02} /></>}
+        {style === 'curly' && Array.from({length: 9}, (_, i) => { const a = -0.35 + i / 8 * (Math.PI + 0.7); return <Blob key={i} at={[Math.cos(a) * 0.38, 0.44 + Math.sin(a) * 0.38, 0.06]} scale={[0.15, 0.15, 0.15]} color={hair} />; })}
+        {style === 'curly' && <Blob at={[0, 0.46, 0.16]} scale={[0.36, 0.36, 0.34]} color={hair} />}
+      </group>
+    </group>
+  );
+};
+
 /** 5. Внутри все молчат и любуются цифрами. */
 const silence = (c: Context): Staged => {
   const {scene, t, fps, end} = c, [quiet] = scene.lines, {bob} = talk(c, 'otis'), n = 3 + Math.floor(t / end * 5.99), peek = go(t, quiet.end - 0.1, quiet.end + 0.15);
   const face = faceAt(scene, 'otis', t, fps, [[0, 'calm'], [quiet.start, 'tired'], [inside(quiet, 0.63), 'sarcasm'], [quiet.end, 'special']], {look: t > inside(quiet, 0.63) && t < quiet.end ? [Math.sin(t * 2.4) * 0.8, 0.9] : undefined});
-  const heads: [number, string, string, string, number][] = [[-1.45, '#5b3426', '#7a5cff', '#f0b48c', 0.62], [0.05, '#d9d4e6', '#39a86b', '#ffd2b0', 0.55], [1.5, '#241a2e', '#e88a2e', '#a86b48', 0.66]];
+  const crowd = [
+    {x: -1.22, z: 2.3, size: 0.77, kind: 0, skin: '#f0b48c', hair: '#5b3426', style: 'short'},
+    {x: 0, z: 2.5, size: 0.68, kind: 1, skin: '#ffd2b0', hair: '#d9d4e6', style: 'bun'},
+    {x: 1.22, z: 2.3, size: 0.8, kind: 2, skin: '#a86b48', hair: '#2c2036', style: 'curly'},
+  ] as const;
   return {
-    ...DAY, sky: '#d9a066', ambient: ['#fff0d6', 1.3], fill: ['#ffe2a8', 2.2, [0, 6, 4]], sun: ['#fff0cf', 1.5, [1, 9, 6]], camera: [mix(-0.35, 0.35, go(t, 0, end)), 2.7, mix(11.6, 10.6, go(t, 0, end))], look: [0, 2.75, 0],
+    ...DAY, sky: '#d9a066', ambient: ['#fff0d6', 1.3], fill: ['#ffe2a8', 2.2, [0, 6, 4]], sun: ['#fff0cf', 1.5, [1, 9, 6]], camera: [mix(-0.35, 0.35, go(t, 0, end)), 2.7, mix(11.6, 11, go(t, 0, end))], look: [0, 2.75, 0],
     node: (
       <>
         <Box size={[20, 0.1, 10]} color="#b5524a" at={[0, -0.05, 4.5]} />
         <group position={[0, bob * 0.2 + Math.sin(t * 22) * 0.006, 0]} scale={0.86}><Lift face={face} floor={String(n)} arrow={1} wall="#e0b07a" /></group>
         {[-1, 1].map((s) => <group key={s}><mesh position={[s * 2.75, 4, 3]} rotation={[0, -s * Math.PI / 2, 0]}><planeGeometry args={[7, 14]} /><meshStandardMaterial color="#c98f58" roughness={0.9} /></mesh></group>)}
-        {heads.map(([x, hair, shirt, skin, s], i) => <OwnerHead key={x} at={[x, 1.55 + s * 0.5 + Math.sin(t * 1.6 + i * 2) * 0.02, 2.5]} turn={Math.sin(t * 0.9 + i) * 0.03 + (i === 1 ? peek * 0.16 : 0)} size={s} hair={hair} shirt={shirt} skin={skin} />)}
+        {crowd.map(({x, z, size, ...who}, i) => <group key={x} position={[x, 0, z]} scale={size}><Neighbor {...who} gaze={0.6 + Math.sin(t * 1.3 + i * 2) * 0.2} lean={Math.sin(t * 1.1 + i * 2.1) * 0.012 + (i === 1 ? peek * 0.05 : 0)} tap={i === 2 ? Math.max(0, Math.sin(t * 9)) : 0} /></group>)}
         {t < quiet.start && <Sign at={[0, 3.0, 3.0]} text=". . ." color="#7a5cff" w={1.7} size={0.6 * pop(t, 0.2)} />}
       </>
     ),

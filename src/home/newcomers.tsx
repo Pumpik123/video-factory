@@ -79,9 +79,62 @@ const lathe = (points: [number, number][], grow = 0) => points.map(([r, y], i) =
 });
 const KETTLE: [number, number][] = [[0, 0.24], [1.14, 0.24], [1.25, 0.32], [1.27, 0.5], [1.27, 2.05], [1.22, 2.25], [1.08, 2.4], [0.92, 2.45], [0, 2.45]];
 
-/** Долорес. skin: от персикового к красному; lid: насколько подпрыгнула крышка; on: горит ли кнопка. */
-export const Kettle = ({face, limbs = {}, skin = LOOKS.dolores.skin, lid = 0, on = false, base = true, children}: Model & {skin?: string; lid?: number; on?: boolean; base?: boolean}) => {
-  const [body, hull] = useMemo(() => [lathe(KETTLE), lathe(KETTLE, LINE)], []);
+type Paint = (c: CanvasRenderingContext2D) => void;
+/** Пустой внутри стакан, дно в начале координат. level от 0 до 1: сколько налито. glass: стенка прозрачная, налитое видно сбоку. */
+export const Cup = ({top, bottom, h, color, inner, level = 0, drink = '#c9772e', glass = false, t = 0, stir = 0, paint, children}: {top: number; bottom: number; h: number; color: string; inner: string; level?: number; drink?: string; glass?: boolean; t?: number; stir?: number; paint?: Paint; children?: ReactNode}) => {
+  const wall = 0.045, floor = 0.06, y = floor + (h - floor - 0.05) * level, at = (k: number) => bottom + (top - bottom) * (k / h) - wall, r = at(y);
+  return (
+    <group>
+      <mesh position={[0, h / 2, 0]}><cylinderGeometry args={[top + LINE, bottom + LINE, h + LINE, 48, 1, true]} /><meshBasicMaterial color={INK} side={BackSide} /></mesh>
+      <mesh position={[0, 0.012, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[bottom + LINE * 1.3, 48]} /><meshBasicMaterial color={INK} /></mesh>
+      {/* изнанка и дно */}
+      <mesh position={[0, h / 2 + floor / 2, 0]} receiveShadow><cylinderGeometry args={[top - wall, at(floor), h - floor, 48, 1, true]} /><meshStandardMaterial color={inner} roughness={0.7} side={BackSide} /></mesh>
+      <mesh position={[0, floor, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[at(floor), 48]} /><meshStandardMaterial color={inner} roughness={0.7} /></mesh>
+      {level > 0.01 && <group>
+        <mesh position={[0, (floor + y) / 2, 0]}><cylinderGeometry args={[r, at(floor), y - floor, 48]} /><meshStandardMaterial color={drink} emissive={drink} emissiveIntensity={0.25} roughness={0.4} /></mesh>
+        <Decal w={r * 2} h={r * 2} px={[256, 256]} at={[0, y + 0.006, 0]} turn={[-Math.PI / 2, 0, 0]} draw={(c) => {
+          c.beginPath(); c.arc(128, 128, 126, 0, 7); c.clip(); const g = c.createRadialGradient(128, 128, 10, 128, 128, 128); g.addColorStop(0, '#f0a552'); g.addColorStop(0.8, '#d98436'); g.addColorStop(1, '#9c5218'); c.fillStyle = g; c.fillRect(0, 0, 256, 256);
+          c.lineWidth = 6; for (let i = 0; i < 3; i++) { const k = (t * 1.5 + i / 3) % 1; c.strokeStyle = `rgba(255,236,200,${(1 - k) * 0.9 * stir})`; c.beginPath(); c.arc(128, 128, 14 + k * 104, 0, 7); c.stroke(); }
+          c.strokeStyle = '#ffe6bfaa'; c.lineWidth = 7; c.beginPath(); c.arc(128, 128, 104, 3.5, 4.6); c.stroke();
+        }} />
+      </group>}
+      {/* наружная стенка */}
+      <mesh position={[0, h / 2, 0]} castShadow={!glass}><cylinderGeometry args={[top, bottom, h, 48, 1, true]} /><meshStandardMaterial color={color} roughness={glass ? 0.1 : 0.5} transparent={glass} opacity={glass ? 0.22 : 1} depthWrite={!glass} /></mesh>
+      {paint && <mesh position={[0, h / 2, 0]}><cylinderGeometry args={[top + 0.004, bottom + 0.004, h, 48, 1, true, -1.2, 2.4]} /><Painted paint={paint} /></mesh>}
+      {/* ободок */}
+      <mesh position={[0, h, 0]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[top - wall, top, 48]} /><meshStandardMaterial color={color} roughness={0.4} /></mesh>
+      {[top + 0.012, top - wall].map((k) => <mesh key={k} position={[0, h, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[k, 0.013, 8, 56]} /><meshBasicMaterial color={INK} /></mesh>)}
+      {children}
+    </group>
+  );
+};
+const Painted = ({paint}: {paint: Paint}) => <meshBasicMaterial map={useCanvas(480, 200, paint)} transparent toneMapped={false} />;
+
+/** Вода сверху: перелив, рябь, блики и пузырьки, которые всплывают и лопаются. */
+const Surface = ({r, y, t}: {r: number; y: number; t: number}) => (
+  <Decal w={r * 2} h={r * 2} px={[640, 640]} at={[0, y, 0]} turn={[-Math.PI / 2, 0, 0]} draw={(c) => {
+    c.beginPath(); c.arc(320, 320, 318, 0, 7); c.clip();
+    const g = c.createRadialGradient(320, 300, 30, 320, 320, 320); g.addColorStop(0, '#9be4ff'); g.addColorStop(0.55, '#4fb2ee'); g.addColorStop(0.88, '#2a7fcb'); g.addColorStop(1, '#1b5a9c'); c.fillStyle = g; c.fillRect(0, 0, 640, 640);
+    c.lineCap = 'round';
+    for (let i = 0; i < 9; i++) { // рябь: изогнутые светлые полоски
+      const v = 70 + i * 62, half = Math.sqrt(Math.max(0, 300 * 300 - (v - 320) ** 2)) * 0.8; c.strokeStyle = i % 2 ? '#d8f5ff88' : '#1f6fb855'; c.lineWidth = i % 2 ? 9 : 12; c.beginPath();
+      for (let k = 0; k <= 24; k++) { const x = 320 - half + half * 2 * k / 24; c.lineTo(x, v + Math.sin(x * 0.03 + t * 5 + i * 1.7) * 11); } c.stroke();
+    }
+    for (let i = 0; i < 16; i++) { // пузырьки
+      const life = (t * 1.1 + i * 0.37) % 1, a = i * 2.4, d = 60 + (i * 53) % 210, x = 320 + Math.cos(a) * d, v = 320 + Math.sin(a) * d, s = (10 + (i * 7) % 20) * Math.min(1, life * 2.2);
+      if (life < 0.82) { c.fillStyle = '#e8fbffaa'; c.strokeStyle = '#ffffff'; c.lineWidth = 5; c.beginPath(); c.arc(x, v, s, 0, 7); c.fill(); c.stroke(); c.fillStyle = '#fff'; c.beginPath(); c.arc(x - s * 0.35, v - s * 0.35, s * 0.25, 0, 7); c.fill(); }
+      else { const k = (life - 0.82) / 0.18; c.strokeStyle = `rgba(255,255,255,${1 - k})`; c.lineWidth = 5; c.beginPath(); c.arc(x, v, s * (1.2 + k * 1.5), 0, 7); c.stroke(); }
+    }
+    c.strokeStyle = '#ffffffcc'; c.lineWidth = 13; c.beginPath(); c.arc(320, 320, 262, 3.5, 4.35); c.stroke(); c.beginPath(); c.arc(320, 320, 262, 4.5, 4.62); c.stroke();
+    c.strokeStyle = '#123f73'; c.lineWidth = 12; c.beginPath(); c.arc(320, 320, 314, 0, 7); c.stroke();
+  }} />
+);
+const OPEN: [number, number][] = [...([[0, 0.24], [1.14, 0.24], [1.25, 0.32], [1.27, 0.5], [1.27, 2.05], [1.22, 2.25], [1.08, 2.4], [0.98, 2.45], [0.9, 2.45], [0.88, 2.4]] as [number, number][])];
+const INSIDE: [number, number][] = [[0, 0.4], [1.12, 0.4], [1.18, 0.6], [1.18, 2.0], [1.12, 2.2], [1.0, 2.34], [0.88, 2.41]];
+
+/** Долорес. water: корпус полый, вода стоит на этой высоте. skin: от персикового к красному; lid: насколько подпрыгнула крышка; on: горит ли кнопка. */
+export const Kettle = ({face, limbs = {}, skin = LOOKS.dolores.skin, lid = 0, on = false, base = true, water, t = 0, children}: Model & {skin?: string; lid?: number; on?: boolean; base?: boolean; water?: number; t?: number}) => {
+  const [body, hull] = useMemo(() => [lathe(water ? OPEN : KETTLE), lathe(water ? OPEN : KETTLE, LINE)], [Boolean(water)]);
   const map = useCanvas(840, 640, (c) => { if (face) { c.translate(420, 235); c.scale(1.36, 1.36); drawFace(c, 'dolores', face, skin); } });
   return (
     <group>
@@ -92,6 +145,13 @@ export const Kettle = ({face, limbs = {}, skin = LOOKS.dolores.skin, lid = 0, on
       <Tube points={[[1.12, 2.1, 0], [1.75, 2.22, 0], [1.95, 1.6, 0], [1.8, 0.95, 0], [1.2, 0.72, 0]]} radius={0.14} color={DARK} steps={30} />
       <mesh castShadow receiveShadow><latheGeometry args={[body, 56]} /><meshStandardMaterial color={skin} roughness={0.35} /></mesh>
       <mesh><latheGeometry args={[hull, 56]} /><meshBasicMaterial color={INK} side={BackSide} /></mesh>
+      {water !== undefined && <group>
+        <mesh receiveShadow><latheGeometry args={[lathe(INSIDE), 56]} /><meshStandardMaterial color="#a9b4cc" roughness={0.35} metalness={0.15} side={DoubleSide} /></mesh>
+        {/* отметки уровня на дальней стенке */}
+        <Decal w={0.9} h={0.42} px={[270, 126]} at={[0.36, water + 0.24, -1.04]} turn={[0, -0.33, 0]} draw={(c) => { c.strokeStyle = c.fillStyle = '#b5173a'; c.lineWidth = 9; c.lineCap = 'round'; c.beginPath(); c.moveTo(20, 28); c.lineTo(90, 28); c.moveTo(20, 72); c.lineTo(62, 72); c.moveTo(20, 112); c.lineTo(90, 112); c.stroke(); c.font = '800 46px Rubik'; c.textBaseline = 'middle'; c.fillText('MAX', 112, 31); }} />
+        <Surface r={1.17} y={water} t={t} />
+        <mesh position={[0, 2.455, 0]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[0.865, 0.905, 56]} /><meshBasicMaterial color={INK} /></mesh>
+      </group>}
       {face && <mesh position={[0, 1.28, 0]}><cylinderGeometry args={[1.282, 1.282, 1.68, 40, 1, true, -0.86, 1.72]} /><meshBasicMaterial map={map} transparent toneMapped={false} /></mesh>}
       <group position={[0, 2.45 + lid * 0.5, 0]} rotation={[0, 0, lid * 0.3]}>
         <mesh scale={[1, 0.36, 1]} castShadow><sphereGeometry args={[0.92, 32, 14, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#fff0e6" roughness={0.35} side={DoubleSide} /></mesh>

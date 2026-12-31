@@ -2,8 +2,8 @@
 import type {ReactNode} from 'react';
 import {Box, INK, LINE, Tube, type Arm} from './Hero';
 import {Burst, Icon, inside, OwnerHand, Rising, talk} from './kit';
-import {GLASS, Lift, Mirror} from './newcomers';
-import {Cylinder, Window} from './rooms';
+import {Cup, GLASS, Lift, Mirror} from './newcomers';
+import {Window} from './rooms';
 import {faceAt, go, mix, mix3, pop, ring, type V3} from './motion';
 import {DAY, NIGHT, Sign, type Context, type Staged} from './shots';
 
@@ -50,8 +50,14 @@ const Bath = ({children, both, night = 0, brush = true}: {children?: ReactNode; 
       <mesh position={[0, 0.135, 1.25]} rotation={[-Math.PI / 2, 0, 0]} scale={[1.25, 0.72, 1]}><ringGeometry args={[0.95, 1.03, 48]} /><meshBasicMaterial color={INK} /></mesh>
       <Tube points={[[0, 0.1, 0.42], [0, 0.55, 0.42], [0, 0.66, 0.7], [0, 0.48, 0.92]]} radius={0.09} color="#d6deef" round />
       <group position={[-1.75, 0.12, 0.8]}>
-        {brush && <group position={[0.06, 0.95, 0]} rotation={[0, 0.5, -0.16]} scale={0.8}><Brush /></group>}
-        <Cylinder top={0.25} bottom={0.21} h={0.52} color="#ffd23f" at={[0, 0.27, 0]} /><mesh position={[0, 0.27, 0]}><cylinderGeometry args={[0.285, 0.245, 0.58, 28]} /><meshBasicMaterial color={INK} side={1} /></mesh>
+        <Cup top={0.31} bottom={0.25} h={0.66} color="#ffd23f" inner="#b9861a" paint={(x) => {
+          x.fillStyle = '#fff'; x.fillRect(0, 132, 480, 14); x.fillRect(0, 156, 480, 8); x.fillStyle = '#ffffff66'; x.beginPath(); x.roundRect(120, 24, 16, 92, 8); x.fill();
+          x.save(); x.translate(240, 76); x.fillStyle = '#fff'; x.strokeStyle = INK; x.lineWidth = 6; x.lineJoin = 'round'; x.beginPath(); // зубик
+          x.moveTo(-34, -30); x.quadraticCurveTo(-16, -46, 0, -32); x.quadraticCurveTo(16, -46, 34, -30); x.quadraticCurveTo(42, 0, 26, 20); x.quadraticCurveTo(22, 46, 12, 42); x.quadraticCurveTo(6, 14, 0, 14); x.quadraticCurveTo(-6, 14, -12, 42); x.quadraticCurveTo(-22, 46, -26, 20); x.quadraticCurveTo(-42, 0, -34, -30); x.closePath(); x.fill(); x.stroke();
+          x.fillStyle = INK; for (const k of [-1, 1]) { x.beginPath(); x.arc(k * 12, -14, 4.5, 0, 7); x.fill(); } x.lineWidth = 4; x.beginPath(); x.arc(0, -8, 8, 0.3, 2.84); x.stroke(); x.restore();
+        }} />
+        {/* щётка стоит на дне и опирается на край */}
+        {brush && <group position={[-0.1, 0.1, 0]} rotation={[0, 0, -0.42]}><group position={[0, 1.16, 0]} rotation={[0, 0.5, 0]} scale={0.8}><Brush /></group></group>}
       </group>
       <group position={[1.75, 0.12, 0.8]}><Box size={[0.42, 0.6, 0.34]} radius={0.1} color="#7a5cff" at={[0, 0.3, 0]} outline={LINE} /><Box size={[0.12, 0.2, 0.12]} radius={0.03} color="#fff" at={[0, 0.68, 0]} outline={0.02} /><Box size={[0.3, 0.09, 0.13]} radius={0.03} color="#fff" at={[-0.07, 0.8, 0]} outline={0.02} /></group>
     </group>
@@ -78,8 +84,8 @@ const Me = ({c, face, limbs, glass = 0.5, y = 0.45, k = 1, over, tilt = 0}: {c: 
   return <group position={[C[0], C[1] + bob * 0.4, 0]} rotation={[0, 0, tilt + nod * 0.25]}><Mirror face={face} limbs={limbs} glass={glass} faceY={y} faceScale={k} over={over} /></group>;
 };
 /** Правая рука хозяина, ладонью к зеркалу; left делает левую. */
-const Hand = ({left = false, at, turn, ...p}: {left?: boolean; at: V3; turn: V3; pose: 'open' | 'point' | 'grab' | 'hold'; size?: number}) => (
-  <group scale={[left ? -1 : 1, 1, 1]}><OwnerHand back at={at} turn={turn} size={0.6} {...p} /></group>
+const Hand = ({left = false, at, turn, reach = 1.0, ...p}: {left?: boolean; reach?: number; at: V3; turn: V3; pose: 'open' | 'point' | 'grab' | 'hold'; size?: number}) => (
+  <group scale={[left ? -1 : 1, 1, 1]}><OwnerHand back detail reach={reach} at={at} turn={turn} size={0.6} {...p} /></group>
 );
 /** Объёмная стрелка вдоль +y. */
 const Arrow = ({at, turn = [0, 0, 0], color, size = 1}: {at: V3; turn?: V3; color: string; size?: number}) => (
@@ -101,7 +107,7 @@ const hello = (c: Context): Staged => {
     ...(on ? shine() : {...NIGHT, fill: ['#8fa8ff', 0.8, [0, 4, 5]] as [string, number, V3]}), camera: [mix(-1.2, 0.5, go(t, 0, end)), 3.1, mix(9.2, 11.4, go(t, 0.1, good.end))], look: [0, mix(3.2, 2.55, go(t, 0.1, good.end)), 0], roll: mix(-0.04, 0, go(t, 0, good.start)),
     node: (
       <>
-        <Bath night={on ? 0 : 1} brush={false} both={rise > 0 && <group position={[1.25, mix(-2.6, 0.95, rise), 2.0]} rotation={[0, 0, 0.12 + Math.sin(t * 9) * 0.05 * rise]}><group position={[0, 0.42, -0.14]} rotation={[0, Math.PI, 0.35]} scale={0.8}><Brush paste /></group><OwnerHand back pose="hold" at={[0, 0, 0]} turn={[0, 0, 0]} size={0.6} /></group>} />
+        <Bath night={on ? 0 : 1} brush={false} both={rise > 0 && <group position={[1.25, mix(-2.6, 0.95, rise), 2.0]} rotation={[0, 0, 0.12 + Math.sin(t * 9) * 0.05 * rise]}><OwnerHand back detail reach={1.0} pose="grab" at={[0, 0, 0]} turn={[0, 0, -0.62]} size={0.6}><group position={[0, 0.53, 0.35]} rotation={[-Math.PI / 2, 0, -Math.PI / 2]} scale={1.1}><group position={[0, 0.62, 0]}><Brush paste /></group></group></OwnerHand></group>} />
         <Me c={c} face={face} limbs={t < oh.start - 0.15 ? groom(t) : hips} tilt={ring(t, oh.start - 0.15, 16, 5) * 0.03} />
         {on > 0 && t < oh.start && [[-0.95, 4.4], [1.0, 3.3], [-0.8, 1.9], [0.75, 4.75]].map(([x, y], i) => <Icon key={i} name="star" color="#fff" at={[x, y, 0.35]} size={0.5 * Math.max(0, Math.sin(t * 4 + i * 1.7))} turn={t * 2} />)}
         <Rising t={t} from={good.end - 0.5} at={[0, 3.6, 0.6]} name="heart" color="#ff5d93" n={4} size={0.4} />
@@ -130,7 +136,7 @@ const honest = (c: Context): Staged => {
     ...shine(), camera: [mix(1.0, -0.4, go(t, 0, end)), 3.0, mix(11.4, 9.4, go(t, HIT - 0.3, end))], look: [0, mix(2.6, 2.9, go(t, HIT, end)), 0], roll: ring(t, HIT, 24, 7) * 0.03,
     node: (
       <>
-        <Bath brush={false} both={<group position={[1.3 + scrub, 0.95, 2.0]} rotation={[0, 0, 0.12]}><group position={[0, 0.42, -0.14]} rotation={[0, Math.PI, 0.35]} scale={0.8}><Brush paste={t < HIT - 0.2} /></group><OwnerHand back pose="hold" at={[0, 0, 0]} turn={[0, 0, 0]} size={0.6} /></group>} />
+        <Bath brush={false} both={<group position={[1.3 + scrub, 0.95, 2.0]} rotation={[0, 0, 0.12]}><OwnerHand back detail reach={1.0} pose="grab" at={[0, 0, 0]} turn={[0, 0, -0.62]} size={0.6}><group position={[0, 0.53, 0.35]} rotation={[-Math.PI / 2, 0, -Math.PI / 2]} scale={1.1}><group position={[0, 0.62, 0]}><Brush paste={t < HIT - 0.2} /></group></group></OwnerHand></group>} />
         <Me c={c} face={face} limbs={t < HIT ? shrug : hips} over={splat(HIT, t)} tilt={ring(t, HIT, 18, 5) * 0.03} />
         {fly > 0 && fly < 1 && <mesh position={mix3([1.2, 1.7, 1.8], [0.75, 4.35, 0.1], fly)} scale={[0.16, 0.24, 0.16]}><sphereGeometry args={[1, 16, 12]} /><meshBasicMaterial color="#eafff8" /></mesh>}
         <Burst t={t} from={HIT} at={[0.7, 4.35, 0.3]} color={['#eafff8', '#7fe0c4']} n={12} size={0.06} speed={0.7} />
@@ -210,7 +216,7 @@ const front = (c: Context): Staged => {
     ...shine(), camera: [mix(-2.6, -7.0, go(t, 0, back)), mix(3.2, 3.7, go(t, 0, back)), mix(10.8, 8.7, go(t, 0, back))], look: [0.1, 2.6, 0], roll: ring(t, back, 20, 6) * 0.025,
     node: (
       <>
-        <Bath both={<Hand pose="point" at={[0.75, mix(-1.5, 1.95, come), mix(2.8, 1.25, come) - jab]} turn={[-1.12, 0, 0]} size={0.6} />} />
+        <Bath both={<Hand reach={0} pose="point" at={[0.75, mix(-1.5, 1.95, come), mix(2.8, 1.25, come) - jab]} turn={[-1.12, 0, 0]} size={0.6} />} />
         <Me c={c} face={face} limbs={hips} glass={0.26} y={0.95} k={0.72} tilt={ring(t, back, 18, 5) * 0.025} />
         {t > back && <Arrow at={[0.75, 2.95, 1.5 - Math.sin(t * 6) * 0.1]} turn={[-Math.PI / 2, 0, 0]} color="#ffd23f" size={0.62 * pop(t, back - 0.2)} />}
         {t > back && <group scale={[1, 1, -1]}><Arrow at={[0.75, 2.95, 1.5 - Math.sin(t * 6) * 0.1]} turn={[-Math.PI / 2, 0, 0]} color="#ff5d93" size={0.62 * pop(t, back)} /></group>}
