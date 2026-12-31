@@ -54,7 +54,7 @@ const click = (c: Context): Staged => {
         <group position={[-0.05, bob * 0.4, 0.2]} rotation={[nod * 0.5, 0.06, ring(t, hit, 20, 6) * 0.05]} scale={0.92}><Kettle face={face} skin={heat(go(t, poke, end) * 0.55)} on={on} limbs={t < poke ? {left: hips.left, right: {to: [0.72, 0.62, 1.55], bend: [0.8, -0.2, 0.2], turn: 1.1}} : hips} /><Steam t={t} power={go(t, hit, end) * 0.5} /></group>
         {/* палец хозяина приходит справа снизу */}
         {come > 0 && <OwnerHand pose="point" at={[mix(3.8, button[0] + 1.1, come), mix(0.2, button[1] + 0.12, come) + 0.12 * (1 - down), button[2] + 0.52 - down * 0.06]} turn={[-0.35, 0, 1.38]} size={0.62} />}
-        {[hit, again].map((at, i) => t > at && <Sign key={at} at={[i ? 1.35 : -1.35, 3.75 - i * 0.35, 0.2]} text="CLICK!" color={i ? '#7a5cff' : '#e0315c'} w={2.5} size={0.55 * pop(t, at)} turn={i ? -0.12 : 0.12} />)}
+        {[hit, again].map((at, i) => t > at && <Sign key={at} at={[i ? 0.95 : -0.85, 3.3 + i * 0.55, 0.2]} text="CLICK!" color={i ? '#7a5cff' : '#e0315c'} w={2.5} size={0.55 * pop(t, at)} turn={i ? -0.12 : 0.12} />)}
       </>
     ),
   };
@@ -113,7 +113,7 @@ const lookIn = (c: Context): Staged => {
 
 /** 4. Пузырьки рождаются у горячего дна, а наверху вода ещё прохладная. */
 const bubbles = (c: Context): Staged => {
-  const {scene, t, end} = c, [down, up] = scene.lines, rise = go(t, up.start, end - 0.05, Easing.inOut(Easing.quad)), born = [0.3, 0.85, 1.35], tilt = go(t, down.end, up.start + 0.25);
+  const {scene, t, end} = c, [down, up] = scene.lines, rise = go(t, down.end, inside(up, 0.75), Easing.inOut(Easing.quad)), born = [0.3, 0.85, 1.35], tilt = rise;
   return {
     sky: '#1c5fc4', ambient: ['#ffffff', 1.6], sun: ['#fff0cf', 1.6, [3, 9, 6]], fill: ['#ff7a3d', 2.2, [0, -0.2, 3]], camera: [mix(-0.8, 0.5, go(t, 0, end)), mix(1.3, 2.6, tilt), 10.4], look: [0, mix(0.5, 2.3, tilt), 0], roll: Math.sin(t * 1.6) * 0.03,
     node: (
@@ -158,7 +158,7 @@ const quiet = (c: Context): Staged => {
         <Water warm={warm} t={t} /><Small t={t * 0.8} warm={warm} n={14} />
         {/* поверхность воды */}
         <Box size={[14, 0.12, 3]} radius={0.05} color="#fff0dc" glow={0.4} at={[0, 4.95 + Math.sin(t * 2) * 0.04, -1.2]} />
-        {[[-1.25, 0.55, 0], [0.15, 0.72, 0.35], [1.35, 0.5, 0.7]].map(([x, r, d]) => { const y = mix(-0.3, 4.6, clamp((t - 0.05 - d * 0.6) / (out - 0.5))); return y < 4.5 ? <Bubble key={x} at={[x + Math.sin(t * 1.8 + d * 5) * 0.12, y, 0.4]} r={r * (0.75 + y * 0.09)} mood="joy" t={t + d} /> : <Burst key={x} t={t} from={0.05 + d * 0.6 + (out - 0.5) * 0.98} at={[x, 4.6, 0.4]} color={['#fff', '#ffe8cc']} n={8} size={0.05} speed={0.5} />; })}
+        {[[-1.25, 0.55, 0], [0.15, 0.72, 0.35], [1.35, 0.5, 0.7]].map(([x, r, d]) => { const y = mix(1.0, 4.6, clamp((t - 0.05 - d * 0.6) / (out - 0.5))); return y < 4.5 ? <Bubble key={x} at={[x + Math.sin(t * 1.8 + d * 5) * 0.12, y, 0.4]} r={r * (0.75 + y * 0.09)} mood="joy" t={t + d} /> : <Burst key={x} t={t} from={0.05 + d * 0.6 + (out - 0.5) * 0.98} at={[x, 4.6, 0.4]} color={['#fff', '#ffe8cc']} n={8} size={0.05} speed={0.5} />; })}
       </>
     ),
     over: <div style={{position: 'absolute', inset: 0, background: '#fff3dc', opacity: go(t, out - 0.4, out - 0.08)}} />,

@@ -233,7 +233,7 @@ const people = (c: Context): Staged => {
         {/* придирчивые кружки вокруг «изъянов» */}
         {t > you.start && t < i && [[0.45, 2.2], [1.0, 1.9], [0.75, 2.6]].map(([x, y], k) => <mesh key={k} position={[x, y, 0.5]} scale={0.3 * pop(t, mix(you.start, i, 0.25 + k * 0.2))}><ringGeometry args={[0.82, 1, 32]} /><meshBasicMaterial color="#ff3b4e" toneMapped={false} /></mesh>)}
         {days > 0 && <Sign at={[0, 5.6, 0.7]} text={`DAY ${n}`} color="#e88a2e" w={3} size={0.8 * pop(t, inside(you, 0.72))} turn={-0.03} />}
-        <Rising t={t} from={you.end - 0.3} at={[0.3, 2.6, 0.9]} name="heart" color="#ff5d93" n={5} size={0.44} />
+        <Rising t={t} from={you.end - 0.3} at={[-0.55, 1.2, 0.9]} name="heart" color="#ff5d93" n={5} size={0.44} spread={1.2} />
       </>
     ),
   };
