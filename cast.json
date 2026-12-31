@@ -39,5 +39,10 @@
     "title": "Walter, старый ноутбук",
     "voice": { "design": "American man, about 80, very deep old grumpy voice, slow, wheezing and short of breath, tired war veteran telling stories." },
     "sample": "Back in my day, we had a disc drive. And that is not an airplane, kid. That is my fan."
+  },
+  "kevin": {
+    "title": "Kevin, робот-пылесос",
+    "voice": { "design": "Cartoon little robot boy, about 7, very high-pitched bright childlike voice, American, naive, breathless with joy, bubbly and giggly, wide-eyed wonder, energetic, clear articulation." },
+    "sample": "Hi! I'm Kevin! Wow, a new crumb! Is this for me? This is the best day of my whole life!"
   }
 }

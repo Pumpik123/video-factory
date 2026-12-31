@@ -2,10 +2,12 @@ import type {ReactNode} from 'react';
 import {Easing, random} from 'remotion';
 import type {HomeScene, Shot} from '../types';
 import {Box, Decal, Phone, Toaster, Tube, type Arm} from './Hero';
+import {FRIDA} from './frida';
 import {PhoneHand} from './OwnerHand';
 import {Battery, Bedroom, Bolts, Kitchen} from './rooms';
 import {drawFace} from './faces';
 import {BELLA} from './bella';
+import {KEVIN} from './kevin';
 import {MIKE} from './mike';
 import {ROWAN} from './rowan';
 import {TONY} from './tony';
@@ -364,4 +366,4 @@ const dark = ({scene, t, fps, end}: Context): Staged => {
   };
 };
 
-export const SHOTS: Record<Shot, (c: Context) => Staged> = {dying, flashback, charge, sprint, lecture, toaster, pillow, dark, ...TONY, ...MIKE, ...ROWAN, ...WALTER, ...BELLA, ...WANDA} as Record<Shot, (c: Context) => Staged>;
+export const SHOTS: Record<Shot, (c: Context) => Staged> = {dying, flashback, charge, sprint, lecture, toaster, pillow, dark, ...FRIDA, ...TONY, ...MIKE, ...ROWAN, ...WALTER, ...BELLA, ...WANDA, ...KEVIN} as Record<Shot, (c: Context) => Staged>;

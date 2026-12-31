@@ -76,7 +76,7 @@ export const Leg = ({from, to, bend = [0, 0, 0.12], shoe, turn = 0}: {from: V3; 
 );
 
 /** Холст, который перерисовывается каждый кадр и ложится на модель. */
-const useCanvas = (w: number, h: number, draw: (c: CanvasRenderingContext2D) => void) => {
+export const useCanvas = (w: number, h: number, draw: (c: CanvasRenderingContext2D) => void) => {
   const texture = useMemo(() => {
     const canvas = document.createElement('canvas');
     canvas.width = w; canvas.height = h;

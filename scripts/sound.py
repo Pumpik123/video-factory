@@ -105,6 +105,19 @@ EFFECTS = {
     "glitch": lambda: np.sign(np.sin(2 * np.pi * (300 + 900 * rng.random(int(.5 * RATE) // 1600 + 1)).repeat(1600)[:int(.5 * RATE)] * clock(.5))) * bump(.5) ** .3 * .13,
     "fanfare": lambda: layer(*[(at, note(n, .5, "violin")) for at, n in ((0, 67), (.13, 67), (.26, 72), (.26, 76))]) * .4,
     "chop": lambda: layer((0, noise(.05, 600, 3500) * fall(.05, 70)), (0, sweep(210, 110, .07) * fall(.07, 40))) * .8,
+    # холодильник
+    "door": lambda: layer((0, noise(.06, 500, 3000) * fall(.06, 50) * .8), (.03, noise(.3, 250, 1600) * bump(.3) * .5), (.08, note(83, .5, "bell") * .12)),
+    "slam": lambda: layer((0, sweep(130, 38, .3) * fall(.3, 11)), (0, noise(.12, 200, 2500) * fall(.12, 35)), (.06, layer(*[(i * .045, note(92 + i % 3, .1) * .25) for i in range(5)]))),
+    "stick": lambda: layer((0, noise(.03, 1200, 6000) * fall(.03, 130)), (0, sweep(420, 210, .07) * fall(.07, 45) * .8)) * .8,
+    "fridge-hum": lambda: (np.sin(2 * np.pi * 60 * clock(2.2)) + .6 * np.sin(2 * np.pi * 120 * clock(2.2)) + .35 * np.sin(2 * np.pi * 240 * clock(2.2))) * (.75 + .25 * np.sin(2 * np.pi * 7 * clock(2.2))) * bump(2.2) ** .3 * .4,
+    "creep": lambda: layer(*[(i * .34, sweep(210 + 30 * (i % 2), 260 + 40 * (i % 2), .16) * bump(.16) * (.6 + .4 * np.sign(np.sin(2 * np.pi * 38 * clock(.16)))) * .35) for i in range(3)]),
+    "chill": lambda: layer((0, noise(1.4, 700, 3500) * bump(1.4) * .35), *[(.1 + i * .13, note((91, 95, 98, 103, 98, 107)[i], .5, "bell") * .13) for i in range(6)]),
+    "bubble": lambda: layer(*[(i * .17, sweep(170 + 40 * (i % 3), 430 + 60 * (i % 2), .11) * bump(.11) * .5) for i in range(6)]),
+    "fridge-ding": lambda: layer((0, note(88, 1.4, "bell")), (0, note(100, .7, "bell") * .3)) * .8,
+    # пылесос
+    "vacuum": lambda: noise(1.8, 500, 3000) * .55 * np.minimum(1, clock(1.8) * 5) * np.minimum(1, (1.8 - clock(1.8)) * 3) * .28,
+    "beepscan": lambda: layer(*[(i * .16, beep(1250 + 160 * i, .07)) for i in range(5)]) * .22,
+    "chirp": lambda: beep(3100, .09) * .45,
 }
 
 
@@ -173,7 +186,8 @@ def soundtrack(video, dst):
     width = int(.12 * RATE)
     voice = np.convolve(voice[::48], np.ones(width // 48) / (width // 48), "same").repeat(48)[:len(music)]
     music *= float(video["music"])  # true = 1, 0.5 = вдвое тише
-    mix = music * (.5 - .27 * voice) + effects * (.42 - .14 * voice)
+    duck = video.get("duck")  # доля, на которую музыка и звуки стихают под голосом; без неё 54 % и 33 %
+    mix = music * .5 * (1 - (.54 if duck is None else duck) * voice) + effects * .42 * (1 - (1 / 3 if duck is None else duck) * voice)
     mix = np.tanh(mix[:n] * 1.1)
     tail = int(.15 * RATE)
     mix[-tail:] *= np.linspace(1, 0, tail)

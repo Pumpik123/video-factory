@@ -18,7 +18,7 @@ const calm: {left: Arm; right: Arm} = {left: {to: [-1.75, 0.95, 0.6], bend: [-0.
 const shrug = (t: number): {left: Arm; right: Arm} => ({left: {to: [-2.2, 2.2 + Math.sin(t * 6) * 0.05, 0.7], bend: [-0.15, -0.4, 0], turn: 0.9}, right: {to: [2.2, 2.2 + Math.sin(t * 6) * 0.05, 0.7], bend: [0.15, -0.4, 0], turn: -0.9}});
 
 /** Детективная шляпа. */
-const Hat = ({tilt = 0}: {tilt?: number}) => (
+export const Hat = ({tilt = 0}: {tilt?: number}) => (
   <group position={[0, 1.92, 0.15]} rotation={[0.06, 0, tilt]}>
     <Cylinder top={1.62} h={0.1} color="#5a3f7d" at={[0, 0.06, 0]} />
     <Cylinder top={0.86} bottom={1.02} h={0.8} color="#6b4c94" at={[0, 0.5, 0]} />
@@ -28,7 +28,7 @@ const Hat = ({tilt = 0}: {tilt?: number}) => (
 );
 
 /** Прачечная: пол на высоте 0, полосы света от жалюзи. */
-const Laundry = ({blinds = 1, warm = 0, children}: {blinds?: number; warm?: number; children?: ReactNode}) => (
+export const Laundry = ({blinds = 1, warm = 0, children}: {blinds?: number; warm?: number; children?: ReactNode}) => (
   <group>
     <mesh position={[0, 4, -3.4]} receiveShadow><planeGeometry args={[34, 24]} /><meshStandardMaterial color={warm ? '#c78fd6' : '#5b4488'} roughness={1} /></mesh>
     {Array.from({length: 70}, (_, i) => <Box key={i} size={[0.94, 0.94, 0.08]} radius={0.035} color={(warm ? ['#e6b3ee', '#dba3e6', '#f0c6f2'] : ['#6d529f', '#654a96', '#775bab'])[Math.floor(random(`wt${i}`) * 3)]} at={[(i % 10 - 4.5) * 1.02, Math.floor(i / 10) * 1.02 + 0.45, -3.35]} rough={0.4} />)}
