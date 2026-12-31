@@ -3,7 +3,7 @@ import {Easing, random} from 'remotion';
 import type {ReactNode} from 'react';
 import {Blob, Box, Decal, INK, LINE, Phone, Tube, type Arm} from './Hero';
 import {Burst, Icon, inside, OwnerHand, part, Rising, series, Smoke, talk} from './kit';
-import {Sock} from './bella';
+import {Crumple, Jeans, Shirt, Sock, Towel} from './cloth';
 import {Washer} from './models';
 import {Cylinder} from './rooms';
 import {faceAt, go, mix, mix3, pop, ring, type V3} from './motion';
@@ -36,7 +36,7 @@ const Laundry = ({blinds = 1, warm = 0, children}: {blinds?: number; warm?: numb
     {blinds > 0 && Array.from({length: 6}, (_, i) => <mesh key={i} position={[0.8, 1.6 + i * 0.62, -3.25]} rotation={[0, 0, -0.16]}><planeGeometry args={[4.6, 0.26]} /><meshBasicMaterial color="#ffd9a0" transparent opacity={0.42 * blinds} toneMapped={false} /></mesh>)}
     {/* корзина и порошок */}
     <Cylinder top={0.72} bottom={0.55} h={1.0} color="#e9b872" at={[-2.05, 0.5, -1]} />
-    {[['#ff6b6b', -0.3, 0.1], ['#4aa8ff', 0.2, 0.18], ['#ffd23f', 0, 0.3]].map(([color, x, y]) => <Blob key={color} at={[-2.05 + Number(x), 1 + Number(y), -0.9]} scale={[0.4, 0.24, 0.36]} color={String(color)} />)}
+    {[['#ff6b6b', -0.3, 0.1], ['#4aa8ff', 0.2, 0.18], ['#ffd23f', 0, 0.3]].map(([color, x, y]) => <Crumple key={color} at={[-2.05 + Number(x), 1 + Number(y), -0.9]} scale={[0.42, 0.26, 0.36]} color={String(color)} kind={Number(y) * 10 | 0} />)}
     <Box size={[0.85, 1.2, 0.45]} radius={0.06} color="#3fb0e0" at={[2.0, 0.6, -1.2]} outline={LINE} /><Box size={[0.6, 0.42, 0.04]} radius={0.015} color="#fff" at={[2.0, 0.72, -0.96]} />
     {children}
   </group>
@@ -72,9 +72,13 @@ const stuff = (c: Context): Staged => {
       <>
         <Laundry />
         <group position={[-shove * 0.05, 0, -0.1]} rotation={[nod * 0.5 - shove * 0.03, 0, Math.sin(t * 8.5) * 0.02]} scale={[S * (1 + full * 0.14 + shove * 0.03), S * (1 - shove * 0.02), S * (1 + full * 0.1)]}>
-          <Washer face={face} open={0.62} load={6} spin={0} limbs={shrug(t)} peek={Array.from({length: 5 + Math.round(full * 7)}, (_, i) => <Blob key={i} at={[Math.cos(i * 2.4) * 0.42, Math.sin(i * 2.4) * 0.42, 0.12 + (i % 4) * 0.12 + full * 0.18]} scale={[0.36, 0.25, 0.24]} turn={[0, 0, i]} color={colors[i % 6]} />)} />
+          <Washer face={face} open={0.62} load={6} spin={0} limbs={shrug(t)} peek={Array.from({length: 5 + Math.round(full * 7)}, (_, i) => <Crumple key={i} kind={i} at={[Math.cos(i * 2.4) * 0.42, Math.sin(i * 2.4) * 0.42, 0.12 + (i % 4) * 0.12 + full * 0.18]} scale={[0.36, 0.25, 0.24]} turn={[0, 0, i]} color={colors[i % 6]} />)} />
         </group>
-        <OwnerHand pose="grab" at={[mix(1.75, 0.75, shove), 0.42, mix(2.6, 1.7, shove)]} turn={[-0.5, 0, 0.95]} size={0.6}><Blob at={[0, 0.95, 0.3]} scale={[0.6, 0.42, 0.42]} color={colors[Math.floor(t * 1.35) % 6]} /></OwnerHand>
+        {/* полотенце зажато между пальцами и свисает вниз */}
+        <group position={[mix(1.0, 0.35, shove), 1.35, mix(2.6, 1.75, shove)]}>
+          <OwnerHand pose="hold" at={[0.56, 0.02, -0.14]} turn={[0, 0, 1.3]} size={0.6} />
+          <Towel at={[0, -0.55, 0]} turn={[0, 0, Math.sin(t * 8.5 - 0.9) * 0.16]} size={0.74} color={colors[Math.floor(t * 1.35) % 5]} />
+        </group>
         {t > inside(more, 0.45) && <Sign at={[-0.75, 3.35, 0.4]} text="+1" color="#e0315c" w={1.2} size={pop(t, inside(more, 0.45)) * 0.85} turn={0.1} />}
         {t > burp && <Burst t={t} from={burp} at={[0, 1, 1.4]} color={colors} n={16} size={0.16} />}
       </>
@@ -97,8 +101,8 @@ const pockets = (c: Context): Staged => {
       <>
         <Laundry blinds={1 - board * 0.7} />
         <group position={[0, bob * 0.5, 0]} rotation={[nod * 0.5, 0, 0]} scale={S * mix(1, 0.88, board)}><Washer face={face} spin={t * 2} limbs={{left: calm.left, right: t > never.end ? {to: [1.75, 3.2, 0.8], bend: [0.45, -0.2, 0], hand: 'point', turn: Math.sin(t * 7) * 0.2} : calm.right}} /></group>
-        {t < never.end + 0.2 && <group position={[1.15, 1.0 - go(t, never.end, never.end + 0.2) * 3, 1.7]} rotation={[0, 0, -0.1 + Math.sin(t * 4) * 0.06]}>
-          <Box size={[0.95, 0.5, 0.2]} radius={0.06} color="#3f6fd1" at={[0, 0.45, 0]} outline={0.03} />{[-0.26, 0.26].map((x) => <Box key={x} size={[0.42, 1.1, 0.2]} radius={0.06} color="#3f6fd1" at={[x, -0.25, 0]} outline={0.03} />)}<Box size={[0.32, 0.32, 0.06]} radius={0.02} color="#5a8aeb" at={[-0.24, 0.32, 0.12]} outline={0.02} /><Box size={[0.97, 0.12, 0.22]} radius={0.03} color="#8a4b2d" at={[0, 0.66, 0]} />
+        {t < never.end + 0.2 && <group position={[0.92, 1.2 - go(t, never.end, never.end + 0.2) * 3, 1.7]} rotation={[0, 0, -0.1 + Math.sin(t * 4) * 0.06]}>
+          <Jeans size={0.86} /><OwnerHand pose="hold" at={[0.84, 0.6, -0.14]} turn={[0, 0, 1.5]} size={0.55} />
         </group>}
         {/* доска с уликами */}
         {board > 0 && <group position={[0, mix(4, 0, board), 0]}>
@@ -122,10 +126,12 @@ const sock = (c: Context): Staged => {
         <Laundry />
         <group position={[0, bob * 0.5, 0]} rotation={[nod * 0.5, innocent * -0.1, innocent * 0.04]} scale={S}><Washer face={face} spin={t * 1.2} limbs={innocent > 0.5 ? shrug(t) : calm} /></group>
         {/* хозяин показывает одинокий носок */}
-        <OwnerHand pose="grab" at={[mix(3.4, 1.35, ask) + innocent * 3, 2.6 + Math.sin(t * 7) * 0.08, 1.5]} turn={[0, 0, 1.1]} size={0.55} />
-        <Sock at={[mix(2.9, 0.88, ask) + innocent * 3, 1.75 + Math.sin(t * 7) * 0.08, 1.9]} size={0.85} turn={Math.sin(t * 7) * 0.2} />
+        <group position={[mix(2.9, 0.88, ask) + innocent * 3, 2.75 + Math.sin(t * 7) * 0.08, 1.7]}>
+          <OwnerHand pose="hold" at={[0.52, 0.02, -0.13]} turn={[0, 0, 1.4]} size={0.55} />
+          <group rotation={[0, 0, Math.sin(t * 7 - 0.8) * 0.14]}><Sock at={[0, -1.0, 0]} size={1.05} /></group>
+        </group>
         {/* хвостик второго торчит из дверцы */}
-        {innocent > 0 && <group position={[0.42, 0.55, 0.95]} rotation={[0, 0, -2.2]} scale={0.42 * pop(t, what.start - 0.1)}><Tube points={[[0, 0, 0], [0, 0.5, 0], [0.4, 0.75, 0]]} radius={0.2} color="#e0315c" round /></group>}
+        {innocent > 0 && <group position={[0.42, 0.52, 0.84]} rotation={[0, 0, 0.35 + Math.sin(t * 6) * 0.06]} scale={0.42 * pop(t, what.start - 0.1)}><Sock at={[0, -0.95, 0]} /></group>}
         {t > what.end && [0, 1].map((i) => <Icon key={i} name="sweat" color="#8fe3ff" at={[i ? 0.95 : -0.95, 2.95 - ((t - what.end + i * 0.3) % 0.8), 1]} size={0.26} />)}
       </>
     ),
@@ -148,10 +154,10 @@ const lamp = (c: Context): Staged => {
         <group position={[0.4, 5.6, 1]} rotation={[0, 0, swing]}><Tube points={[[0, 0, 0], [0, -1.6, 0]]} radius={0.025} color="#1a1833" /><Cylinder top={0.14} bottom={0.62} h={0.5} color="#2f8f6a" at={[0, -1.8, 0]} open /><mesh position={[0, -1.98, 0]}><sphereGeometry args={[0.2, 16, 12]} /><meshBasicMaterial color="#fff6c8" toneMapped={false} /></mesh>
           <mesh position={[0, -3.9, 0]}><coneGeometry args={[1.5, 3.9, 32, 1, true]} /><meshBasicMaterial color="#ffe9a8" transparent opacity={0.13} depthWrite={false} side={2} toneMapped={false} /></mesh></group>
         {/* одинокий носок на стуле */}
-        <group position={[1.12, 0, 1.3]}>
+        <group position={[1.02, 0, 1.3]}>
           <Box size={[1.1, 0.12, 0.8]} radius={0.05} color="#8a5a44" at={[0, 0.5, 0]} outline={0.03} />{[-0.42, 0.42].map((x) => <Box key={x} size={[0.11, 0.5, 0.11]} radius={0.03} color="#8a5a44" at={[x, 0.24, 0.28]} />)}
-          <Sock at={[-0.12, 0.8, 0]} size={0.98} turn={Math.sin(t * 3) * 0.04 + cry * 0.12} />
-          <Decal w={0.5} h={0.5} px={[128, 128]} at={[-0.12, 1.33, 0.25]} draw={(x) => { x.lineWidth = 8; x.lineCap = 'round'; x.strokeStyle = INK; for (const s of [-1, 1]) { x.fillStyle = '#fff'; x.beginPath(); x.ellipse(64 + s * 24, 52, 21, 25, 0, 0, 7); x.fill(); x.stroke(); x.fillStyle = INK; x.beginPath(); x.arc(64 + s * 24 - 5, 50 + cry * 7, 9, 0, 7); x.fill(); } x.beginPath(); if (cry > 0.4) x.arc(64, 112, 14, Math.PI * 1.15, Math.PI * 1.85); else { x.moveTo(52, 100); x.lineTo(76, 100); } x.stroke(); }} />
+          <Sock at={[-0.12, 0.86, 0]} size={0.9} turn={[0, 0, Math.sin(t * 3) * 0.04 + cry * 0.12]} />
+          <Decal w={0.5} h={0.5} px={[128, 128]} at={[-0.12, 1.3, 0.25]} draw={(x) => { x.lineWidth = 8; x.lineCap = 'round'; x.strokeStyle = INK; for (const s of [-1, 1]) { x.fillStyle = '#fff'; x.beginPath(); x.ellipse(64 + s * 24, 52, 21, 25, 0, 0, 7); x.fill(); x.stroke(); x.fillStyle = INK; x.beginPath(); x.arc(64 + s * 24 - 5, 50 + cry * 7, 9, 0, 7); x.fill(); } x.beginPath(); if (cry > 0.4) x.arc(64, 112, 14, Math.PI * 1.15, Math.PI * 1.85); else { x.moveTo(52, 100); x.lineTo(76, 100); } x.stroke(); }} />
           {cry > 0.4 && [0, 1, 2, 3].map((i) => { const life = (t * 1.8 + i / 4) % 1; return <Icon key={i} name="sweat" color="#6fd3ff" at={[-0.12 + (i % 2 ? 0.2 : -0.2) * (1 + life), 1.3 - life * 0.7, 0.4]} size={0.18} />; })}
         </group>
       </>
@@ -175,7 +181,7 @@ const tuesday = (c: Context): Staged => {
         </group>
         <Smoke t={t} at={[-0.25, 1.7, -0.9]} color="#9be15d" power={stink * 1.1} spread={3.2} n={11} />
         {/* мухи */}
-        {stink > 0.4 && [0, 1, 2].map((i) => { const a = t * (3 + i) + i * 2; return <group key={i} position={[-0.25 + Math.cos(a) * (0.9 + i * 0.2), 1.4 + Math.sin(a * 1.4) * 0.7, 1.5]} scale={0.8}><Blob at={[0, 0, 0]} scale={[0.07, 0.055, 0.055]} color="#25284a" />{[-1, 1].map((s) => <mesh key={s} position={[s * 0.06, 0.07, 0]} rotation={[0, 0, s * (0.6 + Math.sin(t * 60) * 0.4)]} scale={[0.04, 0.09, 0.01]}><sphereGeometry args={[1, 8, 8]} /><meshBasicMaterial color="#fff" /></mesh>)}</group>; })}
+        {stink > 0.4 && [0, 1, 2].map((i) => { const a = t * (3 + i) + i * 2; return <group key={i} position={[-0.25 + Math.cos(a) * (0.9 + i * 0.2), 1.4 + Math.sin(a * 1.4) * 0.7, 1.5]} scale={0.8}><Blob at={[0, 0, 0]} scale={[0.06, 0.075, 0.055]} color="#4a4f86" />{[-1, 1].map((s) => <mesh key={s} position={[s * 0.09, 0.1, 0.03]} rotation={[0, 0, -s * (0.8 + Math.sin(t * 60) * 0.35)]} scale={[0.05, 0.11, 0.015]}><sphereGeometry args={[1, 8, 8]} /><meshBasicMaterial color="#fff" /></mesh>)}</group>; })}
         {/* хозяин показывает рукой «фу» */}
         {cover > 0 && <OwnerHand at={[mix(3.6, 1.55, cover), 1.35, 1.6]} turn={[0, 0, 0.7 + Math.sin(t * 13) * 0.3]} size={0.55} />}
       </>
@@ -194,10 +200,9 @@ const people = (c: Context): Staged => {
         <Laundry warm={1} blinds={0.6} />
         <group position={[0, bob * 0.5, 0]} rotation={[nod * 0.5, 0, hush * 0.03]} scale={S}><Washer face={face} spin={t * 2.5} water={0.7} limbs={{left: hush > 0 ? {to: mix3([-1.75, 0.95, 0.6], [-0.75, 1.5, 1.6], hush), bend: [-0.8, 0, 0.2], turn: -0.8} : calm.left, right: hush > 0 ? {to: mix3([1.75, 0.95, 0.6], [0.55, 1.75, 1.45], hush), bend: [1.0, 0, 0.3], hand: 'point', turn: 0.15} : {to: [1.95, 1.5, 1.0], bend: [0.3, -0.2, 0], turn: -0.7}}} /></group>
         {/* рубашка с ужасными пятнами */}
-        {give > 0 && <group position={[mix(3.4, 1.0, give), 1.05 + Math.sin(t * 5) * 0.05, 1.8]} rotation={[0, -0.2, 0.1 + Math.sin(t * 5) * 0.05]}>
-          <Box size={[1.05, 1.25, 0.16]} radius={0.07} color="#fff" outline={0.03} />{[-1, 1].map((s) => <Box key={s} size={[0.62, 0.36, 0.15]} radius={0.06} color="#fff" at={[s * 0.68, 0.4, 0]} turn={[0, 0, s * -0.5]} outline={0.03} />)}
-          {[['#d8321f', -0.2, 0.2, 0.2], ['#7a4a22', 0.22, -0.12, 0.25], ['#39a845', -0.15, -0.35, 0.16], ['#ffb52e', 0.25, 0.35, 0.12]].map(([color, x, y, r]) => <mesh key={color} position={[Number(x), Number(y), 0.09]} scale={Number(r)}><circleGeometry args={[1, 9]} /><meshBasicMaterial color={String(color)} /></mesh>)}
-          <OwnerHand pose="grab" at={[0.9, 0.85, -0.25]} turn={[0, 0, 1.7]} size={0.5} />
+        {give > 0 && <group position={[mix(3.4, 0.72, give), 1.05 + Math.sin(t * 5) * 0.05, 1.8]} rotation={[0, -0.2, 0.1 + Math.sin(t * 5) * 0.05]}>
+          <Shirt size={0.98} />
+          <OwnerHand pose="hold" at={[0.92, 0.72, -0.15]} turn={[0, 0, 1.25]} size={0.55} />
         </group>}
         {hush > 0 && Array.from({length: 12}, (_, i) => { const life = (t * 0.5 + random(`bu${i}`)) % 1; return <mesh key={i} position={[(random(`bx${i}`) - 0.5) * 3.6, 0.6 + life * 3.6, 0.9 + random(`bz${i}`)]} scale={0.07 + random(`bs${i}`) * 0.13}><sphereGeometry args={[1, 16, 12]} /><meshStandardMaterial color="#d9f3ff" transparent opacity={0.6} roughness={0} /></mesh>; })}
         <Rising t={t} from={bring.end} at={[0, 2.7, 1]} name="heart" color="#ff5d93" n={5} />

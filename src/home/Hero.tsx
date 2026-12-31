@@ -24,12 +24,12 @@ export const Box = ({size, radius = 0.1, color, at = [0, 0, 0], turn = [0, 0, 0]
 };
 
 /** Гибкая трубка: рука, нога или провод. */
-export const Tube = ({points, radius, color, outline = LINE, glow = 0, round = false, sharp = false}: {points: V3[]; radius: number; color: string; outline?: number; glow?: number; round?: boolean; sharp?: boolean}) => {
+export const Tube = ({points, radius, color, outline = LINE, glow = 0, round = false, sharp = false, steps = 20}: {points: V3[]; radius: number; color: string; outline?: number; glow?: number; round?: boolean; sharp?: boolean; steps?: number}) => {
   const curve = new CatmullRomCurve3(points.map((p) => new Vector3(...p)), false, 'catmullrom', sharp ? 0 : 0.5);
   return (
     <>
-      <mesh geometry={new TubeGeometry(curve, 20, radius, 8)} castShadow><meshStandardMaterial color={color} roughness={0.6} emissive={color} emissiveIntensity={glow} /></mesh>
-      {outline > 0 && <mesh geometry={new TubeGeometry(curve, 20, radius + outline, 8)}><meshBasicMaterial color={INK} side={BackSide} /></mesh>}
+      <mesh geometry={new TubeGeometry(curve, steps, radius, 8)} castShadow><meshStandardMaterial color={color} roughness={0.6} emissive={color} emissiveIntensity={glow} /></mesh>
+      {outline > 0 && <mesh geometry={new TubeGeometry(curve, steps, radius + outline, 8)}><meshBasicMaterial color={INK} side={BackSide} /></mesh>}
       {round && [points[0], points[points.length - 1]].map((p, i) => (
         <group key={i} position={p}>
           <mesh><sphereGeometry args={[radius, 16, 12]} /><meshStandardMaterial color={color} roughness={0.6} /></mesh>
@@ -47,7 +47,7 @@ export const Blob = ({at, scale, color, turn = [0, 0, 0]}: {at: V3; scale: V3; c
   </group>
 );
 
-export type Hand = 'open' | 'fist' | 'point';
+export type Hand = 'open' | 'fist' | 'point' | 'grip'; // grip: пальцы спереди обхватывают предмет
 /** Рука: плечо, кисть, прогиб локтя, поворот и жест кисти. */
 export type Arm = {to: V3; bend?: V3; hand?: Hand; turn?: number};
 
@@ -61,6 +61,7 @@ export const Limb = ({from, arm, side, sleeve}: {from: V3; arm: Arm; side: -1 | 
       <group position={to} rotation={[0, 0, turn]}>
         <Blob at={[0, 0, 0]} scale={[0.15, 0.16, 0.12]} color="#fff" />
         {fingers.map(([a, l]) => <Blob key={a} at={[Math.sin(a) * l, Math.cos(a) * l, 0]} scale={[0.055, 0.12, 0.055]} turn={[0, 0, -a]} color="#fff" />)}
+        {hand === 'grip' && [0.08, 0, -0.08].map((y) => <Blob key={y} at={[side * 0.02, y, 0.1]} scale={[0.13, 0.05, 0.07]} color="#fff" />)}
         <Blob at={[-side * 0.15, 0.05, 0.05]} scale={[0.05, 0.1, 0.05]} turn={[0, 0, side * 0.9]} color="#fff" />
       </group>
     </>

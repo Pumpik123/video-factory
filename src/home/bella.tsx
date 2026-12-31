@@ -1,10 +1,11 @@
 /** Ролик-знакомство: будильник Белла. */
 import {Easing} from 'remotion';
-import {Blob, Box, Phone, Tube, type Arm} from './Hero';
+import {Decal, Blob, Box, Phone, Tube, type Arm} from './Hero';
 import {Burst, Icon, inside, OwnerHand, part, Rising, series, talk} from './kit';
 import {Alarm, Washer} from './models';
 import {Bedroom, Cylinder} from './rooms';
-import {faceAt, go, keys, mix, mix3, pop, ring, type V3} from './motion';
+import {Cleaver, Sock} from './cloth';
+import {clamp, faceAt, go, keys, mix, mix3, pop, ring, type V3} from './motion';
 import {DAY, NIGHT, Sign, type Context, type Staged} from './shots';
 
 const S = 0.78;
@@ -15,14 +16,6 @@ const point = (t: number): Arm => ({to: [1.85, 2.15, 0.7], bend: [0.35, -0.35, 0
 const salute: Arm = {to: [0.95, 2.35, 0.75], bend: [0.85, 0.1, 0], turn: 0.9};
 
 const Rings = ({t, at}: {t: number; at: V3}) => <>{[0, 1, 2].map((i) => { const life = (t * 1.7 + i / 3) % 1; return <mesh key={i} position={at} scale={1 + life * 2}><ringGeometry args={[1.1, 1.18, 48]} /><meshBasicMaterial color="#fff" transparent opacity={(1 - life) * 0.75} toneMapped={false} /></mesh>; })}</>;
-
-/** Носок. */
-const Sock = ({at, color = '#e0315c', size = 1, turn = 0}: {at: V3; color?: string; size?: number; turn?: number}) => (
-  <group position={at} rotation={[0, 0, turn]} scale={size}>
-    <Tube points={[[0, 1, 0], [0, 0.35, 0], [0.08, 0.08, 0], [0.55, -0.02, 0]]} radius={0.21} color={color} round />
-    <Cylinder top={0.245} h={0.2} color="#fff" at={[0, 0.98, 0]} /><Cylinder top={0.225} h={0.1} color="#ffd23f" at={[0, 0.66, 0]} /><Cylinder top={0.225} h={0.1} color="#ffd23f" at={[0, 0.46, 0]} />
-  </group>
-);
 
 /** 1. Подъём! */
 const hello = (c: Context): Staged => {
@@ -96,22 +89,32 @@ const snooze = (c: Context): Staged => {
   const {scene, t, fps, end} = c, [nine, not] = scene.lines, {nod, bob} = talk(c, 'bella'), taps = [0.02, 0.5].map((k) => inside(nine, k)), shop = go(t, nine.end + 0.05, nine.end + 0.3), cut = inside(not, 0.42);
   const poke = taps.reduce((n, at) => n + (t > at - 0.15 && t < at + 0.35 ? Math.sin(((t - at + 0.15) / 0.5) * Math.PI) : 0), 0);
   const face = faceAt(scene, 'bella', t, fps, [[0, 'surprise'], [taps[0] + 0.2, 'special'], [taps[1] - 0.1, 'surprise'], [taps[1] + 0.2, 'special'], [not.start - 0.1, 'anger'], [cut, 'special'], [not.end, 'sarcasm']]);
-  const chop = t > cut ? Math.abs(Math.sin((t - cut) * 9)) : 1, done = Math.min(5, Math.floor(Math.max(0, (t - cut) * 9) / Math.PI));
+  // Каждый удар отрезает одну букву: в момент p = 0, 1, 2, 3 лезвие внизу
+  const LETTERS = 'SLEEP', W = 0.54, p = (t - cut) * 2.9, done = t < cut ? 0 : Math.min(4, Math.floor(p) + 1), whole = 5 - done;
+  const chop = p < 0 ? clamp(-p * 2.5) : p > 3.5 ? 1 : Math.abs(Math.sin(p * Math.PI)), left = -2.5 * W - 0.18;
+  const edge = (n: number) => left + n * W + 0.13, reach = p < 0 ? 4 : clamp(4 - Math.floor(p) - go(p % 1, 0.25, 0.75), 1, 4);
+  const knife: V3 = [edge(reach) + 0.33, 0.52 + chop * 0.55, 0.98], body: V3 = [0, bob + mix(0, 0.45, shop), mix(0.4, -0.5, shop)];
+  const local = knife.map((v, i) => (v - body[i]) / S) as V3;
   return {
     ...DAY, camera: [mix(0.7, 0, shop), mix(2, 2.4, shop), mix(8.8, 9.8, shop)], look: [0, mix(1.8, 1.65, shop), 0], roll: Math.sin(t * 5) * 0.02 + (1 - shop) * poke * 0.04,
     node: (
       <>
         <Bedroom day={1} />
-        <group position={[0, bob + mix(0, 0.45, shop), mix(0.4, -0.5, shop)]} rotation={[nod, 0, poke * -0.06]} scale={[S * (1 + poke * 0.04), S * (1 - poke * 0.07), S]}>
-          <Alarm face={face} t={t} ringing={shop > 0 ? 0 : 1 - Math.min(1, poke * 1.5)} time={6 + (t > taps[1] ? 0.3 : t > taps[0] ? 0.15 : 0)} limbs={{left: shop > 0.5 ? {to: [-1.3, 0.55, 1.4], bend: [-0.5, 0, 0], hand: 'fist'} : hips.left, right: shop > 0.5 ? {to: [mix(1.35, 0.2, done / 5), 1.0 + chop * 0.6, 1.5], bend: [0.7, 0, 0.1], hand: 'fist'} : hips.right, feet: FEET}} />
+        <group position={body} rotation={[nod * (1 - shop), 0, poke * -0.06]} scale={[S * (1 + poke * 0.04), S * (1 - poke * 0.07), S]}>
+          <Alarm face={face} t={t} ringing={shop > 0 ? 0 : 1 - Math.min(1, poke * 1.5)} time={6 + (t > taps[1] ? 0.3 : t > taps[0] ? 0.15 : 0)} limbs={{left: shop > 0.5 ? {to: [-1.3, 0.55, 1.4], bend: [-0.5, 0, 0], hand: 'fist'} : hips.left, right: shop > 0.5 ? {to: local, bend: [0.45, 0, 0.1], hand: 'grip'} : hips.right, feet: FEET}} />
+          {shop > 0.5 && <Cleaver at={[local[0], local[1], local[2] - 0.04]} turn={[0, 1.05, 0]} size={1.15} />}
         </group>
         {shop < 1 && <OwnerHand pose="point" at={[0.05, 4.45 - poke * 0.7 + shop * 3, 0.6]} turn={[0, 0, Math.PI]} size={0.62} />}
         {taps.map((at, i) => t > at && shop < 1 && <Sign key={at} at={[-1.0 + i * 1.95, 3.7 - i * 0.3, 0.7]} text="+9 MIN" color={i ? '#7a5cff' : '#2fae6b'} w={2.3} size={pop(t, at) * 0.62 * (1 - shop)} turn={i ? -0.12 : 0.12} />)}
-        {/* батон сна: подушка с буквой Z, которую режут */}
+        {/* батон сна: цельный брусок SLEEP, от которого отлетают буквы */}
         {shop > 0 && <group position={[0, mix(-1.5, 0, shop), 1.5]}>
-          <Box size={[3.3, 0.14, 1.2]} radius={0.05} color="#d9a066" at={[0, 0.07, 0]} outline={0.03} />
-          {Array.from({length: 6}, (_, i) => { const off = i >= 6 - done ? 1 : 0; return <group key={i} position={[-1.12 + i * 0.42 + off * 0.16 * (i - 5 + done), 0.52, off * 0.05]} rotation={[0, 0, off * -0.22]}><Box size={[0.4, 0.74, 0.8]} radius={0.12} color={i % 2 ? '#dfe6ff' : '#fff6ea'} outline={0.03} /><Icon name="z" color="#7a9bff" at={[0, 0, 0.42]} size={0.36} /></group>; })}
-          <group position={[mix(1.2, -0.7, done / 5), 0.75 + chop * 0.7, 0.3]} rotation={[0, 0, 0.05]}><Box size={[0.07, 0.62, 1.3]} radius={0.02} color="#e8ecff" outline={0.025} rough={0.15} /><Box size={[0.14, 0.2, 0.6]} radius={0.05} color="#e0402e" at={[0, 0.2, -0.9]} outline={0.025} /></group>
+          <Box size={[3.7, 0.14, 1.2]} radius={0.05} color="#d9a066" at={[0, 0.07, 0]} outline={0.03} />
+          <Box size={[whole * W, 0.72, 0.8]} radius={0.12} color="#fff6ea" at={[left + whole * W / 2, 0.52, 0]} outline={0.035} />
+          {Array.from({length: 5}, (_, i) => { const cutOff = i >= whole, age = cutOff ? go(t, cut + (4 - i) / 2.9, cut + (4 - i) / 2.9 + 0.14) : 0, x = left + (i + 0.5) * W + age * (0.24 + (i - whole) * 0.03); return (
+            <group key={i} position={[x, 0.52 + Math.sin(age * Math.PI) * 0.12, 0]} rotation={[0, 0, age * -0.13]}>
+              {cutOff && <Box size={[W - 0.06, 0.72, 0.8]} radius={0.12} color={i % 2 ? '#dfe6ff' : '#fff6ea'} outline={0.035} />}
+              <Decal w={0.5} h={0.6} px={[150, 180]} at={[0, 0, 0.42]} draw={(c) => { c.font = '800 150px Rubik'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.lineWidth = 16; c.strokeStyle = '#1a1833'; c.fillStyle = '#7a9bff'; c.strokeText(LETTERS[i], 75, 98); c.fillText(LETTERS[i], 75, 98); }} />
+            </group>); })}
         </group>}
       </>
     ),
@@ -196,7 +199,7 @@ const socks = (c: Context): Staged => {
   const wanda = faceAt(scene, 'wanda', t, fps, [[0, 'tired'], [on.end + 0.4, 'sarcasm'], [what.start - 0.05, 'special']], {blink: 1 - go(t, on.end + 0.35, on.end + 0.5)});
   return {
     sky: '#2a2140', ambient: [turn > 0.5 ? '#c9a8ff' : '#fff0e0', mix(1.45, 0.95, turn)], sun: ['#fff0cf', mix(2.4, 1, turn), [5, 9, 6]], fill: ['#d77aff', turn * 3, [2, 3, 3]],
-    camera: [mix(-0.4, 0.3, turn), 2.1, mix(8.9, 10, turn) - go(t, what.start, end) * 0.5], look: [mix(0, 0.1, turn), mix(1.8, 2.0, turn), 0], roll: mix(0.03, -0.03, turn),
+    camera: [mix(-0.1, 0.3, turn), 2.1, mix(9.2, 10, turn) - go(t, what.start, end) * 0.5], look: [mix(0.32, 0.1, turn), mix(1.8, 2.0, turn), 0], roll: mix(0.03, -0.03, turn),
     node: (
       <>
         <mesh position={[0, 3, -6]}><planeGeometry args={[34, 24]} /><meshStandardMaterial color={turn > 0.5 ? '#5b4a86' : '#ffcf9e'} roughness={1} /></mesh>
@@ -204,8 +207,9 @@ const socks = (c: Context): Staged => {
         {/* Ванда проступает из полумрака */}
         <group position={[mix(3.8, 0.85, turn), 0, -1.7]} rotation={[0, -0.12, w.nod * 0.4]} scale={0.98}><Washer face={wanda} spin={t * 1.5} load={5} /></group>
         <group position={[mix(0, -0.85, turn), bob, 0.7]} rotation={[nod, turn * 0.3, 0]} scale={S * mix(1, 0.76, turn)}>
-          <Alarm face={face} t={t} limbs={{left: hips.left, right: {to: [1.42, 2.3 + Math.sin(t * 9) * 0.06, 0.9], bend: [0.35, -0.3, 0], hand: 'fist'}, feet: FEET}} />
-          <Sock at={[1.4, 1.25 + Math.sin(t * 9) * 0.06, 0.95]} size={0.85} turn={Math.sin(t * 5) * 0.15} />
+          <Alarm face={face} t={t} limbs={{left: hips.left, right: {to: [1.42, 2.3 + Math.sin(t * 9) * 0.06, 0.9], bend: [0.35, -0.3, 0], hand: 'grip'}, feet: FEET}} />
+          {/* резинка носка зажата в кулаке, носок качается под ним */}
+          <group position={[1.42, 2.3 + Math.sin(t * 9) * 0.06, 0.8]} rotation={[0, 0, Math.sin(t * 5) * 0.15]}><Sock at={[0, -1.03, 0]} size={0.95} /></group>
         </group>
         {t > inside(on, 0.65) && turn < 0.6 && <Sign at={[-1.0, 3.7, 0.4]} text="?" color="#7a5cff" w={0.8} size={pop(t, inside(on, 0.65))} turn={0.15} />}
         {part(t, what) > 0.9 && <Icon name="sweat" color="#8fe3ff" at={[1.95, 3.6, 0]} size={0.4} />}
@@ -214,5 +218,4 @@ const socks = (c: Context): Staged => {
   };
 };
 
-export {Sock};
 export const BELLA = series('bella', {hello, promise, slap, snooze, phone, far, people, socks}, {far: 0.6, promise: 0.7, people: 0.8, slap: 0.8, hello: 0.8, socks: 0.7, snooze: 0.8, phone: 0.9});

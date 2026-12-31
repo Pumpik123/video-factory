@@ -102,7 +102,7 @@ const done = (c: Context): Staged => {
     ...LIGHT, fill: ['#ffd98a', 1 + slide * 2, [1, 2, 4]], camera: [mix(-0.5, 0.35, go(t, 0, end)), 1.9, mix(9.4, 8.2, go(t, mostly.start - 0.4, mostly.start))], look: [0.1, 1.35, 0], roll: jolt * 0.04 + shy * 0.04,
     node: (
       <>
-        <Kitchen />
+        <Kitchen pot={[-3.1, 0, -2.3]} />
         <group position={[-0.1, bob + 0.05 + (t < go1 ? Math.abs(Math.sin(t * 30)) * 0.03 : 0), 0]} rotation={[nod, 0, nod + (t < go1 ? Math.sin(t * 40) * 0.01 : 0)]} scale={[S * (1 - jolt * 0.06), S * (1 + jolt * 0.1), S]}>
           <Microwave face={face} open={open} lit={t < go1 ? 1 : 0.6} time={t < go1 ? '0:01' : t % 0.5 < 0.3 ? 'END' : ''} limbs={{left: slide > 0.5 ? wave(-1, t) : hip(-1), right: shy > 0.5 ? {to: [1.0, 2.55, 0.9], bend: [0.7, 0, 0], turn: 0.6} : wave(1, t + 0.4)}} />
         </group>
@@ -123,7 +123,7 @@ const lava = (c: Context): Staged => {
     camera: mix3([mix(-1.2, 0.6, go(t, 0, folks.start)), 3.1, 6.6], [0.2, 2.2, 9.4], back), look: mix3([0, 0.95, 1], [0, 1.45, 0], back), roll: mix(0.04, -0.03, back),
     node: (
       <>
-        <Kitchen />
+        <Kitchen pot={[-3.1, 0, -2.3]} />
         <Box size={[2.6, 0.32, 1.3]} radius={0.05} color="#39b58a" at={[0, 0.16, -0.9]} turn={[0, 0.08, 0]} /><Box size={[2.4, 0.3, 1.2]} radius={0.05} color="#e8567c" at={[0.05, 0.47, -0.9]} turn={[0, -0.06, 0]} />
         <group position={[0, 0.62 + bob, -0.9]} rotation={[nod, 0, nod]} scale={S}>
           <Microwave face={face} time="WOW" limbs={{left: back > 0.5 ? {to: [-2.1, 1.1, 1.1], bend: [-0.2, -0.3, 0], turn: 1.1} : wave(-1, t), right: back > 0.5 ? {to: [2.1, 1.1, 1.1], bend: [0.2, -0.3, 0], turn: -1.1} : wave(1, t)}} />
@@ -163,7 +163,7 @@ const stir = (c: Context): Staged => {
     ...LIGHT, camera: [mix(0.9, -0.4, go(t, 0, end)), 2.7, mix(9.6, 9, go(t, 0, end))], look: [0, 1.6, 0], roll: Math.sin(t) * 0.02,
     node: (
       <>
-        <Kitchen />
+        <Kitchen pot={[-3.1, 0, -2.3]} />
         <Box size={[2.6, 0.32, 1.3]} radius={0.05} color="#39b58a" at={[0, 0.16, -0.8]} turn={[0, 0.08, 0]} /><Box size={[2.4, 0.3, 1.2]} radius={0.05} color="#e8567c" at={[0.05, 0.47, -0.8]} turn={[0, -0.06, 0]} />
         <group position={[0, 0.62 + bob, -0.8]} rotation={[nod, 0, nod]} scale={S}>
           <Microwave face={face} time={t > steps[2] ? 'REST' : t > steps[1] ? 'STIR' : t > steps[0] ? 'STOP' : '1:00'} limbs={{left: hip(-1), right: stirring ? {to: [1.5, 1.6, 1.9], bend: [0.7, 0, 0.2], hand: 'fist'} : {to: [2.0, 2.0, 0.8], bend: [0.3, -0.3, 0], hand: 'point', turn: -0.2 + Math.sin(t * 9) * 0.15}}} />
@@ -198,7 +198,7 @@ const second = (c: Context): Staged => {
     ...LIGHT, camera: [mix(-0.7, 0.4, go(t, 0, end)) + jolt * 0.2, 1.9, mix(9.3, 7.7, hold)], look: [0, 1.4, 0], roll: jolt * 0.06 + hold * 0.05,
     node: (
       <>
-        <Kitchen />
+        <Kitchen pot={[-3.1, 0, -2.3]} />
         <group position={[jolt * 0.12 + Math.sin(t * 42) * 0.02 * hold, bob, 0.1]} rotation={[nod, jolt * 0.1, nod + jolt * 0.05]} scale={S}>
           <Microwave face={face} open={open} lit={t < yank ? 1 : 0.25} time={t < yank || t % 0.44 < 0.26 ? `0:0${count}` : ''} inside={<Lasagna size={0.95} />} limbs={{
             left: hold > 0.3 ? {to: [-0.95, 0.35, 1.5], bend: [-0.8, 0, 0.3], turn: -0.6} : wave(-1, t), right: hold > 0.3 ? {to: [0.4, 0.35, 1.7], bend: [0.9, 0, 0.3], turn: 0.6} : wave(1, t),
@@ -231,7 +231,7 @@ const soup = (c: Context): Staged => {
     ...LIGHT, fill: ['#ff4d3b', 1.5 + swell * 4, [0, 2, 4]], camera: [mix(0.6, -0.4, go(t, 0, end)), 1.9, mix(8.8, 9.2, tape) - swell * 0.8], look: [0, 1.4, 0], roll: Math.sin(t * 40) * swell * 0.015 + jolt * 0.07,
     node: (
       <>
-        <Kitchen />
+        <Kitchen pot={[-3.1, 0, -2.3]} />
         <group position={[Math.sin(t * 60) * swell * 0.05, bob, 0]} rotation={[nod, 0, nod + jolt * 0.06]} scale={[S * (1 + swell * 0.1 + jolt * 0.1), S * (1 + swell * 0.08 - jolt * 0.1), S]}>
           <Microwave face={face} lit={swell} time={t < bang ? '3:00' : 'OOPS'} mess={t > bang ? splats(20) : undefined} limbs={{
             left: t > bang ? {to: [-2.0, 1.0, 1.0], bend: [-0.2, -0.3, 0], turn: 0.9} : hip(-1), right: t > bang ? {to: [2.0, 1.0, 1.0], bend: [0.2, -0.3, 0], turn: -0.9} : hip(1),
@@ -282,7 +282,7 @@ const wifi = (c: Context): Staged => {
     camera: [mix(-0.5, 0.3, turn), mix(1.9, 2.3, turn), mix(9.2, 9.7, turn) - go(t, me.start, end) * 0.6], look: [mix(0, 0.1, turn), mix(1.6, 2.25, turn), 0], roll: mix(0.02, -0.03, turn),
     node: (
       <>
-        <Kitchen />
+        <Kitchen pot={[-3.1, 0, -2.3]} />
         <group position={[-0.1 + Math.sin(t * 55) * 0.012 * buzz, bob, 0.4]} rotation={[nod, 0, nod]} scale={S}>
           <Microwave face={face} lit={buzz} time={buzz ? `0:${String(Math.max(10, 30 - Math.floor(t * 4))).padStart(2, '0')}` : 'END'} limbs={{left: t > q ? {to: [-2.1, 1.35, 0.7], bend: [-0.2, -0.3, 0], turn: 0.9} : hip(-1), right: t > q && turn < 0.5 ? {to: [2.1, 1.35, 0.7], bend: [0.2, -0.3, 0], turn: -0.9} : hip(1)}} />
         </group>

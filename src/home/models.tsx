@@ -145,6 +145,18 @@ export const Alarm = ({face, limbs = {}, ringing = 0, t = 0, time = 6, children}
   );
 };
 
+/** Вещь за стеклом барабана: футболка, носок или штаны. Цвет и контур заданы снаружи. */
+const garment = (c: CanvasRenderingContext2D, i: number) => {
+  const line = (...p: number[][]) => { c.beginPath(); p.forEach(([x, y], k) => k ? c.lineTo(x, y) : c.moveTo(x, y)); c.closePath(); };
+  if (i % 3 === 0) line([-20, -44], [-8, -34], [8, -34], [20, -44], [62, -20], [48, 8], [32, -2], [34, 46], [-34, 46], [-32, -2], [-48, 8], [-62, -20]);
+  else if (i % 3 === 1) line([-22, -52], [18, -52], [20, 2], [54, 14], [56, 40], [34, 48], [-14, 44], [-26, 18]);
+  else line([-34, -48], [34, -48], [46, 50], [10, 50], [0, -8], [-10, 50], [-46, 50]);
+  c.lineJoin = 'round'; c.stroke(); c.fill();
+  c.save(); c.clip(); c.fillStyle = '#ffffffb0';
+  if (i % 3 === 0) { c.fillRect(-70, 8, 140, 9); c.fillRect(-70, 24, 140, 9); } else if (i % 3 === 1) { c.fillRect(-60, -56, 100, 16); c.fillRect(-60, -26, 100, 8); } else c.fillRect(-60, -52, 120, 14);
+  c.restore();
+};
+
 /** Ванда. spin: угол барабана; open: дверца от 0 до 1; load: сколько вещей внутри; look: рисунок за стеклом. */
 export const Washer = ({face, limbs = {}, spin = 0, open = 0, load = 5, water = 0, peek, children, time = ''}: HeroProps & {spin?: number; open?: number; load?: number; water?: number; peek?: ReactNode; time?: string}) => {
   const skin = LOOKS.wanda.skin;
@@ -165,7 +177,7 @@ export const Washer = ({face, limbs = {}, spin = 0, open = 0, load = 5, water = 
             c.beginPath(); c.arc(180, 180, 178, 0, 7); c.clip(); c.save(); c.translate(180, 180);
             if (water) { c.fillStyle = '#4fb8ff'; c.beginPath(); c.moveTo(-200, 40 - water * 60); for (let x = -200; x <= 200; x += 20) c.lineTo(x, 60 - water * 70 + Math.sin(x * 0.04 + spin * 2) * 10); c.lineTo(200, 200); c.lineTo(-200, 200); c.fill(); }
             c.rotate(-spin);
-            for (let i = 0; i < load; i++) { const a = i * 2.4, r = 40 + (i % 3) * 38; c.fillStyle = ['#ff6b6b', '#ffd23f', '#39c98a', '#7a5cff', '#ff9f43', '#4aa8ff'][i % 6]; c.strokeStyle = INK; c.lineWidth = 7; c.beginPath(); c.ellipse(Math.cos(a) * r, Math.sin(a) * r, 62, 40, a * 1.7, 0, 7); c.fill(); c.stroke(); }
+            for (let i = 0; i < load; i++) { const a = i * 2.4, r = 40 + (i % 3) * 38; c.fillStyle = ['#ff6b6b', '#ffd23f', '#39c98a', '#7a5cff', '#ff9f43', '#4aa8ff'][i % 6]; c.strokeStyle = INK; c.lineWidth = 12; c.save(); c.translate(Math.cos(a) * r, Math.sin(a) * r); c.rotate(a * 1.7); garment(c, i); c.restore(); }
             c.restore();
           }} />
           {peek}

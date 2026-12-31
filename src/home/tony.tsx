@@ -48,7 +48,7 @@ const hello = (c: Context): Staged => {
     ...LIGHT, camera: [mix(-1.6, 0.5, go(t, 0, end)), mix(2.6, 1.8, go(t, 0, 0.6)), mix(10.2, 7.9, go(t, 0.2, end))], look: [0.1, 1.45, 0], roll: jolt * 0.03,
     node: (
       <>
-        <Kitchen />
+        <Kitchen pot={[-3.1, 0, -2.3]} />
         <group position={[0, y + bob, 0.7]} rotation={[nod, Math.sin(t * 1.6) * 0.1, nod * 0.6]} scale={[S * (1 + jolt * 0.14), S * (1 - jolt * 0.18), S]}>
           <Toaster face={face} toast={t > proud ? 0.35 : 0} limbs={{left: akimbo.left, right: {to: hand, bend: [0.45, -0.3, 0], turn: -0.1, hand: 'fist'}}} />
           {t > proud && <Slice at={[mix(0, 1.55, k), mix(1.6, 2.72, k) + fly * 1.1, mix(0.2, 0.62, k)]} turn={[0, k * Math.PI * 2 + (k >= 1 ? Math.sin(t * 5) * 0.2 : 0), -0.12]} size={0.62} />}
@@ -75,7 +75,7 @@ const dial = (c: Context): Staged => {
     fill: ['#ff5a2b', 1.4 + hot * 2.5 * (1 - dead), [0, 2.4, 2]],
     node: (
       <>
-        <Kitchen />
+        <Kitchen pot={[-3.1, 0, -2.3]} />
         <group position={[0, bob, 0.5]} rotation={[nod, 0, nod * 0.5]} scale={[S * (1 - jolt * 0.08), S * (1 + jolt * 0.1), S]}>
           <Toaster face={face} toast={rise} crust="#2b2024" crumb="#41323a" limbs={t < set.end ? {} : {
             left: {to: mix3([-1.7, 0.5, 0.5], [-1.85, 1.35, 0.6], dead), bend: [-0.3, -0.35, 0], turn: 0.9}, right: {to: mix3([1.7, 0.5, 0.5], [1.85, 1.35, 0.6], dead), bend: [0.3, -0.35, 0], turn: -0.9},
@@ -102,7 +102,7 @@ const stare = (c: Context): Staged => {
     ...LIGHT, camera: [mix(1.1, 0.2, lean), mix(2.5, 2.1, lean), mix(10.4, 7.6, lean)], look: [0, mix(1.6, 1.4, lean), 0], roll: mix(-0.04, 0.05, lean),
     node: (
       <>
-        <Kitchen />
+        <Kitchen pot={[-3.1, 0, -2.3]} />
         {/* часы на стене */}
         <group position={[1.35, 3.75, -2.2]} rotation={[0, 0, Math.sin(t * Math.PI * 4) * 0.03]}>
           <mesh rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.85, 0.85, 0.2, 40]} /><meshStandardMaterial color="#ff5d73" /></mesh>
@@ -135,7 +135,7 @@ const fork = (c: Context): Staged => {
     camera: [Math.sin(t * 2.2) * 0.6, 1.7, mix(9.6, 8.4, stop)], look: [dodge * 0.2, 1.95, 0], roll: Math.sin(t * 23) * 0.012 + dodge * -0.04 + jolt * 0.05,
     node: (
       <>
-        <Kitchen />
+        <Kitchen pot={[-3.1, 0, -2.3]} />
         {/* провод в розетку */}
         <Box size={[0.8, 0.8, 0.12]} radius={0.05} color="#fff" at={[2.05, 1.75, -3.9]} outline={0.04} />
         <Tube color="#2c2850" radius={0.06} points={[[dodge + 0.9, 0.35, 0.2], [2, 0.1, 0], [2.3, 0.2, -2], [2.05, 1.7, -3.7]]} />
@@ -148,11 +148,11 @@ const fork = (c: Context): Staged => {
         {/* рука с вилкой сверху */}
         <group position={[hx, hy, 0.7]} rotation={[0, 0, Math.sin(t * 4) * 0.1 - stop * 0.25]}>
           <group position={[0, -0.75, 0.35]}>
-            <Tube points={[[0, 0.9, 0], [0, -0.25, 0]]} radius={0.055} color="#dfe4f2" />
+            <Tube points={[[0, 1.25, 0], [0, -0.25, 0]]} radius={0.055} color="#dfe4f2" round />
             <Box size={[0.46, 0.2, 0.09]} radius={0.04} color="#dfe4f2" at={[0, -0.3, 0]} outline={0.03} />
             {[-0.18, 0, 0.18].map((x) => <Tube key={x} points={[[x, -0.35, 0], [x, -0.8, 0]]} radius={0.04} color="#dfe4f2" outline={0.028} />)}
           </group>
-          <OwnerHand pose="grab" at={[0, 0.55, -0.1]} turn={[0, 0, Math.PI]} size={0.62} />
+          <OwnerHand pose="hold" at={[0, 0.62, 0.17]} turn={[0, 0, Math.PI]} size={0.62} />
         </group>
         {t > plugged.start && <group position={[-0.85, 3.55, 0.9]} scale={pop(t, plugged.start) * (1 + Math.sin(t * 16) * 0.05)} rotation={[0, 0, 0.1]}>
           <Icon name="bolt" color="#ffd23f" at={[0, 0, 0]} size={1.5} />
@@ -172,7 +172,7 @@ const crumbs = (c: Context): Staged => {
     ...LIGHT, camera: [mix(-0.6, 0.7, go(t, 0, end)), mix(2.1, 1.7, pour), mix(8.6, 9.3, pour)], look: [0.1, mix(1.35, 1.15, pour), 0.4], roll: mix(0.03, -0.03, go(t, 0, end)),
     node: (
       <>
-        <Kitchen />
+        <Kitchen pot={[-3.1, 0, -2.3]} />
         <group position={[0, 0.42 + pour * 0.32 + bob, 0]} rotation={[nod, 0, Math.sin(t * 11) * 0.02 * pour]} scale={S}>
           <Toaster face={face} limbs={{left: akimbo.left, right: {to: mix3([1.5, 0.3, 0.7], [1.15, 0.05, 1.4], out), bend: [0.55, 0, 0.3], hand: 'point', turn: mix(0, 2.6, out)}}} />
           <group position={[0, 0, out * 1.05]}>
@@ -206,9 +206,9 @@ const people = (c: Context): Staged => {
     camera: [mix(-1.6, 0.3, go(t, 0.1, blame)), 2, mix(10.2, 9.6, go(t, 0, end))], look: [mix(-0.4, 0.1, go(t, 0.1, blame)), 1.5, 0], roll: ring(t, blame, 22, 6) * 0.03,
     node: (
       <>
-        <Kitchen />
+        <Kitchen pot={[-3.1, 0, -2.3]} />
         {/* сковорода с огнём */}
-        <group position={[-1.12, 0.05, 1.5]} scale={0.8} rotation={[0.12, 0, Math.sin(t * 13) * 0.02]}>
+        <group position={[-1.5, 0.05, 1.0]} scale={0.8} rotation={[0.12, 0, Math.sin(t * 13) * 0.02]}>
           <Cylinder top={0.85} bottom={0.72} h={0.24} color="#2c2850" at={[0, 0.12, 0]} />
           <Cylinder top={0.74} h={0.05} color="#0f0d20" at={[0, 0.25, 0]} />
           <Tube points={[[-0.7, 0.18, 0.2], [-1.7, 0.3, 0.7]]} radius={0.1} color="#c93a55" />
@@ -217,11 +217,11 @@ const people = (c: Context): Staged => {
             <mesh position={[0, 0.26, 0.16]}><coneGeometry args={[0.15, 0.5, 10]} /><meshBasicMaterial color="#ffd23f" toneMapped={false} /></mesh>
           </group>)}
         </group>
-        <Smoke t={t} at={[-1.12, 1.3, 1.3]} n={8} />
-        <group position={[0.62, bob, 0.3]} rotation={[nod - k * 0.08, mix(-0.3, 0.05, k), nod * 0.5]} scale={S * 0.95}>
+        <Smoke t={t} at={[-1.5, 1.3, 0.8]} n={8} />
+        <group position={[0.72, bob, 0.6]} rotation={[nod - k * 0.08, mix(-0.3, 0.05, k), nod * 0.5]} scale={S * 0.95}>
           <Toaster face={face} limbs={k > 0.3 ? {
-            left: {to: mix3([-1.6, 0.8, 0.6], [-0.75, 0.3, 1.0], k), bend: [-0.5, -0.3, 0.3], turn: -0.8}, right: {to: [1.6, 0.6, 0.6], bend: [0.4, -0.2, 0]},
-          } : {left: {to: [-1.75, 1.2, 0.8], bend: [-0.2, -0.35, 0], hand: 'point', turn: 1.3 + nod * 3}, right: akimbo.right}} />
+            left: {to: mix3([-1.3, 1.2, 1.7], [-0.95, 0.3, 1.25], k), bend: [-0.3, -0.25, 0.45], turn: -0.8}, right: {to: [1.6, 0.6, 0.6], bend: [0.4, -0.2, 0]},
+          } : {left: {to: [-1.3, 1.25, 1.7], bend: [-0.35, -0.3, 0.3], hand: 'point', turn: 1.3 + nod * 3}, right: akimbo.right}} />
         </group>
         {k > 0 && <OwnerHand pose="point" at={[mix(3.6, 1.1, k), mix(5.2, 3.35, k) + Math.sin(t * 14) * 0.07, 1.1]} turn={[0.1, 0, 2.75]} size={0.6} />}
       </>
@@ -238,7 +238,7 @@ const morning = (c: Context): Staged => {
     ...LIGHT, ambient: ['#fff0d0', 1.6], sun: ['#ffdf9a', 3, [-5, 8, 7]], camera: [mix(0.9, -0.2, go(t, 0, end)), 2, mix(9.6, 7.6, go(t, who.end, me.end))], look: [0, mix(1.75, 1.5, go(t, who.end, me.end)), 0], roll: jolt * 0.03,
     node: (
       <>
-        <Kitchen />
+        <Kitchen pot={[-3.1, 0, -2.3]} />
         {/* утренние лучи */}
         {[0, 1, 2].map((i) => <mesh key={i} position={[-2 + i * 1.7, 3.2, -1.6]} rotation={[0, 0, -0.55]}><planeGeometry args={[0.65, 10]} /><meshBasicMaterial color="#fff3b0" transparent opacity={0.17 + Math.sin(t * 1.4 + i) * 0.04} toneMapped={false} depthWrite={false} /></mesh>)}
         <group position={[0, bob + Math.max(0, jolt) * 0.3, 0.5]} rotation={[nod, Math.sin(t * 2) * 0.05, nod * 0.6]} scale={[S * (1 - jolt * 0.1), S * (1 + jolt * 0.13), S]}>
@@ -248,7 +248,7 @@ const morning = (c: Context): Staged => {
         </group>
         {away < 1 && <group position={[0, mix(mix(5.3, 2.55, down), 5.6, away), 0.5]}>
           {press < 0.2 && <Slice at={[0, -0.65, 0]} size={0.72} />}
-          <OwnerHand pose="grab" at={[0.1, 0.35, -0.2]} turn={[0, 0, Math.PI + 0.15]} size={0.62} />
+          <OwnerHand pose="hold" at={[0.05, 0.12, -0.17]} turn={[0, 0, Math.PI + 0.1]} size={0.62} />
         </group>}
         <Rising t={t} from={me.start} at={[0, 2.4, 1.2]} name="heart" color="#ff5d73" n={8} size={0.6} />
         <Burst t={t} from={jump} at={[0, 1.9, 0.9]} color={['#d9984f', '#fff27a']} />
@@ -268,7 +268,7 @@ const said = (c: Context): Staged => {
     camera: [mix(-0.3, 0.25, cold), mix(1.8, 2.1, cold), mix(7.6, 10, cold) - go(t, saw.start, end) * 0.5], look: [mix(0, 0.15, cold), mix(1.35, 2.3, cold), 0], roll: mix(0.03, -0.03, cold),
     node: (
       <>
-        <Kitchen />
+        <Kitchen pot={[-3.1, 0, -2.3]} />
         {/* за спиной вырастает Фрида */}
         <group position={[0.75, mix(-1, 0, cold), -2.4]}>
           <Box size={[3.5, 7.6, 1.6]} radius={0.35} color="#5f8fae" at={[0, 3.3, 0]} outline={0.06} />

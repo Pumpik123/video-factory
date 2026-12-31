@@ -5,6 +5,7 @@ import {Blob, Box, Decal, Tube, type Arm} from './Hero';
 import {Burst, Icon, inside, OwnerHand, part, Rising, series, Smoke, talk} from './kit';
 import {Alarm, Laptop} from './models';
 import {Cylinder, Window} from './rooms';
+import {Cookie} from './cloth';
 import {faceAt, go, keys, mix, mix3, pop, ring, type V3} from './motion';
 import {Sign, type Context, type Staged} from './shots';
 
@@ -123,7 +124,7 @@ const crumbs = (c: Context): Staged => {
           </group>}
         </group>
         {/* рука с печеньем крошит сверху */}
-        {chew > 0 && <OwnerHand pose="grab" at={[0.85 + Math.sin(t * 5) * 0.1, 3.6 + Math.sin(t * 10) * 0.08, 0.9]} turn={[0, 0, Math.PI - 0.4]} size={0.55}><Cylinder top={0.62} h={0.14} color="#c98a4b" at={[0, 0.85, 0.35]} turn={[1.3, 0, 0]} /></OwnerHand>}
+        {chew > 0 && <OwnerHand pose="hold" at={[0.95 + Math.sin(t * 5) * 0.1, 3.95 + Math.sin(t * 10) * 0.08, 0.9]} turn={[0, 0, Math.PI - 0.4]} size={0.55}><Cookie at={[0, 1.02, 0.24]} turn={[0, 0, Math.PI + 0.3]} size={1.05} /></OwnerHand>}
         {Array.from({length: 26}, (_, i) => { const life = (t * 1.3 + random(`cc${i}`)) % 1, on = t < g + 0.3; return on && <mesh key={i} position={[0.35 + (random(`cd${i}`) - 0.5) * 1.3, 3 - life * life * 2.8, 0.8 + random(`ce${i}`) * 0.6]} scale={0.035 + (i % 4) * 0.012}><dodecahedronGeometry args={[1, 0]} /><meshStandardMaterial color="#b5763a" /></mesh>; })}
         {Array.from({length: 24}, (_, i) => <mesh key={i} position={[(random(`ka${i}`) - 0.5) * 2.2, 0.23, 0.1 + random(`kb${i}`) * 1.1]} scale={0.04}><dodecahedronGeometry args={[1, 0]} /><meshStandardMaterial color="#b5763a" /></mesh>)}
       </>
@@ -160,6 +161,20 @@ const update = (c: Context): Staged => {
   };
 };
 
+/** Улитка ползёт перед складками одеяла, по самой его поверхности. */
+const Snail = ({t, x}: {t: number; x: number}) => {
+  const Z = 2.35, y = -1.15 + 1.35 * Math.sqrt(1 - (x / 7) ** 2 - ((Z - 0.4) / 4.4) ** 2), crawl = Math.sin(t * 9) * 0.05;
+  return (
+    <group position={[x, y + 0.13, Z]} scale={0.78}>
+      <Blob at={[0.1, 0, 0]} scale={[0.62 + crawl, 0.12, 0.2]} color="#ffd9a0" /><Blob at={[0.6 + crawl, 0.26, 0]} scale={[0.17, 0.3, 0.16]} color="#ffd9a0" />
+      <Blob at={[-0.08, 0.44, 0]} scale={[0.42, 0.42, 0.24]} color="#d9803d" />
+      <Tube points={Array.from({length: 22}, (_, i) => { const a = i * 0.62, r = 0.33 * (1 - i / 23); return [-0.08 + Math.cos(a) * r, 0.44 + Math.sin(a) * r, 0.17 + (1 - r / 0.33) * 0.1] as V3; })} radius={0.026} color="#7d4420" outline={0} steps={90} />
+      {[-0.09, 0.1].map((d) => <group key={d}><Tube points={[[0.6 + d + crawl, 0.48, 0.03], [0.64 + d * 1.8 + crawl, 0.78, 0.05]]} radius={0.03} color="#ffd9a0" outline={0.022} /><Blob at={[0.64 + d * 1.8 + crawl, 0.84, 0.06]} scale={[0.09, 0.1, 0.08]} color="#fff" /><mesh position={[0.67 + d * 1.8 + crawl, 0.84, 0.13]}><sphereGeometry args={[0.045, 12, 10]} /><meshBasicMaterial color="#1a1833" /></mesh></group>)}
+      <Tube points={[[0.6 + crawl, 0.2, 0.17], [0.67 + crawl, 0.16, 0.17], [0.73 + crawl, 0.22, 0.14]]} radius={0.016} color="#1a1833" outline={0} />
+    </group>
+  );
+};
+
 /** 6. На одеяле нечем дышать. */
 const blanket = (c: Context): Staged => {
   const {scene, t, fps, end} = c, [put, slowly] = scene.lines, {nod, bob} = talk(c, 'walter'), hot = go(t, put.start, put.end), slow = go(t, slowly.start, slowly.start + 0.3), breath = Math.sin(t * 7) * (1 - slow * 0.5);
@@ -182,11 +197,7 @@ const blanket = (c: Context): Staged => {
         </group>
         <Smoke t={t} at={[0, 1.9, -0.3]} color="#fff" power={hot * 0.75} spread={2.2} n={8} />
         {/* улитка обгоняет */}
-        {slow > 0 && <group position={[mix(-2.6, 0.9, go(t, slowly.start, end, Easing.linear)), 0.32, 1.75]} scale={0.75}>
-          <Blob at={[0.12, 0, 0]} scale={[0.5, 0.12, 0.17]} color="#ffd9a0" /><Blob at={[0.52, 0.2, 0]} scale={[0.13, 0.24, 0.13]} color="#ffd9a0" /><Blob at={[-0.08, 0.32, 0]} scale={[0.34, 0.34, 0.2]} color="#c97b3d" />
-          <mesh position={[-0.08, 0.32, 0.2]}><torusGeometry args={[0.17, 0.04, 8, 24]} /><meshBasicMaterial color="#7d4420" /></mesh>
-          {[-0.06, 0.08].map((x) => <group key={x}><Tube points={[[0.52 + x, 0.38, 0.03], [0.55 + x * 2, 0.62, 0.03]]} radius={0.022} color="#ffd9a0" outline={0.015} /><mesh position={[0.55 + x * 2, 0.65, 0.05]}><sphereGeometry args={[0.055, 10, 8]} /><meshBasicMaterial color="#1a1833" /></mesh></group>)}
-        </group>}
+        {slow > 0 && <Snail t={t} x={mix(-2.4, 1.15, go(t, slowly.start, end, Easing.linear))} />}
       </>
     ),
   };

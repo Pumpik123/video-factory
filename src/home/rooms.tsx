@@ -51,7 +51,7 @@ export const Bedroom = ({day = 0}: {day?: number}) => (
 );
 
 /** Кухня: столешница на высоте 0, плитка, полка, чайник, кастрюля. */
-export const Kitchen = () => (
+export const Kitchen = ({pot = [-2.35, 0, 0.5]}: {pot?: V3}) => (
   <group>
     <mesh position={[0, 3, -4.2]}><planeGeometry args={[30, 20]} /><meshStandardMaterial color="#2f8f8a" /></mesh>
     {Array.from({length: 88}, (_, i) => (
@@ -62,9 +62,11 @@ export const Kitchen = () => (
     <Box size={[9, 0.22, 1.4]} color="#c98147" at={[0, 5, -3.4]} />
     {[-2.6, -1.4, 0.2, 1.5, 2.5].map((x, i) => <Cylinder key={x} top={0.36} bottom={0.3} h={0.8 + (i % 2) * 0.3} color={['#ff8f6b', '#ffd23f', '#7a5cff', '#fff', '#39c98a'][i]} at={[x, 5.5 + (i % 2) * 0.15, -3.3]} />)}
     {/* кастрюля, из-за которой выглядывает тостер */}
-    <Cylinder top={1.15} h={1.9} color="#4c6fd9" at={[-2.35, 0.95, 0.5]} />
-    <Cylinder top={1.22} h={0.14} color="#ffd23f" at={[-2.35, 1.95, 0.5]} />
-    <mesh position={[-2.35, 2.16, 0.5]}><sphereGeometry args={[0.18, 16, 12]} /><meshStandardMaterial color="#2c2850" /></mesh>
+    <group position={pot}>
+    <Cylinder top={1.15} h={1.9} color="#4c6fd9" at={[0, 0.95, 0]} />
+    <Cylinder top={1.22} h={0.14} color="#ffd23f" at={[0, 1.95, 0]} />
+    <mesh position={[0, 2.16, 0]}><sphereGeometry args={[0.18, 16, 12]} /><meshStandardMaterial color="#2c2850" /></mesh>
+    </group>
     <Cylinder top={0.14} h={1.9} color="#e9d2a8" at={[2.75, 0.95, -1.8]} turn={[0, 0, -0.1]} />
     <Box size={[1.5, 2.1, 0.16]} radius={0.07} color="#d9a066" at={[2.7, 1.05, -2.6]} turn={[-0.14, 0, -0.06]} />
   </group>

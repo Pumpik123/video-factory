@@ -4,6 +4,7 @@ import type {ReactNode} from 'react';
 import {Blob, Box, Decal, Tube, type Arm} from './Hero';
 import {Burst, Icon, inside, OwnerHand, OwnerHead, part, Rising, series, talk} from './kit';
 import {Laptop, Router} from './models';
+import {PhoneHand} from './OwnerHand';
 import {Cylinder} from './rooms';
 import {faceAt, go, keys, mix, mix3, pop, ring, type V3} from './motion';
 import {Sign, type Context, type Staged} from './shots';
@@ -204,8 +205,10 @@ const thanks = (c: Context): Staged => {
 const people = (c: Context): Staged => {
   const {scene, t, fps, end} = c, [like, me] = scene.lines, {nod, bob} = talk(c, 'rowan'), link = go(t, inside(like, 0.35), like.end), hug = go(t, me.start - 0.2, me.start + 0.2);
   const face = faceAt(scene, 'rowan', t, fps, [[0, 'calm'], [like.start, 'joy'], [inside(like, 0.5), 'calm'], [like.end, 'joy'], [me.end, 'joy']]);
-  const spots: [number, number, string][] = [[-1.25, 3.75, '#ff7a3d'], [1.25, 3.9, '#2fae6b'], [-1.45, 0.2, '#7a5cff'], [1.45, 0.25, '#e0315c']];
-  const arc = (x: number, y: number): V3[] => [[0, 1.7, 0.2], [x * 0.5, (1.7 + y) / 2 + (y > 2 ? 0.5 : -0.3), 0.7], [x, y, 0.9]];
+  const spots: [number, number, string][] = [[-1.05, 3.75, '#ff7a3d'], [1.05, 3.9, '#2fae6b'], [-1.42, 0.35, '#7a5cff'], [1.42, 0.4, '#e0315c']];
+  const tilt = (x: number, y: number) => Math.sign(x) * (y > 2 ? 0.75 : 0.2);
+  // Нить приходит в верхний край телефона, чуть позади него
+  const arc = (x: number, y: number): V3[] => { const a = tilt(x, y), top: V3 = [x - Math.sin(a) * 0.48, y + Math.cos(a) * 0.48, 0.78]; return [[0, 1.7, 0.2], [top[0] * 0.5, (1.7 + top[1]) / 2 + (y > 2 ? 0.45 : -0.1), 0.6], top]; };
   return {
     ...LIGHT, sky: '#2a2466', ambient: ['#e6dcff', 1.3], fill: ['#ff9fd0', 2 + hug * 2, [0, 3, 4]], camera: [Math.sin(t * 0.8) * 0.7, 2, mix(10, 9, go(t, 0, end))], look: [0, 1.95, 0], roll: Math.sin(t) * 0.03,
     node: (
@@ -219,8 +222,13 @@ const people = (c: Context): Staged => {
         {/* руки с телефонами, соединённые светящимися нитями */}
         {spots.map(([x, y, color], i) => { const inn = go(t, 0.1 + i * 0.1, 0.55 + i * 0.1, Easing.out(Easing.back(1.4))), k = go(link, i * 0.2, i * 0.2 + 0.4); return (
           <group key={color}>
-            <OwnerHand pose="grab" at={[mix(x * 3, x, inn), y - 0.45, 0.8]} turn={[0, 0, y > 2 ? Math.sign(x) * 0.95 : -x * 0.35]} size={0.36} sleeve={color}><Box size={[1, 1.7, 0.16]} radius={0.07} color="#1a1833" at={[0, 1.05, 0.35]} /><Box size={[0.86, 1.5, 0.05]} radius={0.02} color="#fff" glow={0.5} at={[0, 1.05, 0.44]} /><Icon name="heart" color="#ff5d73" at={[0, 1.05, 0.5]} size={0.7 * (k > 0.95 ? 1 + Math.sin(t * 8 + i) * 0.12 : 0.001)} /></OwnerHand>
-            {k > 0.05 && <Tube points={arc(x, y).map((p) => mix3([0, 1.7, 0.2], p, k))} radius={0.03} color="#ffb8e6" outline={0} glow={1.2} />}
+            <group position={[mix(x * 3, x, inn), y, 0.8]} rotation={[0, 0, tilt(x, y)]} scale={[0.36 * Math.sign(x), 0.36, 0.36]}>
+              <group position={[0, -1.4, 0]}><PhoneHand swipe={0.15 + 0.15 * Math.sin(t * 3 + i)} sleeve={color} /></group>
+              <Box size={[1.52, 2.8, 0.3]} radius={0.14} color="#2c2850" outline={0.05} rough={0.35} />
+              <Box size={[1.34, 2.5, 0.05]} radius={0.02} color="#fff6ea" glow={0.35} at={[0, 0, 0.14]} />
+              <Icon name="heart" color="#ff5d73" at={[-0.05, 0.62, 0.2]} size={1.05 * (k > 0.95 ? 1 + Math.sin(t * 8 + i) * 0.12 : 0.001)} />
+            </group>
+            {k > 0.05 && <Tube points={arc(x, y).map((p) => mix3([0, 1.7, 0.2], p, k))} radius={0.03} color="#ffb8e6" outline={0} glow={1.2} round />}
           </group>); })}
         <Rising t={t} from={me.start} at={[0, 1.9, 1.3]} name="heart" color="#ff5d93" n={6} />
       </>
