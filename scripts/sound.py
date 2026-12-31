@@ -114,6 +114,10 @@ EFFECTS = {
     "chill": lambda: layer((0, noise(1.4, 700, 3500) * bump(1.4) * .35), *[(.1 + i * .13, note((91, 95, 98, 103, 98, 107)[i], .5, "bell") * .13) for i in range(6)]),
     "bubble": lambda: layer(*[(i * .17, sweep(170 + 40 * (i % 3), 430 + 60 * (i % 2), .11) * bump(.11) * .5) for i in range(6)]),
     "fridge-ding": lambda: layer((0, note(88, 1.4, "bell")), (0, note(100, .7, "bell") * .3)) * .8,
+    # пылесос
+    "vacuum": lambda: (noise(1.8, 500, 3000) * .5 + sweep(190, 260, 1.8) * .3 + sweep(380, 520, 1.8) * .15) * np.minimum(1, clock(1.8) * 5) * np.minimum(1, (1.8 - clock(1.8)) * 3) * .28,
+    "beepscan": lambda: layer(*[(i * .16, beep(1250 + 160 * i, .07)) for i in range(5)]) * .22,
+    "chirp": lambda: beep(3100, .09) * .45,
 }
 
 

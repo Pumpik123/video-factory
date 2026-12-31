@@ -28,11 +28,11 @@
     },
     {
      "name": "pop",
-     "shift": 0.75
+     "shift": 0.6
     },
     {
      "name": "fanfare",
-     "shift": 0.8,
+     "shift": 0.65,
      "gain": 0.7
     },
     {
@@ -473,7 +473,6 @@
     },
     {
      "name": "off",
-     "line": "",
      "at": "end",
      "shift": -0.3,
      "gain": 0.4

@@ -2,7 +2,7 @@
 
 export type Mood = 'calm' | 'joy' | 'anger' | 'sad' | 'fear' | 'surprise' | 'sarcasm' | 'hurt' | 'tired' | 'special';
 export type Mouth = 'X' | 'M' | 'e' | 'A' | 'O' | 'E' | 'F';
-export type HeroName = 'phil' | 'frida' | 'tony' | 'rowan' | 'bella' | 'wanda' | 'mike' | 'walter';
+export type HeroName = 'phil' | 'frida' | 'tony' | 'rowan' | 'bella' | 'wanda' | 'mike' | 'walter' | 'kevin';
 
 /** open: насколько открыт глаз; tilt: наклон века (плюс злость, минус грусть); brow*: высота и наклон бровей; smile: углы рта; gap: приоткрытый рот. */
 type Pose = {
@@ -43,6 +43,8 @@ export const LOOKS: Record<HeroName, Look> = {
     special: {openL: 1.1, openR: 1.1, pupil: 1.25, y: -0.7, x: -0.5, browL: 32, browR: 32, browTilt: -0.35, smile: 0.35, wide: 0.45}},
   mike: {skin: '#5a86f0', iris: '#0e6b58', brow: '#17204d', browWidth: 18, eyeW: 56, eyeH: 62, eyeX: 78, pupil: 30, lid: 0, mouthW: 116,
     special: {openL: 0.95, openR: 0.02, low: 0.2, browL: 24, browR: -8, smile: 1, gap: 0.42, wide: 1.1, teeth: 1, skew: 0.2}},
+  kevin: {skin: '#7fe3a4', iris: '#1d4f8f', brow: '#1f5a3c', browWidth: 11, eyeW: 64, eyeH: 70, eyeX: 120, pupil: 40, lid: 0, mouthW: 54,
+    special: {openL: 1.16, openR: 1.16, pupil: 1.3, y: -0.15, browL: 18, browR: 18, browTilt: -0.12, smile: 1, gap: 0.62, wide: 1.1, teeth: 0}},
   walter: {skin: '#b9b2a3', iris: '#4c5a66', brow: '#f4f2ec', browWidth: 30, eyeW: 54, eyeH: 52, eyeX: 78, pupil: 22, lid: 0.22, bags: true, mouthW: 82,
     special: {openL: 0.75, openR: 0.18, browL: 6, browR: -20, browTilt: 0.28, smile: -0.7, skew: -0.3, wide: 0.9}},
 };

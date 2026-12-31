@@ -20,7 +20,7 @@ type FridgeProps = {
 };
 
 /** Ноль координат на полу. door: угол открытой дверцы в радианах, петли слева. */
-const Fridge = ({face, tone = LOOKS.frida.skin, door = 0, light = 1, inside, rack, magnets, left, right, feet = [[-0.62, 0.17, 0.1], [0.62, 0.17, 0.1]]}: FridgeProps) => {
+export const Fridge = ({face, tone = LOOKS.frida.skin, door = 0, light = 1, inside, rack, magnets, left, right, feet = [[-0.62, 0.17, 0.1], [0.62, 0.17, 0.1]]}: FridgeProps) => {
   const lit = clamp(door * 3) * light, small = (a: Arm): Arm => ({...a, to: a.to.map((v) => v / ARM) as V3, bend: a.bend?.map((v) => v / ARM) as V3 | undefined});
   return (
     <group>
@@ -228,7 +228,7 @@ const SUNNY = {sky: '#ffd9a8', ambient: ['#fff3e6', 1.35] as [string, number], s
 const NIGHT_TONE = '#a9c6e6';
 
 /** Кухня в полный рост. hour: время на стенных часах. */
-const Galley = ({day = 0, hour = 2}: {day?: number; hour?: number}) => (
+export const Galley = ({day = 0, hour = 2}: {day?: number; hour?: number}) => (
   <group>
     <mesh position={[0, 5, -2.4]} receiveShadow><planeGeometry args={[36, 22]} /><meshStandardMaterial color={day ? '#ffb98a' : '#5b6fc4'} roughness={1} /></mesh>
     {Array.from({length: 84}, (_, i) => { const x = i % 12 - 5.5, z = Math.floor(i / 12); return <Box key={i} size={[1.46, 0.1, 1.46]} radius={0.03} color={(i % 12 + z) % 2 ? '#f3ead9' : '#7c9fd6'} at={[x * 1.5, -0.05, z * 1.5 - 1.6]} rough={0.4} />; })}

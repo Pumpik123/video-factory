@@ -29,6 +29,7 @@ ALLOWED = {
                  "rowan": "hello freeze cabinet restart alive thanks people slow",
                  "walter": "hello fan tabs crumbs update blanket photos people night",
                  "bella": "hello promise slap snooze phone far people socks",
+                 "kevin": "box crumb fridge friends wanda rug stuck sock found night",
                  "wanda": "hello stuff pockets sock lamp tuesday people closed",
              }.items() for name in names.split())},
     "engine": {"auto", "edge", "piper", "qwen", "none"},

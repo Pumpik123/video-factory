@@ -34,7 +34,8 @@ export type Shot = 'dying' | 'flashback' | 'charge' | 'sprint' | 'lecture' | 'to
   | `rowan-${'hello' | 'freeze' | 'cabinet' | 'restart' | 'alive' | 'thanks' | 'people' | 'slow'}`
   | `walter-${'hello' | 'fan' | 'tabs' | 'crumbs' | 'update' | 'blanket' | 'photos' | 'people' | 'night'}`
   | `bella-${'hello' | 'promise' | 'slap' | 'snooze' | 'phone' | 'far' | 'people' | 'socks'}`
-  | `wanda-${'hello' | 'stuff' | 'pockets' | 'sock' | 'lamp' | 'tuesday' | 'people' | 'closed'}`;
+  | `wanda-${'hello' | 'stuff' | 'pockets' | 'sock' | 'lamp' | 'tuesday' | 'people' | 'closed'}`
+  | `kevin-${'box' | 'crumb' | 'fridge' | 'friends' | 'wanda' | 'rug' | 'stuck' | 'sock' | 'found' | 'night'}`;
 export type FridaShot = 'fourteen' | 'inside' | 'rounds' | 'magnets' | 'coldair' | 'milkdoor' | 'midnight' | 'fifteen';
 /** Сцена мультсериала: реплики с временем от начала сцены и формой рта на каждый кадр. */
 export type HomeScene = {
