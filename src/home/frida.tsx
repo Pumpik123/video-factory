@@ -1,7 +1,7 @@
 /** Фрида, холодильник: модель, её кухня и все сцены. */
 import type {ReactNode} from 'react';
 import {Easing, random} from 'remotion';
-import {Euler, Matrix4, Vector3} from 'three';
+import {BackSide, Color, Euler, ExtrudeGeometry, Matrix4, Shape, Vector2, Vector3} from 'three';
 import type {FridaShot} from '../types';
 import {Blob, Box, Decal, Leg, Limb, Tube, type Arm} from './Hero';
 import {OwnerHand as Hand} from './OwnerHand';
@@ -20,7 +20,7 @@ type FridgeProps = {
 };
 
 /** Ноль координат на полу. door: угол открытой дверцы в радианах, петли слева. */
-const Fridge = ({face, tone = LOOKS.frida.skin, door = 0, light = 1, inside, rack, magnets, left, right, feet = [[-0.62, 0.12, 0.1], [0.62, 0.12, 0.1]]}: FridgeProps) => {
+const Fridge = ({face, tone = LOOKS.frida.skin, door = 0, light = 1, inside, rack, magnets, left, right, feet = [[-0.62, 0.17, 0.1], [0.62, 0.17, 0.1]]}: FridgeProps) => {
   const lit = clamp(door * 3) * light, small = (a: Arm): Arm => ({...a, to: a.to.map((v) => v / ARM) as V3, bend: a.bend?.map((v) => v / ARM) as V3 | undefined});
   return (
     <group>
@@ -36,9 +36,9 @@ const Fridge = ({face, tone = LOOKS.frida.skin, door = 0, light = 1, inside, rac
         {door > 0.01 && <>
           <mesh position={[0, 2.8, -0.8]}><planeGeometry args={[2.1, 2.8]} /><meshBasicMaterial color="#e9fbff" toneMapped={false} /></mesh>
           {[-1, 1].map((s) => <mesh key={s} position={[s * 1.03, 2.8, -0.1]} rotation={[0, -s * Math.PI / 2, 0]}><planeGeometry args={[1.6, 2.8]} /><meshBasicMaterial color="#cfeef8" toneMapped={false} /></mesh>)}
-          {[1.45, 2.42, 3.36].map((y) => <Box key={y} size={[2.06, 0.06, 1.4]} radius={0.02} color="#9fd8ea" at={[0, y, -0.1]} glow={0.25} />)}
+          {[1.45, 2.42, 3.36].map((y) => <Box key={y} size={[2.06, 0.06, 1.1]} radius={0.02} color="#9fd8ea" at={[0, y, -0.25]} glow={0.25} />)}
           {inside}
-          <pointLight position={[0, 3, 1.1]} intensity={lit * 9} distance={8} color="#d9f6ff" />
+          <pointLight position={light < 1 ? [0.5, 3.9, 2] : [0, 3, 1.1]} intensity={lit * 9} distance={8} color="#d9f6ff" />
         </>}
         {/* морозилка */}
         <Box size={[2.4, 1.3, 0.24]} radius={0.1} color={BODY} at={[0, 0.72, 0.88]} outline={0.035} rough={0.35} />
@@ -53,6 +53,7 @@ const Fridge = ({face, tone = LOOKS.frida.skin, door = 0, light = 1, inside, rac
             <mesh rotation={[0, Math.PI, 0]}><planeGeometry args={[2.1, 2.6]} /><meshBasicMaterial color="#e2f5fb" toneMapped={false} /></mesh>
             {[-0.95, 0.35].map((y) => <Box key={y} size={[2, 0.34, 0.1]} radius={0.04} color="#8fcbe0" at={[0, y, -0.5]} />)}
             {[-1.1, 0.2].map((y) => <Box key={y} size={[2, 0.06, 0.5]} radius={0.02} color="#8fcbe0" at={[0, y, -0.26]} />)}
+            {[-0.95, 0.35].map((y) => [-1, 1].map((k) => <Box key={`${y}${k}`} size={[0.06, 0.34, 0.5]} radius={0.02} color="#8fcbe0" at={[k * 0.98, y, -0.26]} />))}
             {rack}
           </group>}
         </group>
@@ -72,6 +73,19 @@ const OwnerHand = ({from, to, grip = 0, point = false, size = 1}: {from: V3; to:
   const e = new Euler().setFromRotationMatrix(new Matrix4().makeBasis(x, y, z));
   return <Hand at={to} turn={[e.x, e.y, e.z]} pose={point ? 'point' : grip > 0.5 ? 'grab' : 'open'} size={size * 0.68} mirror={to[0] > from[0]} />;
 };
+
+/** Банка с чёрным контуром, как у остальных предметов. */
+const Can = ({top, bottom = top, h, color, at}: {top: number; bottom?: number; h: number; color: string; at: V3}) => (
+  <>
+    <Cylinder top={top} bottom={bottom} h={h} color={color} at={at} />
+    <mesh position={at}><cylinderGeometry args={[top + 0.028, bottom + 0.028, h + 0.056, 28]} /><meshBasicMaterial color={INK} side={BackSide} /></mesh>
+  </>
+);
+
+/** Тело вращения по профилю [радиус, высота]. Без цвета это контур. */
+const Turned = ({points, color}: {points: [number, number][]; color?: string}) => (
+  <mesh castShadow={!!color}><latheGeometry args={[points.map(([x, y]) => new Vector2(x, y)), 32]} />{color ? <meshStandardMaterial color={color} roughness={0.6} /> : <meshBasicMaterial color={INK} side={BackSide} />}</mesh>
+);
 
 type Mini = 'sad' | 'happy' | 'shock' | 'flat' | 'love';
 /** Маленькое лицо для еды и облачков холода. */
@@ -111,18 +125,19 @@ const Lemon = ({at, size = 1, mood = 'sad', t = 0, turn = 0}: {at: V3; size?: nu
 
 const Mustard = ({at, size = 1, t = 0, squeeze = 0}: {at: V3; size?: number; t?: number; squeeze?: number}) => (
   <group position={at} scale={[size * (1 - squeeze * 0.15), size * (1 + squeeze * 0.1), size]}>
-    <Cylinder top={0.24} bottom={0.28} h={0.8} color="#f2a512" at={[0, 0.4, 0]} />
-    <Cylinder top={0.05} bottom={0.2} h={0.28} color="#c0392b" at={[0, 0.94, 0]} />
+    <Turned points={[[0, 0], [0.26, 0], [0.28, 0.03], [0.28, 0.68], [0.25, 0.76], [0.17, 0.83], [0, 0.83]]} color="#f2b012" />
+    <Turned points={[[0, 0.82], [0.18, 0.82], [0.18, 0.93], [0.11, 0.95], [0.04, 1.2], [0, 1.2]]} color="#c0392b" />
+    <Turned points={[[0, -0.03], [0.29, -0.03], [0.312, 0.02], [0.312, 0.69], [0.277, 0.78], [0.212, 0.84], [0.212, 0.955], [0.137, 0.975], [0.07, 1.232], [0, 1.232]]} />
     <MiniFace at={[0, 0.42, 0.3]} size={0.48} mood="flat" t={t} seed="mustard" />
   </group>
 );
 
 /** Кастрюля супа: крышка подпрыгивает, из щели смотрят глаза. */
-const Soup = ({at, size = 1, t, peek}: {at: V3; size?: number; t: number; peek: number}) => {
+const Soup = ({at, size = 1, t, peek, label = true}: {at: V3; size?: number; t: number; peek: number; label?: boolean}) => {
   const lid = peek * (0.26 + Math.abs(Math.sin(t * 9)) * 0.05);
   return (
     <group position={at} scale={size}>
-      <Cylinder top={0.62} bottom={0.56} h={0.7} color="#c65b4b" at={[0, 0.35, 0]} />
+      <Can top={0.62} bottom={0.56} h={0.7} color="#c65b4b" at={[0, 0.35, 0]} />
       <Cylinder top={0.58} h={0.04} color="#7fd13b" at={[0, 0.7, 0]} glow={0.6} />
       {[-1, 1].map((s) => <Box key={s} size={[0.24, 0.12, 0.2]} radius={0.05} color="#7a2f26" at={[s * 0.7, 0.5, 0]} outline={0.025} />)}
       {peek > 0.05 && <mesh position={[0, 0.72 + lid / 2, 0.3]}><boxGeometry args={[0.86, lid, 0.3]} /><meshBasicMaterial color="#16240f" /></mesh>}
@@ -131,33 +146,74 @@ const Soup = ({at, size = 1, t, peek}: {at: V3; size?: number; t: number; peek: 
         <mesh position={[Math.sin(t * 2.4) * 0.03, 0, 0.01]}><circleGeometry args={[0.04, 16]} /><meshBasicMaterial color={INK} /></mesh>
       </group>)}
       <group position={[0, 0.76 + lid, 0]} rotation={[0, 0, Math.sin(t * 11) * 0.05 * peek]}>
-        <Cylinder top={0.6} bottom={0.66} h={0.12} color="#e07a68" at={[0, 0, 0]} />
+        <Can top={0.6} bottom={0.66} h={0.12} color="#e07a68" at={[0, 0, 0]} />
         <mesh position={[0, 0.13, 0]}><sphereGeometry args={[0.1, 16, 12]} /><meshStandardMaterial color="#7a2f26" /></mesh>
       </group>
-      <Decal w={0.66} h={0.3} px={[220, 100]} at={[0, 0.32, 0.63]} draw={(c) => { c.fillStyle = '#fff6dc'; c.fillRect(0, 0, 220, 100); c.fillStyle = INK; c.font = '800 76px Rubik'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('2019', 110, 55); }} />
+      {label && <Decal w={0.66} h={0.3} px={[220, 100]} at={[0, 0.32, 0.63]} draw={(c) => { c.fillStyle = '#fff6dc'; c.fillRect(0, 0, 220, 100); c.fillStyle = INK; c.font = '800 76px Rubik'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('2019', 110, 55); }} />}
       {/* зелёный пар */}
       {[0, 1, 2, 3, 4].map((i) => { const life = (t * 0.5 + i / 5) % 1; return <mesh key={i} position={[Math.sin(life * 7 + i * 2) * 0.22 + (i - 2) * 0.17, 0.9 + life * 1.1, 0.35]} scale={peek * (0.06 + life * 0.13)}><sphereGeometry args={[1, 14, 10]} /><meshBasicMaterial color="#a5e65a" transparent opacity={0.6 * (1 - life)} /></mesh>; })}
     </group>
   );
 };
 
-const Milk = ({at, size = 1, mood, t, hot = 0}: {at: V3; size?: number; mood: Mini; t: number; hot?: number}) => (
-  <group position={at} scale={size}>
-    <Box size={[0.62, 0.86, 0.5]} radius={0.05} color="#ffffff" at={[0, 0.43, 0]} outline={0.03} />
-    <Box size={[0.64, 0.2, 0.52]} radius={0.03} color="#4a86e8" at={[0, 0.13, 0]} />
-    <mesh position={[0, 0.98, 0]} rotation={[0, Math.PI / 4, 0]} scale={[1, 1, 1]}><cylinderGeometry args={[0.08, 0.42, 0.28, 4]} /><meshStandardMaterial color="#4a86e8" /></mesh>
-    <Box size={[0.5, 0.16, 0.08]} radius={0.02} color="#ffffff" at={[0, 1.16, 0]} outline={0.02} />
-    <mesh position={[0, 0.52, 0.262]}><planeGeometry args={[0.5, 0.5]} /><meshBasicMaterial color="#ff7a5c" transparent opacity={hot * 0.55} /></mesh>
-    <MiniFace at={[0, 0.52, 0.285]} size={0.56} mood={mood} t={t} sweat={hot > 0.3} seed="milk" />
+const PACK = {w: 0.62, d: 0.21, h: 0.84, ridge: 1.13, top: 1.27, fin: 0.022}; // пакет: ширина, полглубины, плечи, начало и верх гребня, полтолщины гребня
+/** Боковой профиль пакета, вытянутый на всю ширину. grow: на сколько раздуть, для контура. */
+const packPart = (points: [number, number][], grow: number) => {
+  const g = new ExtrudeGeometry(new Shape().setFromPoints(points.map(([x, y]) => new Vector2(x, y))), {depth: PACK.w, bevelEnabled: true, bevelSize: grow, bevelThickness: grow, bevelSegments: 3, steps: 1});
+  g.translate(0, 0, -PACK.w / 2); g.rotateY(Math.PI / 2);
+  return g;
+};
+const {d: PD, h: PH, ridge: PR, top: PT, fin: PF} = PACK;
+const PACK_BODY = packPart([[-PD, 0.03], [PD, 0.03], [PD, PH], [-PD, PH]], 0.03);
+const PACK_ROOF = packPart([[-PD, PH], [PD, PH], [PF, PR], [-PF, PR]], 0.03);
+const PACK_FIN = packPart([[-PF, PR], [PF, PR], [PF, PT], [-PF, PT]], 0.028);
+const PACK_HULL = packPart([[-PD, 0.03], [PD, 0.03], [PD, PH], [PF, PR], [PF, PT], [-PF, PT], [-PF, PR], [-PD, PH]], 0.062);
+const PACK_SLOPE = Math.atan2(PR - PH, PD - PF);
+
+/** Пакет молока: цельный картон с двускатной крышей, гребнем и крышечкой. hot: розовеет от жары. */
+const Milk = ({at, size = 1, mood, t, hot = 0}: {at: V3; size?: number; mood: Mini; t: number; hot?: number}) => {
+  const card = `#${new Color('#ffffff').lerp(new Color('#ffc4ad'), hot * 0.75).getHexString()}`;
+  const wave = (c: CanvasRenderingContext2D, w: number, text: boolean) => {
+    c.fillStyle = '#3f7fe6'; c.beginPath(); c.moveTo(0, 520); c.lineTo(0, 372); c.bezierCurveTo(w * 0.25, 322, w * 0.3, 322, w * 0.5, 362); c.bezierCurveTo(w * 0.7, 402, w * 0.78, 402, w, 372); c.lineTo(w, 520); c.fill();
+    c.strokeStyle = '#9cc6ff'; c.lineWidth = 9; c.beginPath(); c.moveTo(0, 356); c.bezierCurveTo(w * 0.25, 306, w * 0.3, 306, w * 0.5, 346); c.bezierCurveTo(w * 0.7, 386, w * 0.78, 386, w, 356); c.stroke();
+    if (text) { c.fillStyle = '#fff'; c.font = '800 92px Rubik'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('MILK', w / 2, 448); }
+  };
+  return (
+    <group position={at} scale={size}>
+      <mesh geometry={PACK_HULL}><meshBasicMaterial color={INK} side={BackSide} /></mesh>
+      <mesh geometry={PACK_BODY} castShadow receiveShadow><meshStandardMaterial color={card} roughness={0.55} /></mesh>
+      <mesh geometry={PACK_ROOF} castShadow><meshStandardMaterial color="#3f7fe6" roughness={0.55} /></mesh>
+      <mesh geometry={PACK_FIN} castShadow><meshStandardMaterial color="#76a9f5" roughness={0.55} /></mesh>
+      {/* крышечка на переднем скате */}
+      <group position={[0, (PH + PR) / 2 + 0.02, (PD + PF) / 2 + 0.03]} rotation={[Math.PI / 2 - PACK_SLOPE + 0.12, 0, 0]}>
+        <mesh position={[0, 0.005, 0]}><cylinderGeometry args={[0.127, 0.127, 0.02, 32]} /><meshBasicMaterial color={INK} /></mesh>
+        <mesh position={[0, 0.06, 0]}><cylinderGeometry args={[0.122, 0.127, 0.13, 32]} /><meshBasicMaterial color={INK} side={BackSide} /></mesh>
+        <mesh position={[0, 0.045, 0]} castShadow><cylinderGeometry args={[0.095, 0.1, 0.1, 24]} /><meshStandardMaterial color="#ff5d73" roughness={0.5} /></mesh>
+      </group>
+      {/* рисунок на картоне: волна и надпись спереди, волна по бокам */}
+      <Decal w={0.66} h={0.84} px={[409, 520]} at={[0, 0.44, PD + 0.034]} draw={(c) => wave(c, 409, true)} />
+      {[-1, 1].map((k) => <Decal key={k} w={0.44} h={0.84} px={[272, 520]} at={[k * (PACK.w / 2 + 0.034), 0.44, 0]} turn={[0, k * Math.PI / 2, 0]} draw={(c) => wave(c, 272, false)} />)}
+      <MiniFace at={[0, 0.55, PD + 0.045]} size={0.54} mood={mood} t={t} sweat={hot > 0.3} seed="milk" />
+    </group>
+  );
+};
+
+/** Пальцы, которые обхватывают край пакета спереди: ладонь остаётся сбоку. */
+const Wrap = ({at}: {at: V3}) => <>{[0, 1, 2].map((i) => <Blob key={i} at={[at[0] + (i === 1 ? -0.02 : 0), at[1] + i * 0.135, at[2]]} scale={[0.13, 0.066, 0.07]} color="#fff" />)}</>;
+
+/** Снежинка из трёх перекладин. */
+const Flake = ({at, turn, size}: {at: V3; turn: number; size: number}) => (
+  <group position={at} rotation={[0, 0, turn]} scale={size}>
+    {[0, 1, 2].map((i) => <mesh key={i} rotation={[0, 0, i * Math.PI / 3]}><boxGeometry args={[0.24, 2, 0.1]} /><meshBasicMaterial color="#ffffff" toneMapped={false} /></mesh>)}
   </group>
 );
 
 /** Еда на полках: всё как всегда. */
-const Food = ({t, lemon = 'sad', soup = 0, lemonAt = [-0.35, 2.76, 0.35]}: {t: number; lemon?: Mini; soup?: number; lemonAt?: V3}) => (
+const Food = ({t, lemon = 'sad', soup = 0, lemonAt = [-0.35, 2.76, 0], label}: {t: number; lemon?: Mini; soup?: number; lemonAt?: V3; label?: boolean}) => (
   <>
     <Lemon at={lemonAt} mood={lemon} t={t} />
-    <Mustard at={[0.55, 3.4, 0]} size={0.62} t={t} />
-    <Soup at={[0.1, 1.48, 0]} size={0.85} t={t} peek={soup} />
+    <Mustard at={[0.55, 3.4, 0]} size={0.54} t={t} />
+    <Soup at={[0.1, 1.48, -0.1]} size={0.68} t={t} peek={soup} label={label} />
   </>
 );
 
@@ -219,7 +275,7 @@ const fourteen = ({scene, t, fps, end}: Context): Staged => {
             right={arm(REST.right, {to: [1.0 + Math.sin(t * 10) * 0.05, 2.5 + Math.sin(t * 10) * 0.1, 1.9], bend: [0.6, -0.25, 0], hand: 'point', turn: 0.15}, accuse)} />
         </group>
         {t < SHUT + 0.5 && <OwnerHand from={[4.6 + leave * 2, 2.1, 4.4]} to={[edge[0] + 0.45 + leave * 3, edge[1] - 0.2, edge[2] + 0.6]} />}
-        {t > you.start + 0.5 && <Sign at={[0.5, 5.12 + show * 0.25, 0.9]} text="×14" color="#e0315c" w={1.5} size={pop(t, you.start + 0.55) * (1 + ring(t, you.start + 0.9, 16, 5) * 0.25)} turn={-0.09} />}
+        {t > you.start + 0.5 && <Sign at={[0.5, 4.98 + show * 0.3, 0.9]} text="×14" color="#e0315c" w={1.5} size={0.82 * pop(t, you.start + 0.55) * (1 + ring(t, you.start + 0.9, 16, 5) * 0.25)} turn={-0.09} />}
       </>
     ),
   };
@@ -246,7 +302,11 @@ const inside = ({scene, t, fps}: Context): Staged => {
         </group>
         {/* паутина и муха: здесь давно пусто */}
         {[0, 0.4, 0.8, 1.2, 1.57].map((r) => <Tube key={r} points={[[-2.5, 6, -1.6], [-2.5 + Math.sin(r) * 1.6, 6 - Math.cos(r) * 1.6, -1.6]]} radius={0.012} color="#fff" outline={0} />)}
-        <mesh position={[Math.sin(t * 2.3) * 1.5, 4.5 + Math.sin(t * 5) * 0.3, 0.6]}><sphereGeometry args={[0.06, 10, 8]} /><meshBasicMaterial color={INK} /></mesh>
+        <group position={[Math.sin(t * 2.3) * 1.5, 4.5 + Math.sin(t * 5) * 0.3, 0.6]} scale={Math.cos(t * 2.3) > 0 ? [1, 1, 1] : [-1, 1, 1]}>
+          <mesh scale={[0.1, 0.07, 0.07]}><sphereGeometry args={[1, 14, 10]} /><meshBasicMaterial color={INK} /></mesh>
+          <mesh position={[0.1, 0.015, 0]}><sphereGeometry args={[0.052, 12, 10]} /><meshBasicMaterial color="#e0413a" /></mesh>
+          {[-1, 1].map((k) => <mesh key={k} position={[-0.03 + k * 0.035, 0.11, k * 0.02]} rotation={[0, 0, 0.35 - k * (0.35 + 0.3 * Math.abs(Math.sin(t * 60)))]} scale={[0.045, 0.1, 0.02]}><sphereGeometry args={[1, 12, 10]} /><meshBasicMaterial color="#8fb6d8" transparent opacity={0.85} /></mesh>)}
+        </group>
         <Mustard at={[1.05, 2.42, 0]} size={1.75} t={t} squeeze={Math.max(0, ring(t, mustard.start + 0.1, 12, 4))} />
         <Soup at={[0, -3.82, 0]} size={1.9} t={t} peek={go(t, soup.start + 0.45, soup.start + 1.0)} />
         <mesh position={[0, -1.6, -1.5]}><planeGeometry args={[5.4, 5]} /><meshBasicMaterial color="#24401d" transparent opacity={0.45 * creep} /></mesh>
@@ -268,23 +328,23 @@ const rounds = ({scene, t, fps, end}: Context): Staged => {
   const face = faceAt(scene, 'frida', t, fps, [[from, mood[0]], [from + 0.6, mood[1]]], {look: n < 2 ? [0.9, 0.1] : undefined});
   const lift = go(t, eleven.start + 0.75, eleven.start + 1.15), poke = go(t, behind - 0.1, behind + 0.25);
   const lemonAt: V3 = [mix(-0.35, -0.2, lift), 2.76 + lift * 0.42, 0.35 + lift * 0.5];
-  const cam = ([[-2.6, 3.4, 9.6], [-3.6, 1.5, 8.4], [mix(1.5, 0.7, go(T, 0.4, 1.4)), mix(4, 3.6, go(T, 0.4, 1.4)), mix(8.4, 5.6, go(T, 0.4, 1.4))]] as V3[])[n];
-  const look = ([[-0.5, 2.7, 0.5], [-0.28, 3.1, 0.5], [-0.12, mix(3, 3.12, go(T, 0.4, 1.4)), 0.4]] as V3[])[n];
+  const cam = ([[-2.6, 3.4, 9.6], [-3.6, 1.5, 8.4], [mix(1.5, 0.7, go(T, 0.4, 1.4)), mix(4, 3.35, go(T, 0.4, 1.4)), mix(8.4, 5.6, go(T, 0.4, 1.4))]] as V3[])[n];
+  const look = ([[-0.5, 2.7, 0.5], [-0.28, 3.1, 0.5], [-0.12, mix(3, 2.87, go(T, 0.4, 1.4)), 0.4]] as V3[])[n];
   const reach = outer(t, from, from + 0.25) * (1 - go(t, shut, shut + 0.3));
   return {
-    ...MOON, fill: ['#ffb070', 1, [-4, 5, 5]], camera: [cam[0] + T * 0.15, cam[1], cam[2] - T * 0.12], look, roll: [0.03, -0.08, 0][n] + ring(t, shut, 26, 7) * 0.03,
+    ...MOON, ...(n === 2 ? {ambient: ['#e4e9ff', 1.5] as [string, number]} : {}), fill: ['#ffb070', 1, [-4, 5, 5]], camera: [cam[0] + T * 0.15, cam[1], cam[2] - T * 0.12], look, roll: [0.03, -0.08, 0][n] + ring(t, shut, 26, 7) * 0.03,
     node: (
       <>
         <Galley hour={9 + n + 0.02} />
         <group rotation={[0, 0, ring(t, shut, 26, 7) * 0.03]}>
-          <Fridge face={face} tone={NIGHT_TONE} door={door} light={n === 2 ? 0.22 : 1} inside={<Food t={t} soup={n === 2 ? 0.6 : 0} lemonAt={lemonAt} lemon={n === 2 && lift > 0.3 ? 'shock' : 'sad'} />} left={REST.left}
+          <Fridge face={face} tone={NIGHT_TONE} door={door} light={n === 2 ? 0.22 : 1} inside={<Food t={t} soup={n === 2 ? 0.6 : 0} lemonAt={lemonAt} lemon={n === 2 && lift > 0.3 ? 'shock' : 'sad'} label={n < 2} />} left={REST.left}
             right={n === 1 ? {to: [1.25, 1.75, 0.9], bend: [0.75, 0, 0], hand: 'fist'} : REST.right} />
         </group>
         {n < 2 && <OwnerHand from={[3.9, 1.2, 4]} to={mix3([3.4, 1.8, 3.2], [-1.2 + 2.2 * Math.cos(door), 2.9, 1.5 + n * 0.08 + 2.2 * Math.sin(door)], reach)} grip={1} />}
         {n === 2 && <>
           <OwnerHand from={[-2.6, 1.6, 4.2]} to={[mix(-1.9, lemonAt[0] - mix(0.68, 0.36, lift), outer(t, eleven.start + 0.35, eleven.start + 0.75)), lemonAt[1] + 0.12 + (1 - lift) * 0.2, lemonAt[2] + 0.55]} grip={lift * 0.8} size={0.62} />
           {poke > 0 && <OwnerHand from={[3, 1.9, 4]} to={[mix(1.8, 0.62, poke) + Math.sin(t * 13) * 0.06 * poke, 3.2, 0.75]} point size={0.6} />}
-          {t > behind + 0.3 && <Sign at={[0.27, 4.02, 1.3]} text="?" color="#7a5cff" w={0.8} size={pop(t, behind + 0.35) * 0.46} turn={0.12} />}
+          {t > behind + 0.3 && <Sign at={[0, 2.98, 1.1]} text="?" color="#7a5cff" w={0.8} size={pop(t, behind + 0.35) * 0.32} turn={0.12} />}
         </>}
       </>
     ),
@@ -354,7 +414,7 @@ const coldair = ({scene, t, fps, end}: Context): Staged => {
   const grab = go(t, falls.start + 0.7, falls.start + 1.1) * (1 - go(t, SHUT - 0.2, SHUT + 0.1));
   const face = faceAt(scene, 'frida', t, fps, [[0, 'calm'], [0.35, 'surprise'], [falls.start + 0.6, 'fear'], [SHUT, 'tired'], [again.start + 0.2, 'anger'], [again.end + 0.1, 'tired']]);
   const degrees = Math.round(keys(t, [[SHUT, 46], [end - 0.15, 38]]));
-  const step = (p: number, x: number): V3 => [x, 0.12 + Math.max(0, Math.sin(run + p)) * 0.38 * work, 0.1 + Math.cos(run + p) * 0.42 * work];
+  const step = (p: number, x: number): V3 => [x, 0.17 + Math.max(0, Math.sin(run + p)) * 0.38 * work, 0.1 + Math.cos(run + p) * 0.42 * work];
   return {
     ...SUNNY, fill: ['#8fdcff', 2.2, [2, 2, 5]],
     camera: [mix(-1.6, -0.9, go(t, 0, SHUT)) + work * 1.4, mix(mix(3.4, 2.2, go(t, 0.3, falls.end)), 2.7, work), mix(10.6, 9.5, go(t, 0, SHUT)) + work * 0.4], look: [work * 0.05, mix(mix(2.6, 2, go(t, 0.3, falls.end)), 2.65, work), 0.3], roll: Math.sin(run) * 0.012 * work + jolt * 0.03 - 0.03,
@@ -372,7 +432,7 @@ const coldair = ({scene, t, fps, end}: Context): Staged => {
           if (life < 0 || t > SHUT + 0.9) return null;
           const fallT = clamp(life / 0.55), run2 = Math.max(0, life - 0.55), x = mix(0.2 + (r('a') - 0.5), 0.5 + (r('x') - 0.4) * 1.6, fallT) + (r('d') > 0.4 ? 1 : -1) * run2 * (0.7 + r('v'));
           const y = life < 0.55 ? mix(3.6 - r('y') * 1.2, 0.35, fallT * fallT) : 0.35 + Math.abs(Math.sin(run2 * 9)) * 0.3;
-          return <Puff key={i} at={[x, y, 0.7 + fallT * (0.9 + r('z') * 1.3) + run2 * 0.4]} size={(0.55 + r('s') * 0.35) * (1 - go(t, SHUT + 0.4, SHUT + 0.9))} t={t} mood={life < 0.55 ? 'shock' : 'happy'} seed={`p${i}`} />;
+          return <Puff key={i} at={[x, y, 1.15 + fallT * (0.6 + r('z') * 1.2) + run2 * 0.4]} size={(0.55 + r('s') * 0.35) * (1 - go(t, SHUT + 0.4, SHUT + 0.9))} t={t} mood={life < 0.55 ? 'shock' : 'happy'} seed={`p${i}`} />;
         })}
         {work > 0 && [0, 1, 2, 3].map((i) => { const life = (t * 2 + i / 4) % 1, s = i % 2 ? 1 : -1; return <mesh key={i} position={[s * (0.9 + life * 0.9), 4.8 + Math.sin(life * 3) * 0.5, 1]} scale={[0.07, 0.12, 0.07]}><sphereGeometry args={[1, 8, 8]} /><meshBasicMaterial color="#3aa9e8" toneMapped={false} /></mesh>; })}
       </>
@@ -389,24 +449,28 @@ const milkdoor = ({scene, t, fps, end}: Context): Staged => {
   const wag = Math.sin(t * 11), heat = beach ? 1 : 0.6;
   if (beach) return {
     ...SUNNY, sun: ['#ffd9a0', 2.6, [6, 9, 8]], fill: ['#ff8a3d', 2.6, [2, 4, 5]],
-    camera: [mix(1.3, 0.5, go(T, 0, 1.6)), mix(1.0, 0.75, go(T, 0, 1.6)), mix(6.3, 5.2, go(T, 0, 1.6))], look: [0.1, 0.75, 0], roll: -0.05 + T * 0.02,
+    camera: [mix(1.0, 0.4, go(T, 0, 1.6)), mix(0.75, 0.5, go(T, 0, 1.6)), mix(6.7, 5.9, go(T, 0, 1.6))], look: [0.08, 0.42, 0], roll: -0.05 + T * 0.02,
     node: (
       <>
         {/* полка дверцы крупно: у молока здесь пляж */}
         <mesh position={[0, 2, -1.4]}><planeGeometry args={[16, 18]} /><meshStandardMaterial color="#ffe0b0" /></mesh>
-        <mesh position={[1.05, 3.0, -1.2]} rotation={[0, 0, t * 0.5]}><circleGeometry args={[0.62, 12]} /><meshBasicMaterial color="#ffb02e" toneMapped={false} /></mesh>
-        <mesh position={[1.05, 3.0, -1.15]}><circleGeometry args={[0.48, 32]} /><meshBasicMaterial color="#ffe14d" toneMapped={false} /></mesh>
+        <mesh position={[-0.75, 2.05, -1.2]} rotation={[0, 0, t * 0.5]}><circleGeometry args={[0.62, 12]} /><meshBasicMaterial color="#ffb02e" toneMapped={false} /></mesh>
+        <mesh position={[-0.75, 2.05, -1.15]}><circleGeometry args={[0.48, 32]} /><meshBasicMaterial color="#ffe14d" toneMapped={false} /></mesh>
         <Box size={[9, 0.3, 2.4]} radius={0.08} color="#8fcbe0" at={[0, -0.75, 0]} />
         <Box size={[9, 0.62, 0.14]} radius={0.05} color="#a9dcec" at={[0, -0.4, 1.1]} />
-        <Milk at={[-0.15, -0.6 + Math.sin(t * 5) * 0.03, 0.1]} size={1.5} t={t} mood="sad" hot={1} />
-        <Cylinder top={0.24} bottom={0.3} h={1.3} color="#e0413a" at={[-1.35, 0.05, 0]} /><Cylinder top={0.1} bottom={0.18} h={0.3} color="#fff" at={[-1.35, 0.85, 0]} />
+        <Milk at={[-0.28, -0.6 + Math.sin(t * 5) * 0.03, 0.1]} size={1.5} t={t} mood="sad" hot={1} />
         {/* зонтик */}
-        <Tube points={[[0.95, -0.6, -0.2], [0.8, 0.8, -0.2], [0.65, 2.05, -0.2]]} radius={0.04} color="#fff" outline={0.02} />
-        {[0, 1, 2, 3, 4, 5].map((i) => <mesh key={i} position={[0.65, 1.95, -0.2]} rotation={[0, i * Math.PI / 3, 0.1]}><coneGeometry args={[0.95, 0.5, 8, 1, true, 0, Math.PI / 3]} /><meshStandardMaterial color={i % 2 ? '#fff' : '#ff5d73'} side={2} /></mesh>)}
+        <group position={[1.0, -0.5, -0.35]} rotation={[0.12, 0, 0.07]}>
+          <Tube points={[[0, 0, 0], [0, 1.2, 0], [0, 2.5, 0]]} radius={0.035} color="#fff" outline={0.022} />
+          <mesh position={[0, 2.35, 0]}><coneGeometry args={[0.89, 0.5, 48, 1, true]} /><meshBasicMaterial color={INK} side={BackSide} /></mesh>
+          {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <mesh key={i} position={[0, 2.34, 0]}><coneGeometry args={[0.86, 0.46, 8, 1, true, i * Math.PI / 4, Math.PI / 4]} /><meshStandardMaterial color={i % 2 ? '#fff' : '#ff5d73'} side={2} /></mesh>)}
+          <Blob at={[0, 2.6, 0]} scale={[0.05, 0.05, 0.05]} color="#ff5d73" />
+        </group>
       </>
     ),
     over: <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(#ff8a3d44, transparent 60%)'}} />,
   };
+  const lift = happy ? 2.05 : 1.95 + Math.abs(Math.sin(t * 6)) * 0.1; // пакет и рука ходят вместе
   const chill = happy ? pop(t, BACK + 0.1) : 0;
   return {
     ...SUNNY, fill: ['#ffb48f', 1.1, [-5, 3, 5]],
@@ -416,10 +480,11 @@ const milkdoor = ({scene, t, fps, end}: Context): Staged => {
         <Galley day={1} hour={8.2} />
         <group rotation={[0.03, happy ? 0.12 : -0.1, happy ? 0 : wag * 0.015]}>
           <Fridge face={face} left={happy ? REST.left : {to: [-1.75, 3.2, 1.1], bend: [-0.5, -0.4, 0], hand: 'point', turn: wag * 0.45}}
-            right={{to: [1.2, happy ? 2.05 : 1.95 + Math.abs(Math.sin(t * 6)) * 0.1, 1.75], bend: [0.75, -0.3, 0], hand: 'fist'}} />
-          <Milk at={[0.95, happy ? 2.1 : 2.0 + Math.abs(Math.sin(t * 6)) * 0.1, 1.75]} size={1.05} t={t} mood={happy ? 'love' : 'shock'} hot={happy ? 0 : heat} />
+            right={{to: [1.46, lift + 0.26, 1.8], bend: [0.6, -0.35, 0], hand: 'fist'}} />
+          <Wrap at={[1.3, lift + 0.12, 2.09]} />
+          <Milk at={[0.9, lift, 1.75]} size={1.05} t={t} mood={happy ? 'love' : 'shock'} hot={happy ? 0 : heat} />
         </group>
-        {happy && Array.from({length: 12}, (_, i) => { const life = (T * 0.8 + random(`sn${i}`)) % 1; return <mesh key={i} position={[0.95 + (random(`sx${i}`) - 0.5) * 1.8, 3.9 - life * 2, 2.2]} rotation={[0, 0, life * 4]} scale={0.07 * chill * Math.sin(life * Math.PI)}><octahedronGeometry args={[1, 0]} /><meshBasicMaterial color="#ffffff" toneMapped={false} /></mesh>; })}
+        {happy && Array.from({length: 12}, (_, i) => { const life = (T * 0.8 + random(`sn${i}`)) % 1; return <Flake key={i} at={[0.95 + (random(`sx${i}`) - 0.5) * 1.8, 3.9 - life * 2, 2.3]} turn={life * 4} size={0.075 * chill * Math.sin(life * Math.PI)} />; })}
       </>
     ),
   };
@@ -453,7 +518,7 @@ const midnight = ({scene, t, fps, end}: Context): Staged => {
           left={arm(REST.left, {to: [0.42, 1.75 + tap, 3.4], bend: [-0.55, -0.35, 0.3], turn: -1.1}, pat)} />
         <group position={[0.98, 0, 2.7]} scale={0.88}><OwnerBack sigh={Math.sin(t * 2)} turn={-0.12 + Math.sin(t * 0.9) * 0.03} /></group>
         {/* мысли хозяина */}
-        {t > thinking.start && t < cold.start + 0.3 && [0, 1, 2].map((i) => <mesh key={i} position={[1.35 + i * 0.22, 3.55 + i * 0.42 + Math.sin(t * 2 + i) * 0.05, 2.6]} scale={pop(t, thinking.start + 0.1 + i * 0.18) * (0.09 + i * 0.09) * (1 - go(t, cold.start, cold.start + 0.3))}><sphereGeometry args={[1, 18, 12]} /><meshBasicMaterial color="#fff" /></mesh>)}
+        {t > thinking.start && t < cold.start + 0.3 && [0, 1, 2].map((i) => <mesh key={i} position={[1.2 + i * 0.1, 3.55 + i * 0.42 + Math.sin(t * 2 + i) * 0.05, 2.6]} scale={pop(t, thinking.start + 0.1 + i * 0.18) * (0.08 + i * 0.075) * (1 - go(t, cold.start, cold.start + 0.3))}><sphereGeometry args={[1, 18, 12]} /><meshBasicMaterial color="#fff" /></mesh>)}
         {Array.from({length: 14}, (_, i) => { const life = (t * 0.16 + random(`dm${i}`)) % 1; return <mesh key={i} position={[(random(`dx${i}`) - 0.3) * 3, 0.6 + life * 4, 1.6 + random(`dz${i}`)]} scale={0.03 * Math.sin(life * Math.PI)}><sphereGeometry args={[1, 8, 6]} /><meshBasicMaterial color="#e6fbff" toneMapped={false} /></mesh>; })}
       </>
     ),
@@ -478,7 +543,7 @@ const fifteen = ({scene, t, fps}: Context): Staged => {
       <>
         <Galley hour={2.4} />
         <group rotation={[0, 0, ring(t, GRAB + 0.2, 24, 6) * 0.03 + (t < dont.start - 0.2 ? Math.sin(t * 2) * 0.008 : 0)]}>
-          <Fridge face={face} tone={NIGHT_TONE} door={door} inside={<Food t={t} lemon="happy" lemonAt={[-0.35, 2.76 + Math.abs(Math.sin(t * 8)) * 0.12, 0.35]} />} {...REST} />
+          <Fridge face={face} tone={NIGHT_TONE} door={door} inside={<Food t={t} lemon="happy" lemonAt={[-0.35, 2.76 + Math.abs(Math.sin(t * 8)) * 0.12, 0]} />} {...REST} />
         </group>
         {(t < saw.end + 0.4 || t > GRAB - 0.3) && <OwnerHand from={[hand[0] + 3.2, 1.7, 4.4]} to={t > GRAB ? held : [hand[0] + frozen, hand[1] + frozen, hand[2]]} grip={t > GRAB - 0.05 ? 1 : 0.15 + Math.sin(t * 9) * 0.15 * (t < dont.start - 0.1 ? 1 : 0)} />}
         {t > num.start - 0.05 && <Sign at={[0.55, 5.65, 0.9]} text="×15" color="#e0315c" w={1.5} size={pop(t, num.start) * 1.05} turn={-0.09} />}
