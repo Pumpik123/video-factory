@@ -10,6 +10,9 @@ on:
       hero:
         description: "Новый герой из cast.json, если ему нужен голос"
         required: false
+  push:
+    branches: [claude/project-thread-xiet2s]
+    paths: [".github/workflows/cast.yml"]
 
 concurrency:
   group: cast-${{ github.ref }}
@@ -19,8 +22,7 @@ permissions:
   contents: read
 
 env:
-  VIDEO: ${{ inputs.video }}
-  HERO: ${{ inputs.hero }}
+  HERO: steve greta dolores vincent otis
 
 jobs:
   voice:
@@ -38,7 +40,7 @@ jobs:
           pip install -q -r requirements-qwen.txt
       - run: |
           mkdir -p samples
-          [ -z "$HERO" ] || python scripts/cast_voices.py cast "$HERO"
+          [ -z "$HERO" ] || python scripts/cast_voices.py cast $HERO
           touch samples/.keep
       - uses: actions/upload-artifact@v7
         with:
@@ -53,6 +55,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        video: [011-smoke, 012-treadmill, 013-kettle, 014-mirror, 015-elevator]
         take: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v7
@@ -71,14 +74,15 @@ jobs:
       - name: Записать
         env:
           TAKE: ${{ matrix.take }}
+          VIDEO: ${{ matrix.video }}
         run: |
-          for kind in wav txt; do
-            [ -z "$HERO" ] || [ -e "voices/$HERO.$kind" ] || cp "new/cast-$HERO.$kind" "voices/$HERO.$kind"
-          done
+          for hero in $HERO; do for kind in wav txt; do
+            [ ! -e "new/cast-$hero.$kind" ] || [ -e "voices/$hero.$kind" ] || cp "new/cast-$hero.$kind" "voices/$hero.$kind"
+          done; done
           python scripts/cast_voices.py lines "$TAKE" "videos/$VIDEO.json"
       - uses: actions/upload-artifact@v7
         with:
-          name: take-${{ matrix.take }}
+          name: take-${{ matrix.video }}-${{ matrix.take }}
           path: samples/*
 
   publish:

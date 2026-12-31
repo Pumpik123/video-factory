@@ -1,0 +1,348 @@
+{
+  "title": "Why Your Smoke Alarm Beeps at 3 AM",
+  "format": "vertical",
+  "fps": 30,
+  "theme": "home",
+  "voice": {
+    "engine": "qwen",
+    "language": "English"
+  },
+  "music": 0.45,
+  "duck": 0.85,
+  "scenes": [
+    {
+      "shot": "steve-toast",
+      "music": "run",
+      "tail": 0.6,
+      "lines": [
+        {
+          "who": "steve",
+          "text": "Fire! Fire! Fire!",
+          "gap": 0.6
+        },
+        {
+          "who": "tony",
+          "text": "It's toast, Steve.",
+          "gap": 0.45
+        },
+        {
+          "who": "steve",
+          "text": "Oh. Toast.",
+          "gap": 0.5
+        }
+      ],
+      "sfx": [
+        {
+          "name": "toast",
+          "shift": 0.15
+        },
+        {
+          "name": "alarm",
+          "line": 0,
+          "at": "start",
+          "shift": -0.1,
+          "gain": 0.5
+        },
+        {
+          "name": "wrong",
+          "line": 1,
+          "at": "end",
+          "shift": 0,
+          "gain": 0.5
+        },
+        {
+          "name": "off",
+          "line": 2,
+          "at": "start",
+          "shift": 0,
+          "gain": 0.4
+        }
+      ]
+    },
+    {
+      "shot": "steve-hello",
+      "music": "sneaky",
+      "tail": 0.6,
+      "lines": [
+        {
+          "who": "steve",
+          "text": "I'm Steve. I watch. I sniff. I never blink.",
+          "gap": 0.5
+        }
+      ],
+      "sfx": [
+        {
+          "name": "whoosh",
+          "gain": 0.4
+        },
+        {
+          "name": "blink",
+          "line": 0,
+          "at": "end",
+          "shift": 0.15
+        }
+      ]
+    },
+    {
+      "shot": "steve-false",
+      "music": "run",
+      "tail": 0.5,
+      "lines": [
+        {
+          "who": "steve",
+          "text": "Hot shower? Fire!",
+          "gap": 0.4
+        },
+        {
+          "who": "steve",
+          "text": "Birthday cake? Fire!",
+          "gap": 0.4
+        }
+      ],
+      "sfx": [
+        {
+          "name": "bubbles",
+          "shift": 0.1,
+          "gain": 0.5
+        },
+        {
+          "name": "alarm",
+          "line": 0,
+          "at": "end",
+          "shift": -0.4,
+          "gain": 0.4
+        },
+        {
+          "name": "whoosh",
+          "line": 1,
+          "at": "start",
+          "shift": -0.3,
+          "gain": 0.6
+        },
+        {
+          "name": "alarm",
+          "line": 1,
+          "at": "end",
+          "shift": -0.4,
+          "gain": 0.4
+        }
+      ]
+    },
+    {
+      "shot": "steve-towel",
+      "music": "sneaky",
+      "tail": 0.7,
+      "lines": [
+        {
+          "who": "steve",
+          "text": "And how do you thank me? With a towel in the face.",
+          "gap": 0.5
+        }
+      ],
+      "sfx": [
+        {
+          "name": "whoosh",
+          "shift": 0.2,
+          "gain": 0.6
+        },
+        {
+          "name": "swipe",
+          "line": 0,
+          "at": "end",
+          "shift": -0.9
+        },
+        {
+          "name": "swipe",
+          "line": 0,
+          "at": "end",
+          "shift": -0.5
+        },
+        {
+          "name": "swipe",
+          "line": 0,
+          "at": "end",
+          "shift": -0.1
+        },
+        {
+          "name": "splat",
+          "line": 0,
+          "at": "end",
+          "shift": 0.2,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "shot": "steve-weak",
+      "music": "sad",
+      "tail": 0.6,
+      "lines": [
+        {
+          "who": "steve",
+          "text": "Three in the morning. My battery is almost empty.",
+          "gap": 0.9
+        }
+      ],
+      "sfx": [
+        {
+          "name": "crickets",
+          "gain": 0.7
+        },
+        {
+          "name": "chirp",
+          "shift": 0.35
+        },
+        {
+          "name": "lowbattery",
+          "line": 0,
+          "at": "end",
+          "shift": 0,
+          "gain": 0.6
+        }
+      ]
+    },
+    {
+      "shot": "steve-cold",
+      "music": "sneaky",
+      "tail": 0.7,
+      "lines": [
+        {
+          "who": "steve",
+          "text": "At night, your home gets cooler. And cold makes a weak battery even weaker.",
+          "gap": 0.5
+        }
+      ],
+      "sfx": [
+        {
+          "name": "chill",
+          "shift": 0.1,
+          "gain": 0.7
+        },
+        {
+          "name": "chill",
+          "line": 0,
+          "at": "end",
+          "shift": -1.2,
+          "gain": 0.6
+        },
+        {
+          "name": "off",
+          "line": 0,
+          "at": "end",
+          "shift": 0.05,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "shot": "steve-chirp",
+      "music": "happy",
+      "tail": 0.7,
+      "lines": [
+        {
+          "who": "steve",
+          "text": "So I chirp. New battery, please!",
+          "gap": 0.7
+        }
+      ],
+      "sfx": [
+        {
+          "name": "chirp",
+          "shift": 0.25
+        },
+        {
+          "name": "whoosh",
+          "line": 0,
+          "at": "end",
+          "shift": -0.5,
+          "gain": 0.5
+        },
+        {
+          "name": "plug",
+          "line": 0,
+          "at": "end",
+          "shift": 0.15
+        },
+        {
+          "name": "power",
+          "line": 0,
+          "at": "end",
+          "shift": 0.25,
+          "gain": 0.7
+        }
+      ]
+    },
+    {
+      "shot": "steve-sleep",
+      "music": "sad",
+      "tail": 0.8,
+      "lines": [
+        {
+          "who": "steve",
+          "text": "You all run when I scream. But you sleep, because I don't.",
+          "gap": 0.6
+        }
+      ],
+      "sfx": [
+        {
+          "name": "crickets",
+          "gain": 0.6
+        },
+        {
+          "name": "shield",
+          "line": 0,
+          "at": "end",
+          "shift": 0.05,
+          "gain": 0.6
+        }
+      ]
+    },
+    {
+      "shot": "steve-next",
+      "music": "none",
+      "tail": 0.9,
+      "lines": [
+        {
+          "who": "greta",
+          "text": "I had dreams.",
+          "gap": 0.9
+        },
+        {
+          "who": "steve",
+          "text": "Who said that? Fire!",
+          "gap": 0.6
+        }
+      ],
+      "sfx": [
+        {
+          "name": "crickets"
+        },
+        {
+          "name": "creak",
+          "shift": 0.3,
+          "gain": 0.6
+        },
+        {
+          "name": "sting",
+          "line": 0,
+          "at": "end",
+          "shift": 0.05,
+          "gain": 0.6
+        },
+        {
+          "name": "alarm",
+          "line": 1,
+          "at": "end",
+          "shift": -0.4,
+          "gain": 0.5
+        },
+        {
+          "name": "off",
+          "at": "end",
+          "shift": -0.3,
+          "gain": 0.4
+        }
+      ]
+    }
+  ]
+}

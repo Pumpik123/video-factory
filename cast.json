@@ -44,5 +44,31 @@
     "title": "Kevin, робот-пылесос",
     "voice": { "design": "Cartoon little robot boy, about 7, very high-pitched bright childlike voice, American, naive, breathless with joy, bubbly and giggly, wide-eyed wonder, energetic, clear articulation." },
     "sample": "Hi! I'm Kevin! Wow, a new crumb! Is this for me? This is the best day of my whole life!"
+  },
+  "steve": {
+    "title": "Steve, датчик дыма",
+    "voice": { "design": "American man, about 30, very high-pitched piercing shrill tenor voice, paranoid, panicking, fast nervous talker, always on the edge of screaming, cartoon comedy." },
+    "sample": "Fire! Everybody out! I smell smoke! Wait. Is that... toast? Okay. I'm watching you, toast."
+  },
+  "greta": {
+    "title": "Greta, беговая дорожка",
+    "voice": { "design": "Woman, about 50, strong strict commanding alto voice with a clear German accent in English, former olympic coach, stern, proud, clipped, a hint of sadness." },
+    "sample": "Knees up! Back straight! You call this running? I trained champions. Now, I hold your laundry."
+  },
+  "dolores": {
+    "title": "Dolores, чайник",
+    "voice": { "speaker": "Vivian", "style": "Hot-tempered dramatic woman, fluent natural American English, expressive comedy acting.", "pitch": 0.96 },
+    "sample": "I'm calm. I'm perfectly calm. Who said I'm not calm? I'm CALM!",
+    "sampleStyle": "Starts as a tense whisper and explodes into a furious scream."
+  },
+  "vincent": {
+    "title": "Vincent, зеркало",
+    "voice": { "design": "British man, about 40, velvety smooth rich baritone, vain, elegant, seductive, slow, theatrical, amused by himself." },
+    "sample": "Good morning, gorgeous. No, not you. I was talking to myself. I only reflect, darling."
+  },
+  "otis": {
+    "title": "Otis, лифт",
+    "voice": { "design": "American man, about 60, extremely deep resonant bass voice, very calm, slow, wise philosopher, warm, gentle, long pauses, like a late night radio host." },
+    "sample": "We all go down, my friend. And then, we go up again. Take your time. The doors will wait."
   }
 }

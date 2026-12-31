@@ -1,0 +1,343 @@
+{
+  "title": "Why Your Kettle Roars, Then Goes Quiet",
+  "format": "vertical",
+  "fps": 30,
+  "theme": "home",
+  "voice": {
+    "engine": "qwen",
+    "language": "English"
+  },
+  "music": 0.45,
+  "duck": 0.85,
+  "scenes": [
+    {
+      "shot": "dolores-calm",
+      "music": "sneaky",
+      "tail": 0.7,
+      "lines": [
+        {
+          "who": "dolores",
+          "text": "I'm calm. I'm very calm.",
+          "gap": 0.6,
+          "style": "Whispering, very quiet, tense, holding back, through clenched teeth."
+        },
+        {
+          "who": "dolores",
+          "text": "I'm CALM!",
+          "gap": 0.45,
+          "style": "Suddenly explodes, screaming at the top of her lungs, furious."
+        }
+      ],
+      "sfx": [
+        {
+          "name": "bubble",
+          "shift": 0.2,
+          "gain": 0.6
+        },
+        {
+          "name": "whistle",
+          "line": 1,
+          "at": "start",
+          "shift": 0,
+          "gain": 0.8
+        },
+        {
+          "name": "thump",
+          "line": 1,
+          "at": "start",
+          "shift": 0,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "shot": "dolores-click",
+      "music": "sneaky",
+      "tail": 0.7,
+      "lines": [
+        {
+          "who": "dolores",
+          "text": "I'm Dolores. You poke me every morning. No hello. Just click.",
+          "gap": 0.5,
+          "style": "Offended, passive aggressive, getting angrier with every word."
+        }
+      ],
+      "sfx": [
+        {
+          "name": "whoosh",
+          "shift": 0.1,
+          "gain": 0.4
+        },
+        {
+          "name": "click",
+          "line": 0,
+          "at": "end",
+          "shift": -0.25,
+          "gain": 1.4
+        },
+        {
+          "name": "click",
+          "line": 0,
+          "at": "end",
+          "shift": 0.2,
+          "gain": 1.4
+        }
+      ]
+    },
+    {
+      "shot": "dolores-look",
+      "music": "sneaky",
+      "tail": 0.6,
+      "lines": [
+        {
+          "who": "dolores",
+          "text": "Want to know why I'm so loud? Look inside.",
+          "gap": 0.5,
+          "style": "Mysterious, conspiratorial, impatient."
+        }
+      ],
+      "sfx": [
+        {
+          "name": "bubble",
+          "shift": 0.1,
+          "gain": 0.6
+        },
+        {
+          "name": "whoosh",
+          "line": 0,
+          "at": "end",
+          "shift": -0.4,
+          "gain": 0.8
+        }
+      ]
+    },
+    {
+      "shot": "dolores-bubbles",
+      "music": "happy",
+      "tail": 0.6,
+      "lines": [
+        {
+          "who": "dolores",
+          "text": "Down here it's hot, so bubbles are born.",
+          "gap": 0.4,
+          "style": "Excited storyteller, energetic."
+        },
+        {
+          "who": "dolores",
+          "text": "Up there, the water is still cool.",
+          "gap": 0.3,
+          "style": "Suspenseful, ominous storyteller."
+        }
+      ],
+      "sfx": [
+        {
+          "name": "pop",
+          "shift": 0.3
+        },
+        {
+          "name": "pop",
+          "shift": 0.9
+        },
+        {
+          "name": "pop",
+          "shift": 1.4
+        },
+        {
+          "name": "bubbles",
+          "line": 0,
+          "at": "end",
+          "shift": -0.6,
+          "gain": 0.5
+        },
+        {
+          "name": "chill",
+          "line": 1,
+          "at": "start",
+          "shift": 0,
+          "gain": 0.6
+        }
+      ]
+    },
+    {
+      "shot": "dolores-pop",
+      "music": "run",
+      "tail": 0.7,
+      "lines": [
+        {
+          "who": "dolores",
+          "text": "And pop! They collapse! Thousands of them. That's my roar!",
+          "gap": 0.4,
+          "style": "Loud, dramatic, angry and proud."
+        }
+      ],
+      "sfx": [
+        {
+          "name": "splat",
+          "line": 0,
+          "at": "start",
+          "shift": 0.35,
+          "gain": 0.7
+        },
+        {
+          "name": "crackle",
+          "line": 0,
+          "at": "start",
+          "shift": 0.9,
+          "gain": 0.9
+        },
+        {
+          "name": "crackle",
+          "line": 0,
+          "at": "end",
+          "shift": -0.6,
+          "gain": 1
+        }
+      ]
+    },
+    {
+      "shot": "dolores-quiet",
+      "music": "none",
+      "tail": 0.8,
+      "lines": [
+        {
+          "who": "dolores",
+          "text": "Then all the water gets hot. Bubbles reach the top. And I go quiet.",
+          "gap": 0.5,
+          "style": "Soft, warm, tender, almost a whisper."
+        }
+      ],
+      "sfx": [
+        {
+          "name": "bubble",
+          "shift": 0.1,
+          "gain": 0.5
+        },
+        {
+          "name": "bubble",
+          "shift": 1.6,
+          "gain": 0.4
+        },
+        {
+          "name": "click",
+          "line": 0,
+          "at": "end",
+          "shift": 0.15,
+          "gain": 1
+        }
+      ]
+    },
+    {
+      "shot": "dolores-forget",
+      "music": "run",
+      "tail": 0.6,
+      "lines": [
+        {
+          "who": "dolores",
+          "text": "And then you forget me! And boil me again! And again!",
+          "gap": 0.45,
+          "style": "Furious, shouting, losing her temper more and more."
+        }
+      ],
+      "sfx": [
+        {
+          "name": "click",
+          "line": 0,
+          "at": "start",
+          "shift": 1.2,
+          "gain": 1.2
+        },
+        {
+          "name": "click",
+          "line": 0,
+          "at": "end",
+          "shift": -0.5,
+          "gain": 1.2
+        },
+        {
+          "name": "whistle",
+          "line": 0,
+          "at": "end",
+          "shift": 0,
+          "gain": 0.6
+        }
+      ]
+    },
+    {
+      "shot": "dolores-tea",
+      "music": "sad",
+      "tail": 0.8,
+      "lines": [
+        {
+          "who": "dolores",
+          "text": "But when you're sad, you always come to me first.",
+          "gap": 0.6,
+          "style": "Soft, warm, tender, almost a whisper."
+        }
+      ],
+      "sfx": [
+        {
+          "name": "pour",
+          "shift": 0.1,
+          "gain": 0.7
+        },
+        {
+          "name": "shield",
+          "line": 0,
+          "at": "end",
+          "shift": 0,
+          "gain": 0.6
+        }
+      ]
+    },
+    {
+      "shot": "dolores-next",
+      "music": "sneaky",
+      "tail": 0.9,
+      "lines": [
+        {
+          "who": "vincent",
+          "text": "Darling, you look furious.",
+          "gap": 0.7
+        },
+        {
+          "who": "dolores",
+          "text": "I'm CALM!",
+          "gap": 0.35,
+          "style": "Suddenly explodes, screaming at the top of her lungs, furious."
+        },
+        {
+          "who": "vincent",
+          "text": "I only reflect.",
+          "gap": 0.45
+        }
+      ],
+      "sfx": [
+        {
+          "name": "shield",
+          "shift": 0.2,
+          "gain": 0.5
+        },
+        {
+          "name": "whistle",
+          "line": 1,
+          "at": "start",
+          "shift": 0,
+          "gain": 0.7
+        },
+        {
+          "name": "ding",
+          "line": 2,
+          "at": "end",
+          "shift": 0,
+          "gain": 0.5
+        },
+        {
+          "name": "off",
+          "at": "end",
+          "shift": -0.3,
+          "gain": 0.4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,345 @@
+{
+  "title": "Your Treadmill Was Invented for Prison",
+  "format": "vertical",
+  "fps": 30,
+  "theme": "home",
+  "voice": {
+    "engine": "qwen",
+    "language": "English"
+  },
+  "music": 0.45,
+  "duck": 0.85,
+  "scenes": [
+    {
+      "shot": "greta-hanger",
+      "music": "sneaky",
+      "tail": 0.7,
+      "lines": [
+        {
+          "who": "greta",
+          "text": "I am Greta. I am not a coat hanger.",
+          "gap": 0.7
+        }
+      ],
+      "sfx": [
+        {
+          "name": "whoosh",
+          "shift": 0.1,
+          "gain": 0.5
+        },
+        {
+          "name": "swipe",
+          "line": 0,
+          "at": "start",
+          "shift": 0.6
+        },
+        {
+          "name": "swipe",
+          "line": 0,
+          "at": "end",
+          "shift": 0.15
+        },
+        {
+          "name": "splat",
+          "line": 0,
+          "at": "end",
+          "shift": 0.35,
+          "gain": 0.4
+        }
+      ]
+    },
+    {
+      "shot": "greta-january",
+      "music": "run",
+      "tail": 0.6,
+      "lines": [
+        {
+          "who": "greta",
+          "text": "January first. You ran two whole minutes. I was proud.",
+          "gap": 0.5
+        }
+      ],
+      "sfx": [
+        {
+          "name": "steps",
+          "shift": 0.1,
+          "gain": 0.7
+        },
+        {
+          "name": "steps",
+          "shift": 2,
+          "gain": 0.6
+        },
+        {
+          "name": "fanfare",
+          "line": 0,
+          "at": "end",
+          "shift": -0.3,
+          "gain": 0.6
+        }
+      ]
+    },
+    {
+      "shot": "greta-shirts",
+      "music": "sad",
+      "tail": 0.8,
+      "lines": [
+        {
+          "who": "greta",
+          "text": "January second. One shirt. Then ten.",
+          "gap": 0.5
+        },
+        {
+          "who": "greta",
+          "text": "I had dreams.",
+          "gap": 0.7
+        }
+      ],
+      "sfx": [
+        {
+          "name": "swipe",
+          "line": 0,
+          "at": "start",
+          "shift": 1.0
+        },
+        {
+          "name": "swipe",
+          "line": 0,
+          "at": "end",
+          "shift": -0.4
+        },
+        {
+          "name": "splat",
+          "line": 0,
+          "at": "end",
+          "shift": 0,
+          "gain": 0.6
+        },
+        {
+          "name": "drop",
+          "line": 1,
+          "at": "end",
+          "shift": 0,
+          "gain": 0.4
+        }
+      ]
+    },
+    {
+      "shot": "greta-prison",
+      "music": "sneaky",
+      "tail": 0.7,
+      "lines": [
+        {
+          "who": "greta",
+          "text": "You think I am cruel? My grandfather worked in a prison.",
+          "gap": 0.5
+        }
+      ],
+      "sfx": [
+        {
+          "name": "tense",
+          "shift": 0.1,
+          "gain": 0.6
+        },
+        {
+          "name": "thump",
+          "line": 0,
+          "at": "end",
+          "shift": -0.1,
+          "gain": 0.7
+        },
+        {
+          "name": "creak",
+          "line": 0,
+          "at": "end",
+          "shift": 0.1,
+          "gain": 0.4
+        }
+      ]
+    },
+    {
+      "shot": "greta-wheel",
+      "music": "run",
+      "tail": 0.7,
+      "lines": [
+        {
+          "who": "greta",
+          "text": "England, 1818. Prisoners climbed a giant wheel, for hours.",
+          "gap": 0.5,
+          "say": "England, eighteen eighteen. Prisoners climbed a giant wheel, for hours."
+        },
+        {
+          "who": "phil",
+          "text": "This is how I die!",
+          "gap": 0.3,
+          "style": "Exhausted, out of breath, melodramatic wail."
+        }
+      ],
+      "sfx": [
+        {
+          "name": "creak",
+          "shift": 0.2,
+          "gain": 0.5
+        },
+        {
+          "name": "steps",
+          "shift": 0.4,
+          "gain": 0.5
+        },
+        {
+          "name": "creak",
+          "shift": 2.2,
+          "gain": 0.5
+        },
+        {
+          "name": "steps",
+          "shift": 2.6,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "shot": "greta-gym",
+      "music": "happy",
+      "tail": 0.7,
+      "lines": [
+        {
+          "who": "greta",
+          "text": "Then England banned it. And now, you pay for it.",
+          "gap": 0.5
+        }
+      ],
+      "sfx": [
+        {
+          "name": "chop",
+          "line": 0,
+          "at": "start",
+          "shift": 1.2
+        },
+        {
+          "name": "ding",
+          "line": 0,
+          "at": "end",
+          "shift": -0.2,
+          "gain": 0.7
+        }
+      ]
+    },
+    {
+      "shot": "greta-wait",
+      "music": "sad",
+      "tail": 0.8,
+      "lines": [
+        {
+          "who": "greta",
+          "text": "You buy me with hope. You dress me in laundry. And still, I wait.",
+          "gap": 0.6
+        }
+      ],
+      "sfx": [
+        {
+          "name": "crickets",
+          "gain": 0.5
+        },
+        {
+          "name": "shield",
+          "line": 0,
+          "at": "end",
+          "shift": 0,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "shot": "greta-kevin",
+      "music": "run",
+      "tail": 0.7,
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "Ooh! A moving floor!",
+          "gap": 0.7
+        },
+        {
+          "who": "greta",
+          "text": "Finally! Faster, little one! Faster!",
+          "gap": 0.35
+        }
+      ],
+      "sfx": [
+        {
+          "name": "vacuum",
+          "gain": 0.6
+        },
+        {
+          "name": "blink",
+          "line": 0,
+          "at": "end",
+          "shift": 0
+        },
+        {
+          "name": "jet",
+          "line": 1,
+          "at": "start",
+          "shift": 0,
+          "gain": 0.5
+        },
+        {
+          "name": "fanfare",
+          "line": 1,
+          "at": "end",
+          "shift": 0,
+          "gain": 0.6
+        }
+      ]
+    },
+    {
+      "shot": "greta-next",
+      "music": "none",
+      "tail": 0.9,
+      "lines": [
+        {
+          "who": "dolores",
+          "text": "I'm calm. I'm calm.",
+          "gap": 0.8,
+          "style": "Whispering, very quiet, tense, holding back, through clenched teeth."
+        },
+        {
+          "who": "dolores",
+          "text": "I'm CALM!",
+          "gap": 0.15,
+          "style": "Suddenly explodes, screaming at the top of her lungs, furious."
+        },
+        {
+          "who": "greta",
+          "text": "That one needs cardio.",
+          "gap": 0.7
+        }
+      ],
+      "sfx": [
+        {
+          "name": "crickets",
+          "gain": 0.6
+        },
+        {
+          "name": "bubble",
+          "shift": 0.2,
+          "gain": 0.7
+        },
+        {
+          "name": "whistle",
+          "line": 1,
+          "at": "start",
+          "shift": 0,
+          "gain": 0.7
+        },
+        {
+          "name": "off",
+          "at": "end",
+          "shift": -0.3,
+          "gain": 0.4
+        }
+      ]
+    }
+  ]
+}
