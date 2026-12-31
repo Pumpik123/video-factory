@@ -164,36 +164,42 @@ const packPart = (points: [number, number][], grow: number) => {
   return g;
 };
 const {d: PD, h: PH, ridge: PR, top: PT, fin: PF} = PACK;
-const PACK_BODY = packPart([[-PD, 0.03], [PD, 0.03], [PD, PH], [-PD, PH]], 0.03);
-const PACK_ROOF = packPart([[-PD, PH], [PD, PH], [PF, PR], [-PF, PR]], 0.03);
-const PACK_FIN = packPart([[-PF, PR], [PF, PR], [PF, PT], [-PF, PT]], 0.028);
+const PACK_BODY = packPart([[-PD, 0.03], [PD, 0.03], [PD, PH - 0.05], [-PD, PH - 0.05]], 0.03);
+const PACK_BASE = packPart([[-PD, 0.03], [PD, 0.03], [PD, 0.215], [-PD, 0.215]], 0.034);
+const PACK_ROOF = packPart([[-PD, PH - 0.05], [PD, PH - 0.05], [PD, PH], [PF, PR], [-PF, PR], [-PD, PH]], 0.036);
+const PACK_FIN = packPart([[-PF, PR], [PF, PR], [PF, PT], [-PF, PT]], 0.03);
 const PACK_HULL = packPart([[-PD, 0.03], [PD, 0.03], [PD, PH], [PF, PR], [PF, PT], [-PF, PT], [-PF, PR], [-PD, PH]], 0.062);
 const PACK_SLOPE = Math.atan2(PR - PH, PD - PF);
 
 /** Пакет молока: цельный картон с двускатной крышей, гребнем и крышечкой. hot: розовеет от жары. */
 const Milk = ({at, size = 1, mood, t, hot = 0}: {at: V3; size?: number; mood: Mini; t: number; hot?: number}) => {
-  const card = `#${new Color('#ffffff').lerp(new Color('#ffc4ad'), hot * 0.75).getHexString()}`;
+  const card = `#${new Color('#ffffff').lerp(new Color('#ffd0bd'), hot * 0.55).getHexString()}`;
   const wave = (c: CanvasRenderingContext2D, w: number, text: boolean) => {
+    if (!text) { c.fillStyle = '#3f7fe6'; c.fillRect(0, 372, w, 148); c.fillStyle = '#9cc6ff'; c.fillRect(0, 351, w, 9); return; } // бок: ровная полоса
     c.fillStyle = '#3f7fe6'; c.beginPath(); c.moveTo(0, 520); c.lineTo(0, 372); c.bezierCurveTo(w * 0.25, 322, w * 0.3, 322, w * 0.5, 362); c.bezierCurveTo(w * 0.7, 402, w * 0.78, 402, w, 372); c.lineTo(w, 520); c.fill();
     c.strokeStyle = '#9cc6ff'; c.lineWidth = 9; c.beginPath(); c.moveTo(0, 356); c.bezierCurveTo(w * 0.25, 306, w * 0.3, 306, w * 0.5, 346); c.bezierCurveTo(w * 0.7, 386, w * 0.78, 386, w, 356); c.stroke();
-    if (text) { c.fillStyle = '#fff'; c.font = '800 92px Rubik'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('MILK', w / 2, 448); }
+    c.fillStyle = '#fff'; c.font = '800 88px Rubik'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('MILK', w * 0.45, 448);
   };
   return (
     <group position={at} scale={size}>
       <mesh geometry={PACK_HULL}><meshBasicMaterial color={INK} side={BackSide} /></mesh>
-      <mesh geometry={PACK_BODY} castShadow receiveShadow><meshStandardMaterial color={card} roughness={0.55} /></mesh>
-      <mesh geometry={PACK_ROOF} castShadow><meshStandardMaterial color="#3f7fe6" roughness={0.55} /></mesh>
-      <mesh geometry={PACK_FIN} castShadow><meshStandardMaterial color="#76a9f5" roughness={0.55} /></mesh>
+      <mesh geometry={PACK_BODY} castShadow receiveShadow><meshStandardMaterial color={card} emissive={card} emissiveIntensity={0.28} roughness={0.55} /></mesh>
+      <mesh geometry={PACK_BASE}><meshBasicMaterial color="#3f7fe6" toneMapped={false} /></mesh>
+      <mesh geometry={PACK_ROOF} castShadow><meshStandardMaterial color="#2f74ea" emissive="#2f74ea" emissiveIntensity={0.2} roughness={0.55} /></mesh>
+      <mesh geometry={PACK_FIN} castShadow><meshStandardMaterial color="#5f9bf7" emissive="#5f9bf7" emissiveIntensity={0.2} roughness={0.55} /></mesh>
       {/* крышечка на переднем скате */}
-      <group position={[0, (PH + PR) / 2 + 0.02, (PD + PF) / 2 + 0.03]} rotation={[Math.PI / 2 - PACK_SLOPE + 0.12, 0, 0]}>
-        <mesh position={[0, 0.005, 0]}><cylinderGeometry args={[0.127, 0.127, 0.02, 32]} /><meshBasicMaterial color={INK} /></mesh>
-        <mesh position={[0, 0.06, 0]}><cylinderGeometry args={[0.122, 0.127, 0.13, 32]} /><meshBasicMaterial color={INK} side={BackSide} /></mesh>
-        <mesh position={[0, 0.045, 0]} castShadow><cylinderGeometry args={[0.095, 0.1, 0.1, 24]} /><meshStandardMaterial color="#ff5d73" roughness={0.5} /></mesh>
+      <group position={[0, (PH + PR) / 2 + 0.036 * Math.cos(PACK_SLOPE), (PD + PF) / 2 + 0.036 * Math.sin(PACK_SLOPE)]} rotation={[PACK_SLOPE, 0, 0]}>
+        <mesh position={[0, 0.006, 0]}><cylinderGeometry args={[0.15, 0.15, 0.012, 32]} /><meshBasicMaterial color={INK} /></mesh>
+        <mesh position={[0, 0.02, 0]}><cylinderGeometry args={[0.124, 0.124, 0.03, 32]} /><meshStandardMaterial color="#ffffff" emissive="#ffffff" emissiveIntensity={0.25} /></mesh>
+        <mesh position={[0, 0.075, 0]}><cylinderGeometry args={[0.123, 0.123, 0.13, 32]} /><meshBasicMaterial color={INK} side={BackSide} /></mesh>
+        <mesh position={[0, 0.075, 0]} castShadow><cylinderGeometry args={[0.094, 0.1, 0.09, 32]} /><meshStandardMaterial color="#ff4d6d" emissive="#ff4d6d" emissiveIntensity={0.2} roughness={0.5} /></mesh>
+        <mesh position={[0, 0.1215, 0]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[0.055, 0.068, 32]} /><meshBasicMaterial color="#ffa3b4" toneMapped={false} /></mesh>
       </group>
       {/* рисунок на картоне: волна и надпись спереди, волна по бокам */}
-      <Decal w={0.66} h={0.84} px={[409, 520]} at={[0, 0.44, PD + 0.034]} draw={(c) => wave(c, 409, true)} />
-      {[-1, 1].map((k) => <Decal key={k} w={0.44} h={0.84} px={[272, 520]} at={[k * (PACK.w / 2 + 0.034), 0.44, 0]} turn={[0, k * Math.PI / 2, 0]} draw={(c) => wave(c, 272, false)} />)}
-      <MiniFace at={[0, 0.55, PD + 0.045]} size={0.54} mood={mood} t={t} sweat={hot > 0.3} seed="milk" />
+      <Decal w={0.66} h={0.84} px={[409, 520]} at={[0, 0.44, PD + 0.04]} draw={(c) => wave(c, 409, true)} />
+      {[-1, 1].map((k) => <Decal key={k} w={0.44} h={0.84} px={[272, 520]} at={[k * (PACK.w / 2 + 0.04), 0.44, 0]} turn={[0, k * Math.PI / 2, 0]} draw={(c) => wave(c, 272, false)} />)}
+      {[-1, 1].map((k) => <mesh key={k} position={[k * 0.2, 0.475, PD + 0.056]} scale={[1.35, 1, 1]}><circleGeometry args={[0.036, 24]} /><meshBasicMaterial color="#ff8f9f" transparent opacity={0.75} toneMapped={false} /></mesh>)}
+      <MiniFace at={[0, 0.55, PD + 0.05]} size={0.58} mood={mood} t={t} sweat={hot > 0.3} seed="milk" />
     </group>
   );
 };
@@ -470,19 +476,19 @@ const milkdoor = ({scene, t, fps, end}: Context): Staged => {
     ),
     over: <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(#ff8a3d44, transparent 60%)'}} />,
   };
-  const lift = happy ? 2.05 : 1.95 + Math.abs(Math.sin(t * 6)) * 0.1; // пакет и рука ходят вместе
+  const lift = happy ? 1.93 : 1.83 + Math.abs(Math.sin(t * 6)) * 0.1; // пакет и рука ходят вместе
   const chill = happy ? pop(t, BACK + 0.1) : 0;
   return {
     ...SUNNY, fill: ['#ffb48f', 1.1, [-5, 3, 5]],
-    camera: happy ? [-0.4 + T * 0.3, 2.9, 8.8 - T * 0.4] : [mix(1.4, 0.3, go(t, 0, CUT)), 3, mix(9.6, 8.2, go(t, 0, CUT))], look: [happy ? 0.4 : 0.2, 2.75, 0.4], roll: happy ? 0.04 : -0.03,
+    camera: happy ? [-0.4 + T * 0.3, 2.9, 8.8 - T * 0.4] : [mix(1.4, 0.3, go(t, 0, CUT)), 3, mix(9.6, 8.2, go(t, 0, CUT))], look: [happy ? 0.55 : 0.32, 2.75, 0.4], roll: happy ? 0.04 : -0.03,
     node: (
       <>
         <Galley day={1} hour={8.2} />
         <group rotation={[0.03, happy ? 0.12 : -0.1, happy ? 0 : wag * 0.015]}>
           <Fridge face={face} left={happy ? REST.left : {to: [-1.75, 3.2, 1.1], bend: [-0.5, -0.4, 0], hand: 'point', turn: wag * 0.45}}
-            right={{to: [1.46, lift + 0.26, 1.8], bend: [0.6, -0.35, 0], hand: 'fist'}} />
-          <Wrap at={[1.3, lift + 0.12, 2.09]} />
-          <Milk at={[0.9, lift, 1.75]} size={1.05} t={t} mood={happy ? 'love' : 'shock'} hot={happy ? 0 : heat} />
+            right={{to: [1.51, lift + 0.26, 1.8], bend: [0.6, -0.35, 0], hand: 'fist'}} />
+          <Wrap at={[1.35, lift + 0.12, 2.11]} />
+          <Milk at={[0.95, lift, 1.75]} size={1.1} t={t} mood={happy ? 'love' : 'shock'} hot={happy ? 0 : heat} />
         </group>
         {happy && Array.from({length: 12}, (_, i) => { const life = (T * 0.8 + random(`sn${i}`)) % 1; return <Flake key={i} at={[0.95 + (random(`sx${i}`) - 0.5) * 1.8, 3.9 - life * 2, 2.3]} turn={life * 4} size={0.075 * chill * Math.sin(life * Math.PI)} />; })}
       </>
