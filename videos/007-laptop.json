@@ -1,0 +1,413 @@
+{
+ "title": "Meet Walter the Old Laptop",
+ "format": "vertical",
+ "fps": 30,
+ "theme": "home",
+ "voice": {
+  "engine": "qwen",
+  "language": "English"
+ },
+ "music": 0.45,
+ "scenes": [
+  {
+   "shot": "walter-hello",
+   "music": "sad",
+   "tail": 0.7,
+   "lines": [
+    {
+     "who": "walter",
+     "text": "Name's Walter. I was fast once.",
+     "gap": 1.15
+    }
+   ],
+   "sfx": [
+    {
+     "name": "creak",
+     "shift": 0.1
+    },
+    {
+     "name": "thump",
+     "shift": 0.9,
+     "gain": 0.6
+    },
+    {
+     "name": "off",
+     "line": 0,
+     "at": "end",
+     "shift": 0.05,
+     "gain": 0.4
+    }
+   ]
+  },
+  {
+   "shot": "walter-fan",
+   "music": "run",
+   "tail": 0.75,
+   "lines": [
+    {
+     "who": "walter",
+     "text": "That is not an airplane, kid. That is my fan.",
+     "gap": 0.45
+    },
+    {
+     "who": "walter",
+     "text": "You opened one more tab.",
+     "gap": 0.45
+    }
+   ],
+   "sfx": [
+    {
+     "name": "jet"
+    },
+    {
+     "name": "jet",
+     "line": 1,
+     "at": "start",
+     "shift": -0.2,
+     "gain": 1.1
+    },
+    {
+     "name": "click",
+     "line": 1,
+     "at": "end",
+     "shift": -0.3
+    },
+    {
+     "name": "whoosh",
+     "line": 1,
+     "at": "end",
+     "shift": 0.1
+    }
+   ]
+  },
+  {
+   "shot": "walter-tabs",
+   "music": "sneaky",
+   "tail": 0.6,
+   "lines": [
+    {
+     "who": "walter",
+     "text": "Forty-seven tabs. One of them is playing music.",
+     "gap": 0.4
+    },
+    {
+     "who": "walter",
+     "text": "Nobody knows which one.",
+     "gap": 0.5
+    }
+   ],
+   "sfx": [
+    {
+     "name": "swipe",
+     "shift": 0.1
+    },
+    {
+     "name": "swipe",
+     "shift": 0.26
+    },
+    {
+     "name": "swipe",
+     "shift": 0.42000000000000004
+    },
+    {
+     "name": "swipe",
+     "shift": 0.58
+    },
+    {
+     "name": "swipe",
+     "shift": 0.74
+    },
+    {
+     "name": "fanfare",
+     "line": 0,
+     "at": "start",
+     "shift": 1.5,
+     "gain": 0.6
+    },
+    {
+     "name": "wrong",
+     "line": 1,
+     "at": "end",
+     "shift": -0.2,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "shot": "walter-crumbs",
+   "music": "sneaky",
+   "tail": 0.75,
+   "lines": [
+    {
+     "who": "walter",
+     "text": "You eat over me. There is a sandwich under my G key.",
+     "gap": 0.55
+    }
+   ],
+   "sfx": [
+    {
+     "name": "crumble"
+    },
+    {
+     "name": "crumble",
+     "line": 0,
+     "at": "start",
+     "shift": 0.6,
+     "gain": 0.8
+    },
+    {
+     "name": "pop",
+     "line": 0,
+     "at": "start",
+     "shift": 2.0
+    },
+    {
+     "name": "land",
+     "line": 0,
+     "at": "end",
+     "gain": 0.6
+    }
+   ]
+  },
+  {
+   "shot": "walter-update",
+   "music": "sneaky",
+   "tail": 0.65,
+   "lines": [
+    {
+     "who": "walter",
+     "text": "Update now? Remind me tomorrow.",
+     "gap": 0.45
+    },
+    {
+     "who": "walter",
+     "text": "You have said that for three hundred days.",
+     "gap": 0.55
+    }
+   ],
+   "sfx": [
+    {
+     "name": "blink",
+     "shift": 0.1
+    },
+    {
+     "name": "click",
+     "line": 0,
+     "at": "start",
+     "shift": 1.3
+    },
+    {
+     "name": "swipe",
+     "line": 1,
+     "at": "start",
+     "shift": 0.1
+    },
+    {
+     "name": "swipe",
+     "line": 1,
+     "at": "start",
+     "shift": 0.5
+    },
+    {
+     "name": "swipe",
+     "line": 1,
+     "at": "start",
+     "shift": 0.9
+    },
+    {
+     "name": "swipe",
+     "line": 1,
+     "at": "start",
+     "shift": 1.3
+    },
+    {
+     "name": "land",
+     "line": 1,
+     "at": "end",
+     "shift": -0.4
+    }
+   ]
+  },
+  {
+   "shot": "walter-blanket",
+   "music": "sad",
+   "tail": 0.6,
+   "lines": [
+    {
+     "who": "walter",
+     "text": "You put me on a blanket, and I can't breathe.",
+     "gap": 0.45
+    },
+    {
+     "who": "walter",
+     "text": "And then you call me slow.",
+     "gap": 0.45
+    }
+   ],
+   "sfx": [
+    {
+     "name": "land",
+     "shift": 0.05,
+     "gain": 0.6
+    },
+    {
+     "name": "fire",
+     "line": 0,
+     "at": "start",
+     "shift": 0.4,
+     "gain": 0.5
+    },
+    {
+     "name": "heart",
+     "line": 0,
+     "at": "end",
+     "shift": -0.2
+    },
+    {
+     "name": "blink",
+     "line": 1,
+     "at": "start",
+     "shift": 0.6,
+     "gain": 0.7
+    }
+   ]
+  },
+  {
+   "shot": "walter-photos",
+   "music": "happy",
+   "tail": 0.7,
+   "lines": [
+    {
+     "who": "walter",
+     "text": "But I kept your photos. Every one of them.",
+     "gap": 0.45
+    },
+    {
+     "who": "walter",
+     "text": "Even the haircut.",
+     "gap": 0.7
+    }
+   ],
+   "sfx": [
+    {
+     "name": "swipe",
+     "line": 0,
+     "at": "start",
+     "shift": 0.4
+    },
+    {
+     "name": "swipe",
+     "line": 0,
+     "at": "start",
+     "shift": 0.9
+    },
+    {
+     "name": "swipe",
+     "line": 0,
+     "at": "start",
+     "shift": 1.4
+    },
+    {
+     "name": "pop",
+     "line": 1,
+     "at": "start"
+    },
+    {
+     "name": "shield",
+     "line": 0,
+     "at": "end",
+     "shift": 0.05,
+     "gain": 0.6
+    },
+    {
+     "name": "sting",
+     "line": 1,
+     "at": "end",
+     "gain": 0.35
+    }
+   ]
+  },
+  {
+   "shot": "walter-people",
+   "music": "sneaky",
+   "tail": 0.7,
+   "lines": [
+    {
+     "who": "walter",
+     "text": "People. They always want a new one.",
+     "gap": 0.5
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "line": 0,
+     "at": "start",
+     "shift": 1.2
+    },
+    {
+     "name": "power",
+     "line": 0,
+     "at": "start",
+     "shift": 1.5,
+     "gain": 0.6
+    },
+    {
+     "name": "wrong",
+     "line": 0,
+     "at": "end",
+     "shift": 0.1,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "shot": "walter-night",
+   "music": "none",
+   "tail": 0.7,
+   "lines": [
+    {
+     "who": "walter",
+     "text": "Finally. Some peace and quiet.",
+     "gap": 0.8
+    },
+    {
+     "who": "bella",
+     "text": "Rise and suffer!",
+     "gap": 1.5
+    }
+   ],
+   "sfx": [
+    {
+     "name": "crickets"
+    },
+    {
+     "name": "crickets",
+     "line": 0,
+     "at": "end",
+     "shift": -0.3
+    },
+    {
+     "name": "alarm",
+     "line": 1,
+     "at": "start",
+     "shift": -0.1,
+     "gain": 1.1
+    },
+    {
+     "name": "alarm",
+     "line": 1,
+     "at": "end",
+     "shift": -0.35,
+     "gain": 0.9
+    },
+    {
+     "name": "thump",
+     "line": 1,
+     "at": "start",
+     "shift": -0.05
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,397 @@
+{
+ "title": "Meet Tony the Toaster",
+ "format": "vertical",
+ "fps": 30,
+ "theme": "home",
+ "voice": {
+  "engine": "qwen",
+  "language": "English"
+ },
+ "music": 0.45,
+ "scenes": [
+  {
+   "shot": "tony-hello",
+   "music": "happy",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "tony",
+     "text": "I'm Tony. I make bread better. You're welcome.",
+     "gap": 0.55
+    }
+   ],
+   "sfx": [
+    {
+     "name": "land",
+     "shift": 0.18
+    },
+    {
+     "name": "pop",
+     "line": 0,
+     "at": "start",
+     "shift": 0.75
+    },
+    {
+     "name": "whoosh",
+     "line": 0,
+     "at": "start",
+     "shift": 0.75,
+     "gain": 0.5
+    },
+    {
+     "name": "ding",
+     "line": 0,
+     "at": "end",
+     "shift": -0.5,
+     "gain": 0.6
+    }
+   ]
+  },
+  {
+   "shot": "tony-dial",
+   "music": "sneaky",
+   "tail": 0.6,
+   "lines": [
+    {
+     "who": "tony",
+     "text": "You turn my dial to six.",
+     "gap": 0.5
+    },
+    {
+     "who": "tony",
+     "text": "Then you yell, “It's burnt!”",
+     "gap": 0.4
+    },
+    {
+     "who": "tony",
+     "text": "Yeah. You said six.",
+     "gap": 0.65
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "gain": 0.5
+    },
+    {
+     "name": "click",
+     "shift": 0.3
+    },
+    {
+     "name": "click",
+     "shift": 0.5700000000000001
+    },
+    {
+     "name": "click",
+     "shift": 0.8400000000000001
+    },
+    {
+     "name": "click",
+     "shift": 1.11
+    },
+    {
+     "name": "click",
+     "shift": 1.3800000000000001
+    },
+    {
+     "name": "toast",
+     "line": 1,
+     "at": "start",
+     "shift": -0.14
+    },
+    {
+     "name": "wrong",
+     "line": 1,
+     "at": "end",
+     "shift": -0.1,
+     "gain": 0.7
+    },
+    {
+     "name": "land",
+     "line": 2,
+     "at": "start",
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "shot": "tony-stare",
+   "music": "sneaky",
+   "tail": 0.45,
+   "lines": [
+    {
+     "who": "tony",
+     "text": "You stand there. You stare at me.",
+     "gap": 0.45
+    },
+    {
+     "who": "tony",
+     "text": "Pal, I don't toast faster when you watch.",
+     "gap": 0.35
+    }
+   ],
+   "sfx": [
+    {
+     "name": "tick"
+    },
+    {
+     "name": "tick",
+     "shift": 0.5
+    },
+    {
+     "name": "tick",
+     "shift": 1.0
+    },
+    {
+     "name": "tick",
+     "shift": 1.5
+    },
+    {
+     "name": "tick",
+     "shift": 2.0
+    },
+    {
+     "name": "tick",
+     "shift": 2.5
+    },
+    {
+     "name": "sting",
+     "line": 1,
+     "at": "start",
+     "shift": -0.2,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "shot": "tony-fork",
+   "music": "run",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "tony",
+     "text": "Hey! Get that fork away from me!",
+     "gap": 0.35
+    },
+    {
+     "who": "tony",
+     "text": "I'm plugged in!",
+     "gap": 0.35
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh"
+    },
+    {
+     "name": "swipe",
+     "shift": 0.4
+    },
+    {
+     "name": "swipe",
+     "shift": 1.05
+    },
+    {
+     "name": "swipe",
+     "shift": 1.65
+    },
+    {
+     "name": "zap",
+     "line": 1,
+     "at": "start",
+     "gain": 0.7
+    },
+    {
+     "name": "jump",
+     "line": 0,
+     "at": "start",
+     "gain": 0.6
+    }
+   ]
+  },
+  {
+   "shot": "tony-crumbs",
+   "music": "sad",
+   "tail": 0.55,
+   "lines": [
+    {
+     "who": "tony",
+     "text": "When did you last empty my crumb tray?",
+     "gap": 0.35
+    },
+    {
+     "who": "tony",
+     "text": "Never.",
+     "gap": 0.45
+    },
+    {
+     "who": "tony",
+     "text": "There's a whole loaf down there.",
+     "gap": 0.45
+    }
+   ],
+   "sfx": [
+    {
+     "name": "scratch",
+     "line": 0,
+     "at": "end",
+     "shift": -0.35,
+     "gain": 0.6
+    },
+    {
+     "name": "crumble",
+     "line": 1,
+     "at": "start",
+     "shift": -0.2
+    },
+    {
+     "name": "crumble",
+     "line": 2,
+     "at": "start",
+     "shift": 0.2
+    },
+    {
+     "name": "pop",
+     "line": 2,
+     "at": "start",
+     "shift": 0.75
+    },
+    {
+     "name": "thump",
+     "line": 2,
+     "at": "end",
+     "shift": -0.2,
+     "gain": 0.6
+    }
+   ]
+  },
+  {
+   "shot": "tony-people",
+   "music": "sneaky",
+   "tail": 0.6,
+   "lines": [
+    {
+     "who": "tony",
+     "text": "People. You can't cook, so you blame the toaster.",
+     "gap": 0.45
+    }
+   ],
+   "sfx": [
+    {
+     "name": "fire"
+    },
+    {
+     "name": "fire",
+     "line": 0,
+     "at": "start",
+     "shift": 1.4,
+     "gain": 0.8
+    },
+    {
+     "name": "whoosh",
+     "line": 0,
+     "at": "start",
+     "shift": 1.4
+    },
+    {
+     "name": "wrong",
+     "line": 0,
+     "at": "end",
+     "gain": 0.6
+    }
+   ]
+  },
+  {
+   "shot": "tony-morning",
+   "music": "happy",
+   "tail": 0.75,
+   "lines": [
+    {
+     "who": "tony",
+     "text": "But every morning, who do you run to?",
+     "gap": 0.35
+    },
+    {
+     "who": "tony",
+     "text": "Me.",
+     "gap": 0.6
+    }
+   ],
+   "sfx": [
+    {
+     "name": "ding",
+     "shift": 0.05,
+     "gain": 0.4
+    },
+    {
+     "name": "click",
+     "line": 0,
+     "at": "end",
+     "shift": -0.4
+    },
+    {
+     "name": "toast",
+     "line": 1,
+     "at": "start",
+     "shift": -0.12
+    },
+    {
+     "name": "power",
+     "line": 1,
+     "at": "end",
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "shot": "tony-said",
+   "music": "none",
+   "tail": 1.1,
+   "lines": [
+    {
+     "who": "tony",
+     "text": "I said what I said.",
+     "gap": 0.35
+    },
+    {
+     "who": "frida",
+     "text": "I saw that.",
+     "gap": 1.1
+    }
+   ],
+   "sfx": [
+    {
+     "name": "sting",
+     "line": 0,
+     "at": "end",
+     "shift": 0.1,
+     "gain": 0.6
+    },
+    {
+     "name": "hum",
+     "line": 0,
+     "at": "end",
+     "shift": 0.1
+    },
+    {
+     "name": "tense",
+     "line": 0,
+     "at": "end",
+     "shift": 0.3
+    },
+    {
+     "name": "blink",
+     "line": 1,
+     "at": "start",
+     "shift": -0.55
+    },
+    {
+     "name": "off",
+     "at": "end",
+     "shift": -0.45,
+     "gain": 0.6
+    }
+   ]
+  }
+ ]
+}

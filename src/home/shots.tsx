@@ -5,6 +5,12 @@ import {Box, Decal, Phone, Toaster, Tube, type Arm} from './Hero';
 import {PhoneHand} from './OwnerHand';
 import {Battery, Bedroom, Bolts, Kitchen} from './rooms';
 import {drawFace} from './faces';
+import {BELLA} from './bella';
+import {MIKE} from './mike';
+import {ROWAN} from './rowan';
+import {TONY} from './tony';
+import {WALTER} from './walter';
+import {WANDA} from './wanda';
 import {clamp, faceAt, go, keys, mix, mix3, pop, ring, type V3} from './motion';
 
 export type Staged = {
@@ -12,10 +18,10 @@ export type Staged = {
   ambient: [string, number]; sun: [string, number, V3]; fill?: [string, number, V3];
   node: ReactNode; over?: ReactNode;
 };
-type Context = {scene: HomeScene; t: number; fps: number; end: number};
+export type Context = {scene: HomeScene; t: number; fps: number; end: number};
 
-const NIGHT = {sky: '#171a4d', ambient: ['#8d8cff', 0.95] as [string, number], sun: ['#a9b8ff', 1.7, [4, 8, 3]] as [string, number, V3]};
-const DAY = {sky: '#ffcf9e', ambient: ['#fff0e0', 1.5] as [string, number], sun: ['#fff0cf', 2.6, [5, 9, 6]] as [string, number, V3]};
+export const NIGHT = {sky: '#171a4d', ambient: ['#8d8cff', 0.95] as [string, number], sun: ['#a9b8ff', 1.7, [4, 8, 3]] as [string, number, V3]};
+export const DAY = {sky: '#ffcf9e', ambient: ['#fff0e0', 1.5] as [string, number], sun: ['#fff0cf', 2.6, [5, 9, 6]] as [string, number, V3]};
 const APPS = ['#ffd23f', '#7a5cff', '#39c98a'];
 
 /** Грустная иконка приложения с маленьким лицом. */
@@ -35,7 +41,7 @@ const AppIcon = ({at, color, turn, size = 1, sob}: {at: V3; color: string; turn:
   </group>
 );
 
-const Sign = ({at, text, color, size, turn = 0, w = 1.6}: {at: V3; text: string; color: string; size: number; turn?: number; w?: number}) => (
+export const Sign = ({at, text, color, size, turn = 0, w = 1.6}: {at: V3; text: string; color: string; size: number; turn?: number; w?: number}) => (
   <group position={at} rotation={[0, 0, turn]} scale={size}>
     <Box size={[w, 0.8, 0.14]} radius={0.06} color={color} outline={0.04} />
     <Decal w={w} h={0.8} px={[Math.round(w * 200), 160]} at={[0, 0, 0.08]} draw={(c) => {
@@ -358,4 +364,4 @@ const dark = ({scene, t, fps, end}: Context): Staged => {
   };
 };
 
-export const SHOTS: Record<Shot, (c: Context) => Staged> = {dying, flashback, charge, sprint, lecture, toaster, pillow, dark};
+export const SHOTS: Record<Shot, (c: Context) => Staged> = {dying, flashback, charge, sprint, lecture, toaster, pillow, dark, ...TONY, ...MIKE, ...ROWAN, ...WALTER, ...BELLA, ...WANDA} as Record<Shot, (c: Context) => Staged>;

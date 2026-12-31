@@ -47,11 +47,13 @@
 
 | Поле сцены | Значения |
 |---|---|
-| `shot` | готовая постановка из `src/home/shots.tsx`: `dying`, `flashback`, `charge`, `sprint`, `lecture`, `toaster`, `pillow`, `dark` |
+| `shot` | готовая постановка из `src/home/shots.tsx`: `dying`, `flashback`, `charge`, `sprint`, `lecture`, `toaster`, `pillow`, `dark`; у роликов-знакомств сцены названы по герою, например `tony-dial` (`src/home/<герой>.tsx`) |
 | `lines` | реплики: `who` (герой), `text` (субтитр), `say` (как произнести), `style` (как сыграть), `gap` (пауза до), `gain` (громкость), `cut` (оборвать последнее слово через столько секунд) |
 | `music` | `sad`, `sneaky`, `run`, `happy`, `none` |
 | `sfx` | звуки: `name`, `line`, `at` (`start`/`end`), `shift`, `gain`; список в `scripts/sound.py` |
 | `tail` | пауза в конце сцены, секунды |
+
+Ролики-знакомства идут цепочкой, каждый заканчивается намёком на следующего героя: `003-toaster` → Фрида → `005-microwave` → `006-router` → `007-laptop` → `008-alarm` → `009-washer`.
 
 Отобранные дубли реплик лежат в `voices/takes/`. Если текст, стиль или голос изменились, сервер запишет реплику заново.
 

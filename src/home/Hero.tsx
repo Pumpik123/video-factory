@@ -4,8 +4,8 @@ import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeomet
 import {drawFace, LOOKS, type FaceState} from './faces';
 import type {V3} from './motion';
 
-const INK = '#1a1833';
-const LINE = 0.035; // толщина контура
+export const INK = '#1a1833';
+export const LINE = 0.035; // толщина контура
 
 export const Box = ({size, radius = 0.1, color, at = [0, 0, 0], turn = [0, 0, 0], outline = 0, rough = 0.6, glow, children}: {
   size: V3; radius?: number; color: string; at?: V3; turn?: V3; outline?: number; rough?: number; glow?: number; children?: ReactNode;
@@ -24,12 +24,12 @@ export const Box = ({size, radius = 0.1, color, at = [0, 0, 0], turn = [0, 0, 0]
 };
 
 /** Гибкая трубка: рука, нога или провод. */
-export const Tube = ({points, radius, color, outline = LINE, glow = 0, round = false, sharp = false}: {points: V3[]; radius: number; color: string; outline?: number; glow?: number; round?: boolean; sharp?: boolean}) => {
+export const Tube = ({points, radius, color, outline = LINE, glow = 0, round = false, sharp = false, steps = 20}: {points: V3[]; radius: number; color: string; outline?: number; glow?: number; round?: boolean; sharp?: boolean; steps?: number}) => {
   const curve = new CatmullRomCurve3(points.map((p) => new Vector3(...p)), false, 'catmullrom', sharp ? 0 : 0.5);
   return (
     <>
-      <mesh geometry={new TubeGeometry(curve, 20, radius, 8)} castShadow><meshStandardMaterial color={color} roughness={0.6} emissive={color} emissiveIntensity={glow} /></mesh>
-      {outline > 0 && <mesh geometry={new TubeGeometry(curve, 20, radius + outline, 8)}><meshBasicMaterial color={INK} side={BackSide} /></mesh>}
+      <mesh geometry={new TubeGeometry(curve, steps, radius, 8)} castShadow><meshStandardMaterial color={color} roughness={0.6} emissive={color} emissiveIntensity={glow} /></mesh>
+      {outline > 0 && <mesh geometry={new TubeGeometry(curve, steps, radius + outline, 8)}><meshBasicMaterial color={INK} side={BackSide} /></mesh>}
       {round && [points[0], points[points.length - 1]].map((p, i) => (
         <group key={i} position={p}>
           <mesh><sphereGeometry args={[radius, 16, 12]} /><meshStandardMaterial color={color} roughness={0.6} /></mesh>
@@ -40,18 +40,18 @@ export const Tube = ({points, radius, color, outline = LINE, glow = 0, round = f
   );
 };
 
-const Blob = ({at, scale, color, turn = [0, 0, 0]}: {at: V3; scale: V3; color: string; turn?: V3}) => (
+export const Blob = ({at, scale, color, turn = [0, 0, 0]}: {at: V3; scale: V3; color: string; turn?: V3}) => (
   <group position={at} rotation={turn}>
     <mesh scale={scale} castShadow><sphereGeometry args={[1, 18, 14]} /><meshStandardMaterial color={color} roughness={0.7} /></mesh>
     <mesh scale={[scale[0] + LINE, scale[1] + LINE, scale[2] + LINE]}><sphereGeometry args={[1, 18, 14]} /><meshBasicMaterial color={INK} side={BackSide} /></mesh>
   </group>
 );
 
-export type Hand = 'open' | 'fist' | 'point';
+export type Hand = 'open' | 'fist' | 'point' | 'grip'; // grip: пальцы спереди обхватывают предмет
 /** Рука: плечо, кисть, прогиб локтя, поворот и жест кисти. */
 export type Arm = {to: V3; bend?: V3; hand?: Hand; turn?: number};
 
-const Limb = ({from, arm, side, sleeve}: {from: V3; arm: Arm; side: -1 | 1; sleeve: string}) => {
+export const Limb = ({from, arm, side, sleeve}: {from: V3; arm: Arm; side: -1 | 1; sleeve: string}) => {
   const {to, bend = [side * 0.25, -0.1, 0.1], hand = 'open', turn = 0} = arm;
   const middle: V3 = [(from[0] + to[0]) / 2 + bend[0], (from[1] + to[1]) / 2 + bend[1], (from[2] + to[2]) / 2 + bend[2]];
   const fingers: [number, number][] = hand === 'open' ? [[-0.42, 0.2], [0, 0.24], [0.42, 0.2]] : hand === 'point' ? [[0, 0.3]] : [];
@@ -61,13 +61,14 @@ const Limb = ({from, arm, side, sleeve}: {from: V3; arm: Arm; side: -1 | 1; slee
       <group position={to} rotation={[0, 0, turn]}>
         <Blob at={[0, 0, 0]} scale={[0.15, 0.16, 0.12]} color="#fff" />
         {fingers.map(([a, l]) => <Blob key={a} at={[Math.sin(a) * l, Math.cos(a) * l, 0]} scale={[0.055, 0.12, 0.055]} turn={[0, 0, -a]} color="#fff" />)}
+        {hand === 'grip' && [0.08, 0, -0.08].map((y) => <Blob key={y} at={[side * 0.02, y, 0.1]} scale={[0.13, 0.05, 0.07]} color="#fff" />)}
         <Blob at={[-side * 0.15, 0.05, 0.05]} scale={[0.05, 0.1, 0.05]} turn={[0, 0, side * 0.9]} color="#fff" />
       </group>
     </>
   );
 };
 
-const Leg = ({from, to, bend = [0, 0, 0.12], shoe, turn = 0}: {from: V3; to: V3; bend?: V3; shoe: string; turn?: number}) => (
+export const Leg = ({from, to, bend = [0, 0, 0.12], shoe, turn = 0}: {from: V3; to: V3; bend?: V3; shoe: string; turn?: number}) => (
   <>
     <Tube points={[from, [(from[0] + to[0]) / 2 + bend[0], (from[1] + to[1]) / 2 + bend[1], (from[2] + to[2]) / 2 + bend[2]], to]} radius={0.06} color="#2c2850" />
     <Blob at={[to[0], to[1], to[2] + 0.07]} scale={[0.15, 0.11, 0.22]} turn={[turn, 0, 0]} color={shoe} />
@@ -166,13 +167,13 @@ export const Phone = ({face, screen, limbs = {}, glow = 1}: {face: FaceState; sc
 };
 
 /** Тони. toast: насколько поднялся хлеб, 0 спрятан. */
-export const Toaster = ({face, limbs = {}, toast = 0}: {face: FaceState; limbs?: Limbs; toast?: number}) => (
+export const Toaster = ({face, limbs = {}, toast = 0, crust = '#d9984f', crumb = '#ffe2a8', children}: {face: FaceState; limbs?: Limbs; toast?: number; crust?: string; crumb?: string; children?: ReactNode}) => (
   <group>
     <group position={[0, 1, 0]}>
       {[-0.28, 0.28].map((z, i) => (
         <group key={z} position={[i * 0.06, 0.32 + toast * (1 + i * 0.12), z]} rotation={[0, 0, toast * (i ? 0.1 : -0.07)]}>
-          <Box size={[1.5, 1.2, 0.2]} radius={0.09} color="#d9984f" outline={LINE} />
-          <Box size={[1.24, 0.96, 0.22]} radius={0.09} color="#ffe2a8" />
+          <Box size={[1.5, 1.2, 0.2]} radius={0.09} color={crust} outline={LINE} />
+          <Box size={[1.24, 0.96, 0.22]} radius={0.09} color={crumb} />
         </group>
       ))}
       <Box size={[2.6, 1.8, 1.3]} radius={0.34} color={LOOKS.tony.skin} outline={LINE} rough={0.3} />
@@ -181,6 +182,7 @@ export const Toaster = ({face, limbs = {}, toast = 0}: {face: FaceState; limbs?:
       <Box size={[0.12, 0.9, 0.16]} radius={0.05} color="#2c2850" at={[1.32, 0.05, 0.2]} />
       <Box size={[0.36, 0.16, 0.34]} radius={0.07} color="#ffd23f" at={[1.46, 0.35 - (toast > 0 ? 0 : 0.5), 0.2]} outline={LINE} />
       <Decal w={2.1} h={1.75} px={[768, 640]} at={[0, 0, 0.662]} draw={(c) => { c.translate(384, 265); c.scale(1.42, 1.42); drawFace(c, 'tony', face); }} />
+      {children}
     </group>
     {limbs.left && <Limb from={[-1.3, 0.85, 0.2]} arm={limbs.left} side={-1} sleeve="#2c2850" />}
     {limbs.right && <Limb from={[1.3, 0.85, 0.2]} arm={limbs.right} side={1} sleeve="#2c2850" />}

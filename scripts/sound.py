@@ -90,6 +90,21 @@ EFFECTS = {
     "crickets": lambda: layer(*[(b * .75 + i * .05, beep(4300, .03) * .5) for b in range(5) for i in range(3)]) * .16,
     "blink": lambda: layer((0, note(84, .15)), (.09, note(79, .15))) * .4,
     "off": lambda: sweep(700, 90, .35) * fall(.35, 7) * .5,
+    "ding": lambda: layer((0, note(88, 1.3, "bell")), (0, note(95, 1.3, "bell") * .4)) * .55,
+    "click": lambda: layer((0, noise(.02, 1800, 6000) * fall(.02, 200)), (.015, sweep(420, 260, .03) * fall(.03, 90))) * .55,
+    "fire": lambda: (noise(2.4, 200, 1400) * .22 + noise(2.4, 2000, 7000) * (rng.random(int(2.4 * RATE) // 300 + 1).repeat(300)[:int(2.4 * RATE)] > .93) * .5) * bump(2.4) ** .3 * .6,
+    "crumble": lambda: noise(1.5, 1200, 6000) * (rng.random(int(1.5 * RATE) // 500 + 1).repeat(500)[:int(1.5 * RATE)] > .55) * bump(1.5) ** .5 * .32,
+    "hum": lambda: (sweep(58, 58, 2.2) * .5 + sweep(116, 116, 2.2) * .35 + noise(2.2, 90, 300) * .2) * bump(2.2) ** .4 * .6,
+    "tense": lambda: layer(*[(i * .5, note(33 + i % 2, .55, "bass")) for i in range(5)]) * .7,
+    "alarm": lambda: (sweep(2350, 2350, 1.1) * .4 + sweep(3120, 3120, 1.1) * .3) * (.55 + .45 * np.sign(np.sin(2 * np.pi * 24 * clock(1.1)))) * bump(1.1) ** .3 * .45,
+    "splat": lambda: layer((0, noise(.28, 250, 1800) * fall(.28, 14)), (.02, sweep(300, 70, .2) * fall(.2, 14) * .8), (.16, noise(.1, 600, 2500) * fall(.1, 40) * .5)),
+    "bubbles": lambda: layer(*[(i * .11, sweep(380 + (i * 137) % 420, 760 + (i * 211) % 500, .08) * bump(.08)) for i in range(12)]) * .28,
+    "jet": lambda: (noise(3.2, 250, 1800) * .5 + sweep(140, 420, 3.2) * .2) * np.minimum(1, clock(3.2) / 1.2) * np.minimum(1, (3.2 - clock(3.2)) * 3) * .6,
+    "creak": lambda: np.sign(sweep(95, 210, .6)) * noise(.6, 500, 2200) * bump(.6) * .55,
+    "ratchet": lambda: layer(*[(i * .075, noise(.02, 1500, 5000) * fall(.02, 160)) for i in range(9)]) * .5,
+    "glitch": lambda: np.sign(np.sin(2 * np.pi * (300 + 900 * rng.random(int(.5 * RATE) // 1600 + 1)).repeat(1600)[:int(.5 * RATE)] * clock(.5))) * bump(.5) ** .3 * .13,
+    "fanfare": lambda: layer(*[(at, note(n, .5, "violin")) for at, n in ((0, 67), (.13, 67), (.26, 72), (.26, 76))]) * .4,
+    "chop": lambda: layer((0, noise(.05, 600, 3500) * fall(.05, 70)), (0, sweep(210, 110, .07) * fall(.07, 40))) * .8,
 }
 
 
