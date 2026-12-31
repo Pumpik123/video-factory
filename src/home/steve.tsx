@@ -66,7 +66,7 @@ const toast = (c: Context): Staged => {
 
 /** 2. Я слежу, нюхаю и не моргаю. */
 const hello = (c: Context): Staged => {
-  const {scene, t, fps, end} = c, [me] = scene.lines, {nod} = talk(c, 'steve'), watch = inside(me, 0.27), sniff = inside(me, 0.48), never = inside(me, 0.68), near = go(t, never, me.end), nose = t > sniff && t < never ? Math.abs(Math.sin((t - sniff) * 16)) : 0;
+  const {scene, t, fps, end} = c, [me] = scene.lines, {nod} = talk(c, 'steve'), watch = inside(me, 0.32), sniff = inside(me, 0.57), never = inside(me, 0.8), near = go(t, never, me.end), nose = t > sniff && t < never ? Math.abs(Math.sin((t - sniff) * 16)) : 0;
   const face = stare(scene, t, fps, [[0, 'fear'], [me.start, 'calm'], [watch, 'surprise'], [sniff, 'hurt'], [never, 'surprise'], [me.end + 0.05, 'special']], {look: t > watch && t < sniff ? [Math.sin((t - watch) * 9) * 1.1, 0.4] : t > never ? [0, 0.1] : undefined});
   return {
     ...DAY, camera: [mix(-1.3, 0, go(t, 0, never)), mix(0.4, 1.2, go(t, 0, end)), mix(10.2, 6.9, near)], look: [0, mix(0.55, 0.85, near), -1], roll: mix(-0.08, 0, go(t, 0, never)), fill: ['#fff2d0', 1.4, [-3, 3, 5]],
@@ -122,7 +122,7 @@ const alarms = (c: Context): Staged => {
 
 /** 4. Полотенцем по лицу. */
 const towel = (c: Context): Staged => {
-  const {scene, t, fps, end} = c, [thanks] = scene.lines, {nod} = talk(c, 'steve'), come = inside(thanks, 0.45), k = go(t, come, come + 0.3, Easing.out(Easing.back(1.3))), w = k * Math.sin((t - come) * 9.5), hit = k * Math.max(0, -w), stuck = go(t, thanks.end + 0.15, thanks.end + 0.3);
+  const {scene, t, fps, end} = c, [thanks] = scene.lines, {nod} = talk(c, 'steve'), come = inside(thanks, 0.5), k = go(t, come, come + 0.3, Easing.out(Easing.back(1.3))), w = k * Math.sin((t - come) * 9.5), hit = k * Math.max(0, -w), stuck = go(t, thanks.end + 0.15, thanks.end + 0.3);
   const face = stare(scene, t, fps, [[0, 'surprise'], [thanks.start, 'sarcasm'], [come, 'fear'], [come + 0.5, 'hurt'], [thanks.end, 'anger']], {look: t < come ? undefined : [w * 0.8, 0.4]});
   const x = mix(3.6, 1.0, k) + w * 0.6;
   return {
@@ -162,7 +162,7 @@ const Sleepy = ({t, awake = 0, hour = '3:00', glow = 0}: {t: number; awake?: num
 
 /** 5. Три часа ночи, батарейка садится. */
 const weak = (c: Context): Staged => {
-  const {scene, t, fps, end} = c, [three] = scene.lines, {nod} = talk(c, 'steve'), beep = 0.35, on = t > beep && t < beep + 0.2 ? 1 : 0, low = inside(three, 0.5), droop = go(t, low, three.end);
+  const {scene, t, fps, end} = c, [three] = scene.lines, {nod} = talk(c, 'steve'), beep = 0.35, on = t > beep && t < beep + 0.2 ? 1 : 0, low = inside(three, 0.55), droop = go(t, low, three.end);
   const face = stare(scene, t, fps, [[0, 'tired'], [beep, 'surprise'], [three.start, 'fear'], [low, 'sad'], [three.end, 'tired']]);
   return {
     ...NIGHT, ambient: ['#a3a2ff', 1.0], fill: [on ? '#ff3b4e' : '#9db4ff', on ? 6 : 1.6, [0.5, 5, 0]], camera: [mix(-0.7, 0.4, go(t, 0, end)), mix(2.8, 3.4, go(t, 0, three.start)), mix(12.6, 11, go(t, 0.5, end))], look: [0, mix(2.6, 3.25, go(t, 0, three.start)), -1], roll: 0,
@@ -195,7 +195,7 @@ const Battery9 = ({power, t}: {power: number; t: number}) => (
 
 /** 6. Ночью прохладнее, и слабая батарейка слабеет ещё больше. */
 const cold = (c: Context): Staged => {
-  const {scene, t, fps, end} = c, [why] = scene.lines, {nod} = talk(c, 'steve'), cool = go(t, why.start, inside(why, 0.45)), weaker = go(t, inside(why, 0.55), why.end), shiver = Math.sin(t * 50) * 0.02 * cool;
+  const {scene, t, fps, end} = c, [why] = scene.lines, {nod} = talk(c, 'steve'), cool = go(t, why.start, inside(why, 0.45)), weaker = go(t, inside(why, 0.65), why.end), shiver = Math.sin(t * 50) * 0.02 * cool;
   const face = stare(scene, t, fps, [[0, 'calm'], [inside(why, 0.2), 'surprise'], [inside(why, 0.45), 'fear'], [inside(why, 0.7), 'sad']], {look: t < inside(why, 0.42) ? [0.9, 0.6] : t < why.end ? [-0.8, 0.9] : undefined});
   const level = mix(0.85, 0.24, cool), power = mix(0.3, 0.05, weaker);
   return {
@@ -219,8 +219,8 @@ const cold = (c: Context): Staged => {
 
 /** 7. Пищу, чтобы вы поменяли батарейку. */
 const chirp = (c: Context): Staged => {
-  const {scene, t, fps, end} = c, [so] = scene.lines, beep = 0.25, {nod} = talk(c, 'steve'), give = go(t, inside(so, 0.45), so.end + 0.1, Easing.out(Easing.cubic)), IN = so.end + 0.18, full = go(t, IN, IN + 0.2), away = go(t, IN + 0.12, IN + 0.5), on = t > beep && t < beep + 0.2 ? 1 : 0;
-  const face = stare(scene, t, fps, [[0, 'tired'], [beep, 'surprise'], [so.start, 'sad'], [inside(so, 0.5), 'surprise'], [IN, 'special'], [IN + 0.25, 'joy']], {look: give > 0 && t < IN ? [0.5, 0.9] : undefined});
+  const {scene, t, fps, end} = c, [so] = scene.lines, beep = 0.25, {nod} = talk(c, 'steve'), give = go(t, inside(so, 0.55), so.end + 0.1, Easing.out(Easing.cubic)), IN = so.end + 0.18, full = go(t, IN, IN + 0.2), away = go(t, IN + 0.12, IN + 0.5), on = t > beep && t < beep + 0.2 ? 1 : 0;
+  const face = stare(scene, t, fps, [[0, 'tired'], [beep, 'surprise'], [so.start, 'sad'], [inside(so, 0.6), 'surprise'], [IN, 'special'], [IN + 0.25, 'joy']], {look: give > 0 && t < IN ? [0.5, 0.9] : undefined});
   return {
     ...(full > 0.5 ? DAY : NIGHT), ambient: [full ? '#fff0e0' : '#b9b4ff', 1.25], fill: [full ? '#fff27a' : '#ffb070', 1.6 + full * 2, [2, 1, 5]], camera: [mix(-0.8, 0.3, go(t, 0, end)), 0.4, mix(10.6, 10, go(t, 0, end))], look: [0, 0.35, 0], roll: ring(t, IN, 22, 6) * 0.03,
     node: (
@@ -245,7 +245,7 @@ const chirp = (c: Context): Staged => {
 
 /** 8. Вы спите, потому что не сплю я. */
 const sleep = (c: Context): Staged => {
-  const {scene, t, fps, end} = c, [all] = scene.lines, {nod} = talk(c, 'steve'), but = inside(all, 0.42), soft = go(t, but, all.end);
+  const {scene, t, fps, end} = c, [all] = scene.lines, {nod} = talk(c, 'steve'), but = inside(all, 0.45), soft = go(t, but, all.end);
   const face = stare(scene, t, fps, [[0, 'surprise'], [all.start, 'hurt'], [but, 'calm'], [all.end, 'joy']], {look: t > but && t < all.end + 0.25 ? [-0.2, 0.9] : undefined});
   return {
     ...NIGHT, ambient: ['#a8a6ff', 1.05], fill: ['#9dffcf', 1.6 + soft, [0.6, 4.6, 0]], camera: [mix(0.8, -0.3, go(t, 0, end)), mix(3.6, 3.1, soft), mix(10.6, 12.4, soft)], look: [0, mix(3.7, 2.85, soft), -1],
@@ -262,7 +262,7 @@ const sleep = (c: Context): Staged => {
 
 /** 9. Кто-то вздыхает в углу под одеждой: намёк на Грету. */
 const next = (c: Context): Staged => {
-  const {scene, t, fps, end} = c, [had, who] = scene.lines, fire = inside(who, 0.72), {nod} = talk(c, 'steve'), up = go(t, had.end, who.start), on = t > fire ? 1 : 0, sigh = talk(c, 'greta');
+  const {scene, t, fps, end} = c, [had, who] = scene.lines, fire = inside(who, 0.64), {nod} = talk(c, 'steve'), up = go(t, had.end, who.start), on = t > fire ? 1 : 0, sigh = talk(c, 'greta');
   const face = stare(scene, t, fps, [[0, 'calm'], [had.start, 'surprise'], [who.start - 0.1, 'fear'], [fire, 'special']], {look: t < fire ? [-0.7, 0.9] : undefined});
   return {
     ...NIGHT, ambient: [on ? '#ff9aa8' : '#8d8cff', on ? 0.9 + siren(t) * 0.4 : 0.75], fill: [on ? '#ff3b4e' : '#8fa8ff', on ? 3 + siren(t) * 5 : 1.4, [0.6, 4, 1]], camera: [mix(-0.4, 0.3, go(t, 0, end)), 2.9, mix(11.6, 12.4, up)], look: [mix(-0.2, 0.05, up), mix(2.5, 2.95, up), -1], roll: on * Math.sin(t * 40) * 0.012,

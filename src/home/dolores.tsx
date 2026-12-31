@@ -120,8 +120,8 @@ const bubbles = (c: Context): Staged => {
       <>
         <Water warm={0} t={t} /><Small t={t} />
         {([[-1.2, 0.5, 0.35], [0.1, 0.66, 0.9], [1.35, 0.46, 0.2]] as V3[]).map(([x, r, z], i) => <Bubble key={x} at={[x + Math.sin(t * 2 + i) * 0.08, mix(-0.55 + r, 2.35 + (i === 1 ? 0.55 : i * 0.12), rise), z]} r={r * pop(t, born[i], 0.8) || 0.001} mood={rise > 0.35 ? 'fear' : 'joy'} t={t + i} />)}
-        <Sign at={[-1.1, 1.75, 0.6]} text="HOT" color="#e0315c" w={1.7} size={0.55 * pop(t, inside(down, 0.25)) * (1 - tilt)} turn={0.1} />
-        {t > up.start && <Sign at={[1.0, 4.45, 0]} text="COOL" color="#3f6fd1" w={2.1} size={0.62 * pop(t, inside(up, 0.55))} turn={-0.08} />}
+        <Sign at={[-1.1, 1.75, 0.6]} text="HOT" color="#e0315c" w={1.7} size={0.55 * pop(t, inside(down, 0.33)) * (1 - tilt)} turn={0.1} />
+        {t > up.start && <Sign at={[1.0, 4.45, 0]} text="COOL" color="#3f6fd1" w={2.1} size={0.62 * pop(t, inside(up, 0.78))} turn={-0.08} />}
         {tilt > 0 && Array.from({length: 9}, (_, i) => <Icon key={i} name="star" color="#cfeaff" at={[(random(`ic${i}`) - 0.5) * 4.6, 3.6 + random(`iy${i}`) * 1.8, -1]} size={0.18 * tilt * Math.abs(Math.sin(t * 2 + i))} turn={t + i} />)}
       </>
     ),
@@ -130,7 +130,7 @@ const bubbles = (c: Context): Staged => {
 
 /** 5. Хлоп! Они схлопываются тысячами. */
 const popping = (c: Context): Staged => {
-  const {scene, t, end} = c, [and] = scene.lines, hits = [0.1, 0.2, 0.3].map((k) => inside(and, k)), many = go(t, inside(and, 0.42), inside(and, 0.6)), roar = inside(and, 0.74), quake = many * 0.6 + (t > roar ? 0.8 : 0);
+  const {scene, t, end} = c, [and] = scene.lines, hits = [0.08, 0.18, 0.29].map((k) => inside(and, k)), many = go(t, inside(and, 0.49), inside(and, 0.68)), roar = inside(and, 0.88), quake = many * 0.6 + (t > roar ? 0.8 : 0);
   return {
     sky: '#1c5fc4', ambient: ['#ffffff', 1.6], sun: ['#fff0cf', 1.6, [3, 9, 6]], fill: ['#ff7a3d', 2.2, [0, -0.2, 3]], camera: [Math.sin(t * 50) * 0.02 * quake, 2.6 + Math.cos(t * 44) * 0.02 * quake, mix(9.6, 10.8, many)], look: [0, 2.15, 0], roll: Math.sin(t * 38) * 0.012 * quake,
     node: (
@@ -150,7 +150,7 @@ const popping = (c: Context): Staged => {
 /** 6. Вся вода прогрелась, и я затихаю. */
 const quiet = (c: Context): Staged => {
   const {scene, t, fps, end} = c, [then] = scene.lines, reach = inside(then, 0.4), out = inside(then, 0.7), warm = go(t, then.start, reach), back = go(t, out - 0.25, out + 0.1), {nod} = talk(c, 'dolores');
-  const face = faceAt(scene, 'dolores', t, fps, [[0, 'calm'], [out, 'calm'], [inside(then, 0.85), 'joy']]);
+  const face = faceAt(scene, 'dolores', t, fps, [[0, 'calm'], [out, 'calm'], [inside(then, 0.9), 'joy']]);
   if (back < 0.5) return {
     sky: '#f79a4c', ambient: ['#ffffff', 1.6], sun: ['#fff0cf', 1.6, [3, 9, 6]], fill: ['#ff9a4d', 2.2, [0, 0, 3]], camera: [mix(0.6, -0.3, go(t, 0, out)), 2.4, 10.4], look: [0, 2.1, 0], roll: Math.sin(t * 1.2) * 0.02,
     node: (
@@ -168,7 +168,7 @@ const quiet = (c: Context): Staged => {
     node: (
       <>
         <Room />
-        <group position={[0, Math.sin(t * 2) * 0.02, 0.2]} rotation={[nod * 0.4, 0, 0]} scale={0.92}><Kettle face={face} skin={heat(0.1)} on={t < then.end + 0.15} limbs={{left: hips.left, right: t > inside(then, 0.8) ? {to: [0.12, 1.12, 1.75], bend: [1.05, -0.15, 0.2], hand: 'point', turn: 0.25} : hips.right}} /><Steam t={t * 0.6} power={0.4} /></group>
+        <group position={[0, Math.sin(t * 2) * 0.02, 0.2]} rotation={[nod * 0.4, 0, 0]} scale={0.92}><Kettle face={face} skin={heat(0.1)} on={t < then.end + 0.15} limbs={{left: hips.left, right: t > inside(then, 0.85) ? {to: [0.1, 0.78, 1.75], bend: [1.05, -0.15, 0.2], hand: 'point', turn: 0.25} : hips.right}} /><Steam t={t * 0.6} power={0.4} /></group>
       </>
     ),
     over: <div style={{position: 'absolute', inset: 0, background: '#fff3dc', opacity: 1 - go(t, out - 0.08, out + 0.2)}} />,
@@ -177,7 +177,7 @@ const quiet = (c: Context): Staged => {
 
 /** 7. Вскипятили, забыли, вскипятили снова. */
 const forget = (c: Context): Staged => {
-  const {scene, t, fps, end} = c, [and] = scene.lines, {nod} = talk(c, 'dolores'), taps = [0.42, 0.72, 0.93].map((k) => inside(and, k)), n = taps.filter((x) => t > x).length, k = clamp(0.25 + n * 0.25), jolt = taps.reduce((s, x) => s + ring(t, x, 22, 7), 0), last = taps[n - 1] ?? 0, hand = taps.reduce((m, x) => Math.max(m, 1 - Math.min(1, Math.abs(t - x) / 0.26)), 0), down = taps.reduce((m, x) => Math.max(m, 1 - Math.min(1, Math.abs(t - x) / 0.1)), 0);
+  const {scene, t, fps, end} = c, [and] = scene.lines, {nod} = talk(c, 'dolores'), taps = [0.56, 0.71, 0.92].map((k) => inside(and, k)), n = taps.filter((x) => t > x).length, k = clamp(0.25 + n * 0.25), jolt = taps.reduce((s, x) => s + ring(t, x, 22, 7), 0), last = taps[n - 1] ?? 0, hand = taps.reduce((m, x) => Math.max(m, 1 - Math.min(1, Math.abs(t - x) / 0.26)), 0), down = taps.reduce((m, x) => Math.max(m, 1 - Math.min(1, Math.abs(t - x) / 0.1)), 0);
   const face = faceAt(scene, 'dolores', t, fps, [[0, 'sad'], [and.start, 'anger'], [taps[0], 'surprise'], [taps[0] + 0.3, 'anger'], [taps[1], 'surprise'], [taps[1] + 0.25, 'anger'], [and.end, 'special']]);
   const cool = n ? go(t, last, last + 0.3) : 1 - go(t, 0, and.start) * 0.6;
   return {
@@ -197,7 +197,7 @@ const forget = (c: Context): Staged => {
 
 /** 8. Но когда грустно, вы идёте ко мне. */
 const tea = (c: Context): Staged => {
-  const {scene, t, fps, end} = c, [but] = scene.lines, {nod} = talk(c, 'dolores'), sad = inside(but, 0.3), first = inside(but, 0.6), tip = go(t, 0.1, 0.55) * (1 - go(t, first, first + 0.45)), near = go(t, first, but.end);
+  const {scene, t, fps, end} = c, [but] = scene.lines, {nod} = talk(c, 'dolores'), sad = inside(but, 0.3), first = inside(but, 0.72), tip = go(t, 0.1, 0.55) * (1 - go(t, first, first + 0.45)), near = go(t, first, but.end);
   const face = faceAt(scene, 'dolores', t, fps, [[0, 'calm'], [but.start, 'sad'], [first, 'calm'], [but.end - 0.1, 'joy']], {look: t < but.end ? [-0.8, 0.6] : undefined});
   const cup: V3 = [-1.48, 0, 0.35];
   return {

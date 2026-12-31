@@ -123,7 +123,7 @@ const splat = (at: number, t: number) => (x: CanvasRenderingContext2D) => {
 
 /** 2. Я только отражаю. И да, это зубная паста. */
 const honest = (c: Context): Staged => {
-  const {scene, t, fps, end} = c, [me] = scene.lines, HIT = inside(me, 0.56), fly = go(t, HIT - 0.22, HIT);
+  const {scene, t, fps, end} = c, [me] = scene.lines, HIT = inside(me, 0.86), fly = go(t, HIT - 0.22, HIT);
   const face = faceAt(scene, 'vincent', t, fps, [[0, 'sarcasm'], [me.start, 'joy'], [inside(me, 0.3), 'calm'], [HIT, 'surprise'], [HIT + 0.35, 'tired'], [me.end, 'hurt']], {look: t > HIT ? [0.8, -0.9] : undefined, blink: t > HIT && t < HIT + 0.14 ? 1 : undefined});
   const scrub = Math.sin(t * 26) * 0.12 * (t > inside(me, 0.25) && t < HIT ? 1 : 0);
   return {
@@ -141,7 +141,7 @@ const honest = (c: Context): Staged => {
 
 /** 3. Вы напрягаете бицепс и репетируете споры. */
 const flex = (c: Context): Staged => {
-  const {scene, t, fps, end} = c, [you] = scene.lines, argue = inside(you, 0.3), win = inside(you, 0.72), a = go(t, argue - 0.15, argue + 0.2), w = go(t, win - 0.1, win + 0.25), pump = Math.abs(Math.sin(t * 7)) * (1 - a);
+  const {scene, t, fps, end} = c, [you] = scene.lines, argue = inside(you, 0.37), win = inside(you, 0.78), a = go(t, argue - 0.15, argue + 0.2), w = go(t, win - 0.1, win + 0.25), pump = Math.abs(Math.sin(t * 7)) * (1 - a);
   const face = faceAt(scene, 'vincent', t, fps, [[0, 'calm'], [you.start, 'sarcasm'], [argue, 'surprise'], [inside(you, 0.5), 'tired'], [win, 'joy']], {look: t < argue ? [0.7, 0.8] : t < win ? [Math.sin(t * 5) * 0.6, 0.7] : undefined});
   const up = go(t, 0, 0.35), jab = Math.sin(t * 17) * 0.13 * a * (1 - w);
   const hands = w > 0.5 ? (
@@ -167,8 +167,8 @@ const flex = (c: Context): Staged => {
 
 /** 4. А потом говорите, что я меняю лево и право. */
 const myth = (c: Context): Staged => {
-  const {scene, t, fps, end} = c, [and] = scene.lines, swap = go(t, inside(and, 0.35), inside(and, 0.62)), dare = inside(and, 0.76), a = swap * Math.PI, gone = go(t, dare, dare + 0.25);
-  const face = faceAt(scene, 'vincent', t, fps, [[0, 'tired'], [and.start, 'sarcasm'], [inside(and, 0.62), 'surprise'], [dare, 'anger'], [and.end, 'hurt']], {look: t > inside(and, 0.3) && t < dare ? [Math.cos(a) * 0.9, 0.3] : undefined});
+  const {scene, t, fps, end} = c, [and] = scene.lines, swap = go(t, inside(and, 0.42), inside(and, 0.68)), dare = inside(and, 0.84), a = swap * Math.PI, gone = go(t, dare, dare + 0.25);
+  const face = faceAt(scene, 'vincent', t, fps, [[0, 'tired'], [and.start, 'sarcasm'], [inside(and, 0.68), 'surprise'], [dare, 'anger'], [and.end, 'hurt']], {look: t > inside(and, 0.3) && t < dare ? [Math.cos(a) * 0.9, 0.3] : undefined});
   const plate = (side: 1 | -1, text: string, color: string) => <Sign at={[side * Math.cos(a) * 1.15, 1.75 + side * Math.sin(a) * 0.55 - gone * 5, 1.3 + side * Math.sin(a) * 0.3]} text={text} color={color} w={2.5} size={0.62 * pop(t, 0.15)} turn={side * 0.06 + gone * side * 2} />;
   return {
     ...shine(), camera: [mix(0.9, -0.3, go(t, 0, end)), 3.0, mix(11.4, 8.8, go(t, dare - 0.1, dare + 0.35))], look: [0, mix(2.6, 3.0, go(t, dare - 0.1, dare + 0.35)), 0], roll: ring(t, dare, 20, 6) * 0.03, fill: [t > dare ? '#ff9d8a' : '#ffe9c0', 1.6, [-3, 5, 5]],
@@ -184,7 +184,7 @@ const myth = (c: Context): Staged => {
 
 /** 5. Поднимите правую руку: отражение поднимается с той же стороны. */
 const hand = (c: Context): Staged => {
-  const {scene, t, fps, end} = c, [raise] = scene.lines, up = go(t, raise.start + 0.35, inside(raise, 0.36)), see = inside(raise, 0.42), wave = Math.sin(t * 9) * 0.12 * go(t, see, see + 0.2);
+  const {scene, t, fps, end} = c, [raise] = scene.lines, up = go(t, raise.start + 0.35, inside(raise, 0.36)), see = inside(raise, 0.46), wave = Math.sin(t * 9) * 0.12 * go(t, see, see + 0.2);
   const face = faceAt(scene, 'vincent', t, fps, [[0, 'calm'], [raise.start, 'calm'], [see, 'joy'], [raise.end, 'special']], {look: t > see - 0.4 && t < raise.end ? [0.8, 0.7] : undefined});
   return {
     ...shine(), camera: [mix(-1.2, -3.6, go(t, 0, see)), 3.0, 11], look: [0.05, 2.6, 0], roll: mix(-0.02, 0.01, go(t, 0, end)),
@@ -195,7 +195,7 @@ const hand = (c: Context): Staged => {
         {t > see && <>
           <Arrow at={[1.75, 2.75 + Math.sin(t * 6) * 0.08, 1.2]} color="#ffd23f" size={0.62 * pop(t, see)} />
           <group scale={[1, 1, -1]}><Arrow at={[1.0, 3.35 + Math.sin(t * 6) * 0.08, 1.2]} color="#ff5d93" size={0.5 * pop(t, see + 0.25)} /></group>
-          <Sign at={[0, 5.6, 0.7]} text="SAME SIDE" color="#39a86b" w={3.6} size={0.72 * pop(t, inside(raise, 0.84))} turn={-0.04} />
+          <Sign at={[0, 5.6, 0.7]} text="SAME SIDE" color="#39a86b" w={3.6} size={0.72 * pop(t, inside(raise, 0.87))} turn={-0.04} />
         </>}
       </>
     ),
@@ -214,7 +214,7 @@ const front = (c: Context): Staged => {
         <Me c={c} face={face} limbs={hips} glass={0.26} y={0.95} k={0.72} tilt={ring(t, back, 18, 5) * 0.025} />
         {t > back && <Arrow at={[0.75, 2.95, 1.5 - Math.sin(t * 6) * 0.1]} turn={[-Math.PI / 2, 0, 0]} color="#ffd23f" size={0.62 * pop(t, back - 0.2)} />}
         {t > back && <group scale={[1, 1, -1]}><Arrow at={[0.75, 2.95, 1.5 - Math.sin(t * 6) * 0.1]} turn={[-Math.PI / 2, 0, 0]} color="#ff5d93" size={0.62 * pop(t, back)} /></group>}
-        {t > swap.start && <Sign at={[0, 5.6, 0.7]} text="FRONT + BACK" color="#7a5cff" w={4.6} size={0.68 * pop(t, inside(swap, 0.3))} turn={-0.04} />}
+        {t > swap.start && <Sign at={[0, 5.6, 0.7]} text="FRONT + BACK" color="#7a5cff" w={4.6} size={0.68 * pop(t, inside(swap, 0.55))} turn={-0.04} />}
       </>
     ),
   };
@@ -222,7 +222,7 @@ const front = (c: Context): Staged => {
 
 /** 7. Вы ищете изъяны, а я вижу того, кто приходит каждый день. */
 const people = (c: Context): Staged => {
-  const {scene, t, fps, end} = c, [you] = scene.lines, i = inside(you, 0.42), touch = go(t, inside(you, 0.1), i), days = go(t, inside(you, 0.6), you.end), n = Math.max(1, Math.round(days * 365)), cycle = days > 0 && days < 1 ? 0.5 + 0.5 * Math.sin(days * 40) : 0;
+  const {scene, t, fps, end} = c, [you] = scene.lines, i = inside(you, 0.5), touch = go(t, inside(you, 0.1), i), days = go(t, inside(you, 0.72), you.end), n = Math.max(1, Math.round(days * 365)), cycle = days > 0 && days < 1 ? 0.5 + 0.5 * Math.sin(days * 40) : 0;
   const face = faceAt(scene, 'vincent', t, fps, [[0, 'calm'], [you.start, 'sad'], [i, 'calm'], [you.end - 0.2, 'joy']], {look: t < i ? [0.6, 0.8] : undefined});
   return {
     ...shine(), sky: '#ffd9b0', ambient: [cycle > 0.5 ? '#c4c0ff' : '#fff0dc', 1.45], fill: [cycle > 0.5 ? '#8fa8ff' : '#ffcf8a', 2, [-3, 5, 5]], camera: [mix(-2.4, -1.0, go(t, 0, end)), 3.0, mix(10.8, 9.8, go(t, 0, end))], look: [0.05, 2.65, 0],
@@ -232,7 +232,7 @@ const people = (c: Context): Staged => {
         <Me c={c} face={face} limbs={t > i ? {left: hips.left, right: {to: [1.55, -0.25, 0.75], bend: [0.45, -0.1, 0.1], turn: 1.0}} : hips} glass={0.34} y={0.9} k={0.8} />
         {/* придирчивые кружки вокруг «изъянов» */}
         {t > you.start && t < i && [[0.45, 2.2], [1.0, 1.9], [0.75, 2.6]].map(([x, y], k) => <mesh key={k} position={[x, y, 0.5]} scale={0.3 * pop(t, mix(you.start, i, 0.25 + k * 0.2))}><ringGeometry args={[0.82, 1, 32]} /><meshBasicMaterial color="#ff3b4e" toneMapped={false} /></mesh>)}
-        {days > 0 && <Sign at={[0, 5.6, 0.7]} text={`DAY ${n}`} color="#e88a2e" w={3} size={0.8 * pop(t, inside(you, 0.6))} turn={-0.03} />}
+        {days > 0 && <Sign at={[0, 5.6, 0.7]} text={`DAY ${n}`} color="#e88a2e" w={3} size={0.8 * pop(t, inside(you, 0.72))} turn={-0.03} />}
         <Rising t={t} from={you.end - 0.3} at={[0.3, 2.6, 0.9]} name="heart" color="#ff5d93" n={5} size={0.44} />
       </>
     ),
@@ -241,7 +241,7 @@ const people = (c: Context): Staged => {
 
 /** 8. Вниз? Лифт с зеркалом внутри: намёк на Отиса. */
 const next = (c: Context): Staged => {
-  const {scene, t, fps, end} = c, [down, an] = scene.lines, open = go(t, 0.4, 0.95), rage = inside(an, 0.74), {nod, bob} = talk(c, 'vincent'), him = talk(c, 'otis');
+  const {scene, t, fps, end} = c, [down, an] = scene.lines, open = go(t, 0.4, 0.95), rage = inside(an, 0.86), {nod, bob} = talk(c, 'vincent'), him = talk(c, 'otis');
   const face = faceAt(scene, 'vincent', t, fps, [[0, 'special'], [0.3, 'surprise'], [down.end, 'calm'], [an.start, 'surprise'], [inside(an, 0.4), 'hurt'], [rage, 'anger']], {look: t > 0.3 ? [0.95, 0.15] : undefined});
   const old = faceAt(scene, 'otis', t, fps, [[0, 'tired'], [down.start, 'calm'], [down.end, 'sarcasm'], [rage, 'special']], {look: t > down.start ? [-0.8, 0.2] : undefined, blink: t < 0.5 ? 1 : undefined});
   return {

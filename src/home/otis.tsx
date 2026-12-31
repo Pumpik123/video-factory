@@ -103,7 +103,7 @@ const Pyjamas = ({at, kind, size, turn}: {at: V3; kind: 0 | 1 | 2; size: number;
 
 /** 2. Я Отис, я знаю всех соседей и все их пижамы. */
 const hello = (c: Context): Staged => {
-  const {scene, t, fps, end} = c, [me] = scene.lines, {nod, bob} = talk(c, 'otis'), open = go(t, 0.2, 0.8), pj = inside(me, 0.7), up = go(t, pj - 0.25, pj + 0.2), cards = [0, 0.14, 0.28].map((d) => pj + d);
+  const {scene, t, fps, end} = c, [me] = scene.lines, {nod, bob} = talk(c, 'otis'), open = go(t, 0.2, 0.8), pj = inside(me, 0.84), up = go(t, pj - 0.25, pj + 0.2), cards = [0, 0.14, 0.28].map((d) => pj + d);
   const face = faceAt(scene, 'otis', t, fps, [[0, 'tired'], [0.4, 'calm'], [inside(me, 0.3), 'sarcasm'], [pj, 'joy'], [me.end, 'special']], {look: t > pj && t < me.end ? [0, -0.9] : undefined});
   return {
     ...lobby(), camera: [mix(1.0, -0.4, go(t, 0, end)), 3.0, mix(10.2, 12.2, up)], look: [0, mix(2.4, 2.9, up), 0],
@@ -118,7 +118,7 @@ const hello = (c: Context): Staged => {
 
 /** 3. Первое нажатие зовёт меня, остальные одиннадцать: зарядка. */
 const count = (c: Context): Staged => {
-  const {scene, t, fps, end} = c, [your] = scene.lines, first = your.start + 0.4, rest11 = Array.from({length: 11}, (_, i) => your.start + 1.7 + i * 0.14), taps = [first, ...rest11], n = taps.filter((x) => t > x).length, {nod, bob} = talk(c, 'otis'), gym = inside(your, 0.78);
+  const {scene, t, fps, end} = c, [your] = scene.lines, first = your.start + 0.4, rest11 = Array.from({length: 11}, (_, i) => your.start + 2.7 + i * 0.14), taps = [first, ...rest11], n = taps.filter((x) => t > x).length, {nod, bob} = talk(c, 'otis'), gym = inside(your, 0.88);
   const face = faceAt(scene, 'otis', t, fps, [[0, 'calm'], [first, 'joy'], [rest11[0], 'tired'], [rest11[5], 'sarcasm'], [your.end, 'special']], {look: t > rest11[0] && t < your.end ? [-0.95, 0.7] : undefined});
   return {
     ...lobby(), camera: [mix(0.9, -0.5, go(t, 0, end)), 2.9, 10.8], look: [0, 2.05, 0], roll: Math.sin(t * 40) * 0.006 * (n > 1 && n < 12 ? 1 : 0),
@@ -139,7 +139,7 @@ const count = (c: Context): Staged => {
 const STEP = 3.0;
 /** 4. Одного нажатия хватит: дальше я собираю всех по пути. */
 const shaft = (c: Context): Staged => {
-  const {scene, t, fps, end} = c, [one] = scene.lines, {nod} = talk(c, 'otis'), a = one.start + 1.4, b = Math.max(a + 1.1, one.end - 0.4), k = keys(t, [[0, 0], [a - 1.0, 0.25], [a, 1], [a + 0.5, 1], [b, 2], [b + 0.45, 2], [end + 0.6, 2.7]]), y = k * STEP;
+  const {scene, t, fps, end} = c, [one] = scene.lines, {nod} = talk(c, 'otis'), a = one.start + 2.3, b = Math.max(a + 1.1, one.end - 0.4), k = keys(t, [[0, 0], [a - 1.0, 0.25], [a, 1], [a + 0.5, 1], [b, 2], [b + 0.45, 2], [end + 0.6, 2.7]]), y = k * STEP;
   const kevinIn = go(t, a + 0.08, a + 0.5), philIn = go(t, b + 0.05, b + 0.45);
   const face = faceAt(scene, 'otis', t, fps, [[0, 'calm'], [one.start, 'calm'], [a, 'joy'], [a + 0.6, 'sarcasm'], [b, 'joy']], {look: t > a && t < a + 0.5 ? [0.9, 0.7] : t > b ? [-0.9, 0.7] : undefined});
   const kevin = faceAt(scene, 'kevin', t, fps, [[0, 'calm'], [a - 0.3, 'joy']]), phil = faceAt(scene, 'phil', t, fps, [[0, 'tired'], [b - 0.3, 'surprise'], [b + 0.3, 'calm']]), bella = faceAt(scene, 'bella', t, fps, [[0, 'tired']]);
@@ -180,7 +180,7 @@ const Label3 = ({text, at}: {text: string; at: V3}) => <group position={at}><Box
 /** 5. Внутри все молчат и любуются цифрами. */
 const silence = (c: Context): Staged => {
   const {scene, t, fps, end} = c, [quiet] = scene.lines, {bob} = talk(c, 'otis'), n = 3 + Math.floor(t / end * 5.99), peek = go(t, quiet.end - 0.1, quiet.end + 0.15);
-  const face = faceAt(scene, 'otis', t, fps, [[0, 'calm'], [quiet.start, 'tired'], [inside(quiet, 0.45), 'sarcasm'], [quiet.end, 'special']], {look: t > inside(quiet, 0.45) && t < quiet.end ? [Math.sin(t * 2.4) * 0.8, 0.9] : undefined});
+  const face = faceAt(scene, 'otis', t, fps, [[0, 'calm'], [quiet.start, 'tired'], [inside(quiet, 0.63), 'sarcasm'], [quiet.end, 'special']], {look: t > inside(quiet, 0.63) && t < quiet.end ? [Math.sin(t * 2.4) * 0.8, 0.9] : undefined});
   const heads: [number, string, string, string, number][] = [[-1.45, '#5b3426', '#7a5cff', '#f0b48c', 0.62], [0.05, '#d9d4e6', '#39a86b', '#ffd2b0', 0.55], [1.5, '#241a2e', '#e88a2e', '#a86b48', 0.66]];
   return {
     ...DAY, sky: '#d9a066', ambient: ['#fff0d6', 1.3], fill: ['#ffe2a8', 2.2, [0, 6, 4]], sun: ['#fff0cf', 1.5, [1, 9, 6]], camera: [mix(-0.35, 0.35, go(t, 0, end)), 2.7, mix(11.6, 10.6, go(t, 0, end))], look: [0, 2.75, 0],
@@ -198,7 +198,7 @@ const silence = (c: Context): Staged => {
 
 /** 6. Тросов несколько, и каждый удержит меня один. */
 const cables = (c: Context): Staged => {
-  const {scene, t, fps, end} = c, [fear] = scene.lines, {nod} = talk(c, 'otis'), but = inside(fear, 0.28), each = inside(fear, 0.58), sway = Math.sin(t * 2.2) * 0.035 * (1 - go(t, each, end) * 0.6), solo = go(t, each, each + 0.4), xs = [-0.62, -0.31, 0, 0.31, 0.62], who = Math.floor(clamp((t - each) / Math.max(0.3, fear.end - each)) * 4.99), strong = t > fear.end - 0.1;
+  const {scene, t, fps, end} = c, [fear] = scene.lines, {nod} = talk(c, 'otis'), but = inside(fear, 0.36), each = inside(fear, 0.73), sway = Math.sin(t * 2.2) * 0.035 * (1 - go(t, each, end) * 0.6), solo = go(t, each, each + 0.4), xs = [-0.62, -0.31, 0, 0.31, 0.62], who = Math.floor(clamp((t - each) / Math.max(0.3, fear.end - each)) * 4.99), strong = t > fear.end - 0.1;
   const face = faceAt(scene, 'otis', t, fps, [[0, 'calm'], [0.3, 'surprise'], [fear.start, 'sad'], [but, 'calm'], [each, 'sarcasm'], [fear.end - 0.1, 'joy']], {look: t > but && t < fear.end ? [0, -0.95] : undefined});
   const phil = faceAt(scene, 'phil', t, fps, [[0, 'fear'], [each, 'surprise'], [fear.end - 0.1, 'calm']], {look: [0.2, t > but ? -0.9 : 0.9]});
   return {

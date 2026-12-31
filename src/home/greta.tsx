@@ -47,14 +47,14 @@ const Page = ({at, day, size, turn = 0}: {at: V3; day: string; size: number; tur
 /** 1. Я не вешалка. */
 const hanger = (c: Context): Staged => {
   const {scene, t, fps, end} = c, [am] = scene.lines, {nod, bob} = talk(c, 'greta'), puff = am.start - 0.18, off = go(t, puff, puff + 0.45, Easing.out(Easing.quad)), more = go(t, am.end + 0.1, am.end + 0.38, Easing.in(Easing.quad));
-  const face = faceAt(scene, 'greta', t, fps, [[0, 'anger'], [am.start, 'calm'], [inside(am, 0.4), 'anger'], [am.end, 'sarcasm'], [am.end + 0.36, 'surprise'], [am.end + 0.6, 'tired']]);
+  const face = faceAt(scene, 'greta', t, fps, [[0, 'anger'], [am.start, 'calm'], [inside(am, 0.56), 'anger'], [am.end, 'sarcasm'], [am.end + 0.36, 'surprise'], [am.end + 0.6, 'tired']]);
   return {
     ...DAY, camera: [mix(1.2, -0.2, go(t, 0, end)), 2.4, mix(10.2, 9.4, go(t, 0, am.end))], look: [0, 1.65, 0], roll: mix(0.04, 0, go(t, 0, end)), fill: ['#fff2d0', 1.4, [-3, 4, 6]],
     node: (
       <>
         <Living />
         <group position={[0, bob * 0.4, -0.6]} rotation={[nod * 0.4, 0, 0]} scale={S}>
-          <Treadmill face={face} limbs={t > inside(am, 0.4) && t < am.end ? {left: hips.left, right: point(t)} : hips} />
+          <Treadmill face={face} limbs={t > inside(am, 0.56) && t < am.end ? {left: hips.left, right: point(t)} : hips} />
           <Hung n={2} t={t} />
           {/* рубашку сдувает с лица */}
           {off < 1 && <Shirt at={[off * 4.2, 3.3 + Math.sin(off * Math.PI) * 1.1, 0.42 + off * 1.4]} turn={[0, 0, -off * 2.2 + (t > puff - 0.25 ? Math.sin(t * 45) * 0.03 : 0)]} size={1.2} />}
@@ -68,7 +68,7 @@ const hanger = (c: Context): Staged => {
 
 /** 2. Первое января: две минуты бега. */
 const january = (c: Context): Staged => {
-  const {scene, t, fps, end} = c, [first] = scene.lines, {nod, bob} = talk(c, 'greta'), ran = inside(first, 0.3), proud = inside(first, 0.74), stop = first.end - 0.1, pace = t < stop ? 1 : 0, run = Math.min(t, stop) * 3.2;
+  const {scene, t, fps, end} = c, [first] = scene.lines, {nod, bob} = talk(c, 'greta'), ran = inside(first, 0.42), proud = inside(first, 0.84), stop = first.end - 0.1, pace = t < stop ? 1 : 0, run = Math.min(t, stop) * 3.2;
   const face = faceAt(scene, 'greta', t, fps, [[0, 'anger'], [first.start, 'calm'], [ran, 'joy'], [proud, 'special'], [first.end, 'joy']], {look: t > ran && t < proud ? [0, 0.9] : undefined});
   const step = (i: number): [V3, number] => { const a = run * 4 + i * Math.PI; return [[(i ? 0.36 : -0.36), 0.42 + Math.max(0, Math.sin(a)) * 0.42 * pace, 2.05 + Math.cos(a) * 0.55 * pace], pace * Math.sin(a - 0.6) * 0.4]; };
   const clock = t > proud ? '2:00' : `${Math.floor(go(t, 0.2, proud, Easing.linear) * 2)}:${String(Math.floor(go(t, 0.2, proud, Easing.linear) * 120) % 60).padStart(2, '0')}`;
@@ -92,7 +92,7 @@ const january = (c: Context): Staged => {
 
 /** 3. Второе января: одна рубашка, потом десять. */
 const shirts = (c: Context): Staged => {
-  const {scene, t, fps, end} = c, [second, had] = scene.lines, {nod} = talk(c, 'greta'), one = inside(second, 0.45), ten = inside(second, 0.72), dream = go(t, second.end, had.start);
+  const {scene, t, fps, end} = c, [second, had] = scene.lines, {nod} = talk(c, 'greta'), one = inside(second, 0.52), ten = inside(second, 0.78), dream = go(t, second.end, had.start);
   const n = keys(t, [[one, 0], [one + 0.3, 1], [ten, 1], [second.end, 4]], Easing.linear);
   const face = faceAt(scene, 'greta', t, fps, [[0, 'joy'], [one + 0.15, 'surprise'], [ten, 'hurt'], [second.end, 'sad'], [had.start - 0.1, 'special']], {look: t > one && t < ten ? [-0.9, 0.7] : undefined});
   return {
@@ -131,8 +131,8 @@ const Portrait = () => (
 
 /** 4. Мой дедушка работал в тюрьме. */
 const prison = (c: Context): Staged => {
-  const {scene, t, fps, end} = c, [cruel] = scene.lines, {nod, bob} = talk(c, 'greta'), grand = inside(cruel, 0.45), show = go(t, grand - 0.15, grand + 0.3), drop = cruel.end - 0.05, bars = go(t, drop - 0.22, drop, Easing.in(Easing.quad)), bang = ring(t, drop, 26, 6);
-  const face = faceAt(scene, 'greta', t, fps, [[0, 'sarcasm'], [cruel.start, 'anger'], [grand - 0.1, 'special'], [inside(cruel, 0.7), 'calm'], [drop, 'sarcasm']], {look: show > 0.3 && t < inside(cruel, 0.75) ? [0.9, -0.6] : undefined});
+  const {scene, t, fps, end} = c, [cruel] = scene.lines, {nod, bob} = talk(c, 'greta'), grand = inside(cruel, 0.56), show = go(t, grand - 0.15, grand + 0.3), drop = cruel.end - 0.05, bars = go(t, drop - 0.22, drop, Easing.in(Easing.quad)), bang = ring(t, drop, 26, 6);
+  const face = faceAt(scene, 'greta', t, fps, [[0, 'sarcasm'], [cruel.start, 'anger'], [grand - 0.1, 'special'], [inside(cruel, 0.7), 'calm'], [drop, 'sarcasm']], {look: show > 0.3 && t < inside(cruel, 0.78) ? [0.9, -0.6] : undefined});
   return {
     ...DAY, ambient: ['#ffe9d6', mix(1.35, 0.95, show)], sun: ['#ffe0b0', mix(2.4, 1.5, show), [5, 9, 6]], fill: ['#ffb46b', 2, [2, 5, 3]], camera: [mix(-1.0, 0.35, go(t, 0, end)), 2.6, mix(10, 11, show)], look: [0.05, 2.15, 0], roll: bang * 0.03,
     node: (
@@ -156,7 +156,7 @@ const Cap = ({at, size = 1}: {at: V3; size?: number}) => (
 const wheel = (c: Context): Staged => {
   const {scene, t, fps, end} = c, [eng, die] = scene.lines, R = 3.0, spin = t * 0.75, puff = talk(c, 'phil'), long = go(t, inside(eng, 0.75), eng.end);
   const fp = faceAt(scene, 'phil', t, fps, [[0, 'fear'], [eng.start, 'tired'], [inside(eng, 0.6), 'sad'], [die.start - 0.1, 'special']], {look: t < die.start ? [0, 0.7] : undefined});
-  const fb = faceAt(scene, 'bella', t, fps, [[0, 'anger'], [inside(eng, 0.5), 'hurt'], [die.start, 'surprise']]), fr = faceAt(scene, 'rowan', t, fps, [[0, 'sad'], [die.start, 'special']]);
+  const fb = faceAt(scene, 'bella', t, fps, [[0, 'anger'], [inside(eng, 0.54), 'hurt'], [die.start, 'surprise']]), fr = faceAt(scene, 'rowan', t, fps, [[0, 'sad'], [die.start, 'special']]);
   const spot = (a: number): [V3, V3] => [[Math.sin(a) * (R - 0.03), Math.cos(a) * (R - 0.03), 0.25], [0, 0, -a * 0.55]];
   const feet = (i: number): [V3, V3] => [[-0.42, 0.14 + Math.max(0, Math.sin(t * 7 + i)) * 0.4, 0.1], [0.42, 0.14 + Math.max(0, -Math.sin(t * 7 + i)) * 0.4, 0.1]];
   const arms = (i: number): {left: Arm; right: Arm} => ({left: {to: [-1.15, 1.3 + Math.sin(t * 7 + i) * 0.3, 0.5], bend: [-0.2, -0.2, 0]}, right: {to: [1.15, 1.3 - Math.sin(t * 7 + i) * 0.3, 0.5], bend: [0.2, -0.2, 0]}});
@@ -190,7 +190,7 @@ const wheel = (c: Context): Staged => {
 
 /** 6. Англия это запретила. А вы платите. */
 const gym = (c: Context): Staged => {
-  const {scene, t, fps, end} = c, [then] = scene.lines, {nod, bob} = talk(c, 'greta'), ban = inside(then, 0.4), now = inside(then, 0.55), card = go(t, now, inside(then, 0.85), Easing.out(Easing.back(1.2))), beep = then.end - 0.1;
+  const {scene, t, fps, end} = c, [then] = scene.lines, {nod, bob} = talk(c, 'greta'), ban = inside(then, 0.28), now = inside(then, 0.6), card = go(t, now, inside(then, 0.85), Easing.out(Easing.back(1.2))), beep = then.end - 0.1;
   const face = faceAt(scene, 'greta', t, fps, [[0, 'calm'], [ban, 'joy'], [now, 'sarcasm'], [beep, 'special'], [beep + 0.35, 'sarcasm']], {look: t > now && t < beep ? [0.7, 0.8] : undefined});
   return {
     ...DAY, camera: [mix(-0.9, 0.5, go(t, 0, end)), 2.6, mix(10.4, 9.7, go(t, 0, end))], look: [0, 1.95, 0], roll: ring(t, ban, 24, 6) * 0.03, fill: ['#fff27a', 1.6, [-3, 4, 6]],
@@ -215,7 +215,7 @@ const gym = (c: Context): Staged => {
 
 /** 7. И всё равно жду. */
 const wait = (c: Context): Staged => {
-  const {scene, t, fps, end} = c, [you] = scene.lines, {nod} = talk(c, 'greta'), dress = inside(you, 0.34), still = inside(you, 0.7), soft = go(t, still - 0.2, you.end);
+  const {scene, t, fps, end} = c, [you] = scene.lines, {nod} = talk(c, 'greta'), dress = inside(you, 0.46), still = inside(you, 0.77), soft = go(t, still - 0.2, you.end);
   const face = faceAt(scene, 'greta', t, fps, [[0, 'tired'], [you.start, 'calm'], [dress, 'hurt'], [still, 'special'], [you.end + 0.1, 'calm']], {look: soft > 0.6 ? [0.35, 0.9] : undefined});
   return {
     ...NIGHT, ambient: ['#a8a2ff', 1.05], fill: ['#ffb8d6', 1.5 + soft * 1.2, [2, 2.5, 4]], camera: [mix(1.2, -0.2, go(t, 0, end)), 2.3, mix(11.2, 9.6, go(t, 0, end))], look: [0, mix(1.9, 1.7, soft), 0],

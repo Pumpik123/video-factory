@@ -72,14 +72,14 @@
           "name": "click",
           "line": 0,
           "at": "end",
-          "shift": -0.25,
+          "shift": -0.12,
           "gain": 1.4
         },
         {
           "name": "click",
           "line": 0,
           "at": "end",
-          "shift": 0.2,
+          "shift": 0.28,
           "gain": 1.4
         }
       ]
@@ -175,21 +175,35 @@
           "name": "splat",
           "line": 0,
           "at": "start",
-          "shift": 0.35,
-          "gain": 0.7
+          "shift": 0.44,
+          "gain": 0.56
+        },
+        {
+          "name": "splat",
+          "line": 0,
+          "at": "start",
+          "shift": 0.99,
+          "gain": 0.56
+        },
+        {
+          "name": "splat",
+          "line": 0,
+          "at": "start",
+          "shift": 1.6,
+          "gain": 0.56
         },
         {
           "name": "crackle",
           "line": 0,
           "at": "start",
-          "shift": 0.9,
+          "shift": 2.7,
           "gain": 0.9
         },
         {
           "name": "crackle",
           "line": 0,
           "at": "end",
-          "shift": -0.6,
+          "shift": -0.66,
           "gain": 1
         }
       ]
@@ -243,14 +257,21 @@
           "name": "click",
           "line": 0,
           "at": "start",
-          "shift": 1.2,
+          "shift": 2.18,
+          "gain": 1.2
+        },
+        {
+          "name": "click",
+          "line": 0,
+          "at": "start",
+          "shift": 2.77,
           "gain": 1.2
         },
         {
           "name": "click",
           "line": 0,
           "at": "end",
-          "shift": -0.5,
+          "shift": -0.32,
           "gain": 1.2
         },
         {

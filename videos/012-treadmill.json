@@ -100,7 +100,7 @@
           "name": "swipe",
           "line": 0,
           "at": "start",
-          "shift": 1.0
+          "shift": 1.6
         },
         {
           "name": "swipe",
@@ -214,7 +214,7 @@
           "name": "chop",
           "line": 0,
           "at": "start",
-          "shift": 1.2
+          "shift": 0.93
         },
         {
           "name": "ding",

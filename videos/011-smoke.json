@@ -109,7 +109,7 @@
           "name": "alarm",
           "line": 0,
           "at": "end",
-          "shift": -0.4,
+          "shift": -0.62,
           "gain": 0.4
         },
         {
@@ -123,7 +123,7 @@
           "name": "alarm",
           "line": 1,
           "at": "end",
-          "shift": -0.4,
+          "shift": -0.62,
           "gain": 0.4
         }
       ]
@@ -333,7 +333,7 @@
           "name": "alarm",
           "line": 1,
           "at": "end",
-          "shift": -0.4,
+          "shift": -0.58,
           "gain": 0.5
         },
         {
