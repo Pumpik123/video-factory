@@ -15,7 +15,7 @@ on:
     paths: [".github/workflows/cast.yml"]
 
 concurrency:
-  group: cast-${{ github.ref }}
+  group: cast-${{ github.ref }}-2
   cancel-in-progress: true
 
 permissions:
