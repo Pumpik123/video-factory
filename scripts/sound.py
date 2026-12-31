@@ -115,7 +115,7 @@ EFFECTS = {
     "bubble": lambda: layer(*[(i * .17, sweep(170 + 40 * (i % 3), 430 + 60 * (i % 2), .11) * bump(.11) * .5) for i in range(6)]),
     "fridge-ding": lambda: layer((0, note(88, 1.4, "bell")), (0, note(100, .7, "bell") * .3)) * .8,
     # пылесос
-    "vacuum": lambda: (noise(1.8, 500, 3000) * .5 + sweep(190, 260, 1.8) * .3 + sweep(380, 520, 1.8) * .15) * np.minimum(1, clock(1.8) * 5) * np.minimum(1, (1.8 - clock(1.8)) * 3) * .28,
+    "vacuum": lambda: noise(1.8, 500, 3000) * .55 * np.minimum(1, clock(1.8) * 5) * np.minimum(1, (1.8 - clock(1.8)) * 3) * .28,
     "beepscan": lambda: layer(*[(i * .16, beep(1250 + 160 * i, .07)) for i in range(5)]) * .22,
     "chirp": lambda: beep(3100, .09) * .45,
 }
@@ -186,7 +186,8 @@ def soundtrack(video, dst):
     width = int(.12 * RATE)
     voice = np.convolve(voice[::48], np.ones(width // 48) / (width // 48), "same").repeat(48)[:len(music)]
     music *= float(video["music"])  # true = 1, 0.5 = вдвое тише
-    mix = music * (.5 - .27 * voice) + effects * (.42 - .14 * voice)
+    duck = video.get("duck")  # доля, на которую музыка и звуки стихают под голосом; без неё 54 % и 33 %
+    mix = music * .5 * (1 - (.54 if duck is None else duck) * voice) + effects * .42 * (1 - (1 / 3 if duck is None else duck) * voice)
     mix = np.tanh(mix[:n] * 1.1)
     tail = int(.15 * RATE)
     mix[-tail:] *= np.linspace(1, 0, tail)
