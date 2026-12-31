@@ -1,0 +1,307 @@
+{
+  "title": "Your Stuff Is Alive",
+  "format": "vertical",
+  "fps": 30,
+  "theme": "home",
+  "voice": {
+    "engine": "qwen",
+    "language": "English"
+  },
+  "music": 0.45,
+  "duck": 0.85,
+  "scenes": [
+    {
+      "shot": "alive-bella",
+      "music": "happy",
+      "tail": 0.3,
+      "lines": [
+        {
+          "who": "bella",
+          "text": "He's gone! Everybody, wake up!",
+          "gap": 1.5
+        },
+        {
+          "who": "bella",
+          "text": "I'm Bella. I ruin mornings.",
+          "gap": 0.1
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "shot": "alive-phil",
+      "music": "happy",
+      "tail": 0.3,
+      "lines": [
+        {
+          "who": "phil",
+          "text": "I'm Phil. I'm at one percent.",
+          "gap": 0.2,
+          "style": "Panicking, breathless, theatrical, voice trembling."
+        },
+        {
+          "who": "phil",
+          "text": "This is how I die.",
+          "gap": 0.15,
+          "style": "Dying on stage, tragic, weak, dramatic sigh."
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "shot": "alive-frida",
+      "music": "happy",
+      "tail": 0.3,
+      "lines": [
+        {
+          "who": "frida",
+          "text": "Frida. You open me, you stare, you leave.",
+          "gap": 0.2,
+          "tempo": 1.07
+        },
+        {
+          "who": "frida",
+          "text": "I saw that.",
+          "gap": 0.2
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "shot": "alive-tony",
+      "music": "happy",
+      "tail": 0.3,
+      "lines": [
+        {
+          "who": "tony",
+          "text": "Tony. I know everything.",
+          "gap": 0.35
+        },
+        {
+          "who": "tony",
+          "text": "The moon? Big toast.",
+          "gap": 0.2
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "shot": "alive-mike",
+      "music": "happy",
+      "tail": 0.3,
+      "lines": [
+        {
+          "who": "mike",
+          "text": "I'm Mike! Dinner in two minutes!",
+          "gap": 0.2
+        },
+        {
+          "who": "mike",
+          "text": "Hot outside, frozen inside. You're welcome!",
+          "gap": 0.15
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "shot": "alive-dolores",
+      "music": "happy",
+      "tail": 0.3,
+      "lines": [
+        {
+          "who": "dolores",
+          "text": "Dolores. I'm very calm.",
+          "gap": 0.2,
+          "style": "Whispering, very quiet, tense, holding back, through clenched teeth."
+        },
+        {
+          "who": "dolores",
+          "text": "I'M CALM!",
+          "gap": 0.3,
+          "say": "I'm CALM!",
+          "style": "Suddenly explodes, screaming at the top of her lungs, furious."
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "shot": "alive-steve",
+      "music": "happy",
+      "tail": 0.3,
+      "lines": [
+        {
+          "who": "steve",
+          "text": "Steve! Is that smoke?!",
+          "gap": 0.35
+        },
+        {
+          "who": "steve",
+          "text": "FIRE!",
+          "gap": 0.05,
+          "say": "Fire!"
+        },
+        {
+          "who": "steve",
+          "text": "...Oh. Toast.",
+          "gap": 0.45,
+          "say": "Oh. Toast."
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "shot": "alive-rowan",
+      "music": "happy",
+      "tail": 0.3,
+      "lines": [
+        {
+          "who": "rowan",
+          "text": "Rowan. The internet's slow?",
+          "gap": 0.25
+        },
+        {
+          "who": "rowan",
+          "text": "Is it me? It's me.",
+          "gap": 0.15
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "shot": "alive-walter",
+      "music": "happy",
+      "tail": 0.3,
+      "lines": [
+        {
+          "who": "walter",
+          "text": "Walter. Back in my day, we had a CD drive.",
+          "gap": 0.25,
+          "say": "Walter. Back in my day, we had a C D drive."
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "shot": "alive-wanda",
+      "music": "happy",
+      "tail": 0.3,
+      "lines": [
+        {
+          "who": "wanda",
+          "text": "Wanda. Two socks go in. One comes out.",
+          "gap": 0.3
+        },
+        {
+          "who": "wanda",
+          "text": "What sock?",
+          "gap": 0.3
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "shot": "alive-greta",
+      "music": "happy",
+      "tail": 0.3,
+      "lines": [
+        {
+          "who": "greta",
+          "text": "Greta. I was built for champions.",
+          "gap": 0.25
+        },
+        {
+          "who": "greta",
+          "text": "Now I hold pants.",
+          "gap": 0.2
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "shot": "alive-vincent",
+      "music": "happy",
+      "tail": 0.3,
+      "lines": [
+        {
+          "who": "vincent",
+          "text": "Vincent. I'm gorgeous.",
+          "gap": 0.25
+        },
+        {
+          "who": "vincent",
+          "text": "You? I only reflect.",
+          "gap": 0.2
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "shot": "alive-kevin",
+      "music": "happy",
+      "tail": 0.3,
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "I'm Kevin! It's my first day!",
+          "gap": 0.45
+        },
+        {
+          "who": "kevin",
+          "text": "New crumb!",
+          "gap": 0.2
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "shot": "alive-otis",
+      "music": "happy",
+      "tail": 0.3,
+      "lines": [
+        {
+          "who": "otis",
+          "text": "Otis, the elevator. I carry everyone.",
+          "gap": 0.25
+        },
+        {
+          "who": "otis",
+          "text": "Speaking of which... he's coming back.",
+          "gap": 0.25
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "shot": "alive-freeze",
+      "music": "run",
+      "tail": 1.0,
+      "lines": [
+        {
+          "who": "bella",
+          "text": "FREEZE!",
+          "gap": 0.1,
+          "say": "Freeze!"
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "shot": "alive-owner",
+      "music": "none",
+      "tail": 2.6,
+      "lines": [
+        {
+          "who": "owner",
+          "text": "Huh. Forgot my phone.",
+          "gap": 1.6
+        },
+        {
+          "who": "kevin",
+          "text": "Hi!",
+          "gap": 1.7
+        }
+      ],
+      "sfx": []
+    }
+  ]
+}

@@ -70,5 +70,10 @@
     "title": "Otis, лифт",
     "voice": { "design": "American man, about 60, extremely deep resonant bass voice, very calm, slow, wise philosopher, warm, gentle, long pauses, like a late night radio host." },
     "sample": "We all go down, my friend. And then, we go up again. Take your time. The doors will wait."
+  },
+  "owner": {
+    "title": "Хозяин (только голос)",
+    "voice": { "design": "American man, about 28, ordinary natural relaxed everyday voice, medium pitch, casual, slightly tired and absent-minded, mumbling to himself, realistic, not a cartoon." },
+    "sample": "Huh. That's weird. I could have sworn I heard somebody talking in here. Whatever."
   }
 }
