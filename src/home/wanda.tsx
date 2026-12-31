@@ -102,7 +102,7 @@ const pockets = (c: Context): Staged => {
         <Laundry blinds={1 - board * 0.7} />
         <group position={[0, bob * 0.5, 0]} rotation={[nod * 0.5, 0, 0]} scale={S * mix(1, 0.88, board)}><Washer face={face} spin={t * 2} limbs={{left: calm.left, right: t > never.end ? {to: [1.75, 3.2, 0.8], bend: [0.45, -0.2, 0], hand: 'point', turn: Math.sin(t * 7) * 0.2} : calm.right}} /></group>
         {t < never.end + 0.2 && <group position={[0.92, 1.2 - go(t, never.end, never.end + 0.2) * 3, 1.7]} rotation={[0, 0, -0.1 + Math.sin(t * 4) * 0.06]}>
-          <Jeans size={0.86} /><OwnerHand pose="hold" at={[0.84, 0.6, -0.14]} turn={[0, 0, 1.5]} size={0.55} />
+          <Jeans size={0.86} /><OwnerHand pose="hold" at={[0.58, 0.62, -0.14]} turn={[0, 0, 1.6]} size={0.55} />
         </group>}
         {/* доска с уликами */}
         {board > 0 && <group position={[0, mix(4, 0, board), 0]}>
@@ -202,7 +202,7 @@ const people = (c: Context): Staged => {
         {/* рубашка с ужасными пятнами */}
         {give > 0 && <group position={[mix(3.4, 0.72, give), 1.05 + Math.sin(t * 5) * 0.05, 1.8]} rotation={[0, -0.2, 0.1 + Math.sin(t * 5) * 0.05]}>
           <Shirt size={0.98} />
-          <OwnerHand pose="hold" at={[0.92, 0.72, -0.15]} turn={[0, 0, 1.25]} size={0.55} />
+          <OwnerHand pose="hold" at={[0.8, 0.6, -0.15]} turn={[0, 0, 1.6]} size={0.55} />
         </group>}
         {hush > 0 && Array.from({length: 12}, (_, i) => { const life = (t * 0.5 + random(`bu${i}`)) % 1; return <mesh key={i} position={[(random(`bx${i}`) - 0.5) * 3.6, 0.6 + life * 3.6, 0.9 + random(`bz${i}`)]} scale={0.07 + random(`bs${i}`) * 0.13}><sphereGeometry args={[1, 16, 12]} /><meshStandardMaterial color="#d9f3ff" transparent opacity={0.6} roughness={0} /></mesh>; })}
         <Rising t={t} from={bring.end} at={[0, 2.7, 1]} name="heart" color="#ff5d93" n={5} />

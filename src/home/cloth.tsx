@@ -84,10 +84,10 @@ export const Shirt = (p: Props) => (
       // Кетчуп, шоколад, трава, горчица: клякса с брызгами и подтёком
       const splat = (color: string, dark: string, x: number, y: number, r: number, drip: number, k: number) => {
         c.fillStyle = color; c.beginPath();
-        for (let i = 0; i <= 60; i++) { const a = i / 60 * Math.PI * 2, d = r * (1 + 0.16 * Math.sin(a * 5 + k) + 0.1 * Math.sin(a * 8 + k * 2)); c.lineTo(x + Math.cos(a) * d, y + Math.sin(a) * d * 0.9); }
+        for (let i = 0; i <= 60; i++) { const a = i / 60 * Math.PI * 2, d = r * (1 + 0.07 * Math.sin(a * 3 + k) + 0.06 * Math.sin(a * 7 + k * 2) + 0.04 * Math.sin(a * 11 + k * 3)); c.lineTo(x + Math.cos(a) * d, y + Math.sin(a) * d * 0.9); }
         c.fill(); stroke(c, color, r * 0.42, [[x + r * 0.35, y], [x + r * 0.35, y - r - drip]]);
         for (let i = 0; i < 5; i++) { const a = k + i * 1.35; disc(c, color, x + Math.cos(a) * r * 1.55, y + Math.sin(a) * r * 1.45, r * (0.1 + (i % 3) * 0.05)); }
-        stroke(c, dark, r * 0.12, [[x - r * 0.6, y - r * 0.2], [x - r * 0.3, y - r * 0.72, x + r * 0.15, y - r * 0.62]]); disc(c, '#ffffff88', x - r * 0.35, y + r * 0.4, r * 0.18, r * 0.1, 0.6);
+        disc(c, dark, x + r * 0.3, y - r * 0.15, r * 0.16, r * 0.11, 0.4); disc(c, '#ffffff88', x - r * 0.35, y + r * 0.4, r * 0.18, r * 0.1, 0.6);
       };
       splat('#d8321f', '#a01f12', 0.3, 0.12, 0.17, 0.12, 0.4); splat('#7a4a22', '#54300f', -0.24, -0.36, 0.2, 0.1, 1.7);
       splat('#4fae3f', '#2f7d28', 0.3, -0.5, 0.12, 0.04, 2.6); splat('#ffb52e', '#d98a0a', -0.78, 0.2, 0.09, 0.03, 3.3);
@@ -99,7 +99,7 @@ export const Shirt = (p: Props) => (
 export const Jeans = (p: Props) => (
   <Piece {...p} id="jeans" cut={() => ({
     box: [-0.8, -1.25, 0.8, 0.85], depth: 0.12, soft: 0.08,
-    path: (s) => { s.moveTo(-0.44, 0.72); s.lineTo(0.44, 0.72); s.quadraticCurveTo(0.56, 0.3, 0.58, -0.1); s.lineTo(0.62, -1.08); s.lineTo(0.14, -1.1); s.quadraticCurveTo(0.1, -0.5, 0.02, -0.06); s.lineTo(-0.02, -0.06); s.quadraticCurveTo(-0.1, -0.5, -0.14, -1.1); s.lineTo(-0.62, -1.08); s.lineTo(-0.58, -0.1); s.quadraticCurveTo(-0.56, 0.3, -0.44, 0.72); },
+    path: (s) => { s.moveTo(-0.44, 0.72); s.lineTo(0.44, 0.72); s.quadraticCurveTo(0.56, 0.3, 0.58, -0.1); s.lineTo(0.62, -1.08); s.lineTo(0.14, -1.1); s.quadraticCurveTo(0.12, -0.5, 0.07, -0.2); s.quadraticCurveTo(0, -0.08, -0.07, -0.2); s.quadraticCurveTo(-0.12, -0.5, -0.14, -1.1); s.lineTo(-0.62, -1.08); s.lineTo(-0.58, -0.1); s.quadraticCurveTo(-0.56, 0.3, -0.44, 0.72); },
     paint: (c) => {
       const GOLD = '#ffb84a', DARK = '#274a99';
       fill(c, '#3f6fd1');
