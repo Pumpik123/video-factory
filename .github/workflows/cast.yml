@@ -1,7 +1,18 @@
 name: Голоса героев
 
+# Записывает по четыре дубля каждой новой реплики ролика. Если героя ещё нет в voices/, сначала придумывает ему голос.
 on:
   workflow_dispatch:
+    inputs:
+      video:
+        description: "Имя файла из папки videos без .json"
+        required: true
+      hero:
+        description: "Новый герой из cast.json, если ему нужен голос"
+        required: false
+  push:
+    branches: [claude/project-thread-yqpu7x]
+    paths: [".github/workflows/cast.yml"]
 
 concurrency:
   group: cast-${{ github.ref }}
@@ -10,14 +21,14 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  VIDEO: ${{ inputs.video || '010-vacuum' }}
+  HERO: ${{ inputs.hero || 'kevin' }}
+
 jobs:
-  record:
+  voice:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
-    strategy:
-      fail-fast: false
-      matrix:
-        video: [003-toaster, 005-microwave, 006-router, 007-laptop, 008-alarm, 009-washer]
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
         with:
@@ -28,21 +39,52 @@ jobs:
       - run: |
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           pip install -q -r requirements-qwen.txt
-      - name: Записать
-        env:
-          VIDEO: ${{ matrix.video }}
-        run: |
-          for take in 1 2 3; do
-            python scripts/cast_voices.py lines "$take" "videos/$VIDEO.json"
-          done
+      - run: |
+          mkdir -p samples
+          python scripts/cast_voices.py cast "$HERO"
       - uses: actions/upload-artifact@v7
         with:
-          name: ${{ matrix.video }}
+          name: voice
+          path: samples/*
+
+  record:
+    needs: voice
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        take: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v8
+        with:
+          name: voice
+          path: new
+      - run: |
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q -r requirements-qwen.txt
+      - name: Записать
+        env:
+          TAKE: ${{ matrix.take }}
+        run: |
+          for kind in wav txt; do
+            [ -e "voices/$HERO.$kind" ] || cp "new/cast-$HERO.$kind" "voices/$HERO.$kind"
+          done
+          python scripts/cast_voices.py lines "$TAKE" "videos/$VIDEO.json"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: take-${{ matrix.take }}
           path: samples/*
 
   publish:
-    needs: record
-    if: always() && needs.record.result != 'skipped' && needs.record.result != 'cancelled'
+    needs: [voice, record]
+    if: always() && needs.voice.result == 'success' && needs.record.result != 'cancelled'
     runs-on: ubuntu-latest
     permissions:
       contents: write

@@ -1,6 +1,6 @@
 """Записывает голоса героев из cast.json и дубли реплик ролика.
 
-python scripts/cast_voices.py cast            образцы всех героев; новые голоса попадают в voices/<герой>.wav и .txt
+python scripts/cast_voices.py cast [ГЕРОЙ]    образцы всех героев или одного; новые голоса попадают в voices/<герой>.wav и .txt
 python scripts/cast_voices.py lines N ФАЙЛ    дубль номер N для каждой реплики ролика
 """
 import json
@@ -14,14 +14,15 @@ import torch
 import qwen_voice as qv
 
 ROOT = Path(__file__).resolve().parent.parent
-CAST = json.loads((ROOT / "cast.json").read_text(encoding="utf-8"))
+ALL = CAST = json.loads((ROOT / "cast.json").read_text(encoding="utf-8"))
 OUT = ROOT / "samples"
 OUT.mkdir(exist_ok=True)
 
 
-def design():
-    """Придумывает голос по описанию. Из трёх вариантов остаётся самый разборчивый."""
+def design(only=()):
+    """Придумывает голос по описанию. Из трёх вариантов остаётся самый разборчивый. only: какие герои нужны."""
     model = None
+    CAST = {k: v for k, v in ALL.items() if not only or k in only}
     for name, hero in CAST.items():
         text, wav = hero["sample"], ROOT / "voices" / f"{name}.wav"
         if "design" in hero["voice"] and not wav.exists():
@@ -56,6 +57,8 @@ def lines(seed, video):
             if "design" in hero and not (ROOT / "voices" / f"{line['who']}.wav").exists():
                 continue
             text = line.get("say", line["text"])
+            if (qv.TAKES / f"{qv.take_key(text, hero, line.get('style', ''), 'English', line['who'])}.json").exists():
+                continue  # дубль уже отобран
             audio, rate = qv.perform(text, hero, line.get("style", ""), "English", line["who"], seed)
             base = OUT / f"{qv.take_key(text, hero, line.get('style', ''), 'English', line['who'])}-{seed}"
             soundfile.write(f"{base}.wav", audio, rate)
@@ -65,6 +68,6 @@ def lines(seed, video):
 
 
 if sys.argv[1] == "cast":
-    design()
+    design(sys.argv[2:])
 else:
     lines(int(sys.argv[2]), sys.argv[3])

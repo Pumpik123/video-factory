@@ -1,0 +1,484 @@
+{
+ "title": "Meet Kevin the Robot Vacuum",
+ "format": "vertical",
+ "fps": 30,
+ "theme": "home",
+ "voice": {
+  "engine": "qwen",
+  "language": "English"
+ },
+ "music": 0.45,
+ "scenes": [
+  {
+   "shot": "kevin-box",
+   "music": "happy",
+   "tail": 0.6,
+   "lines": [
+    {
+     "who": "kevin",
+     "text": "Hi! I'm Kevin! It's my first day!",
+     "gap": 1.0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "steps",
+     "shift": 0.05,
+     "gain": 0.4
+    },
+    {
+     "name": "pop",
+     "shift": 0.75
+    },
+    {
+     "name": "fanfare",
+     "shift": 0.8,
+     "gain": 0.7
+    },
+    {
+     "name": "power",
+     "line": 0,
+     "at": "end",
+     "shift": -0.1,
+     "gain": 0.6
+    }
+   ]
+  },
+  {
+   "shot": "kevin-crumb",
+   "music": "run",
+   "tail": 0.6,
+   "lines": [
+    {
+     "who": "kevin",
+     "text": "New crumb! New crumb! New crumb!",
+     "gap": 0.6
+    },
+    {
+     "who": "tony",
+     "text": "Plenty more where that came from, kid.",
+     "gap": 0.35
+    }
+   ],
+   "sfx": [
+    {
+     "name": "vacuum"
+    },
+    {
+     "name": "pop",
+     "line": 0,
+     "at": "start",
+     "shift": 0.35
+    },
+    {
+     "name": "pop",
+     "line": 0,
+     "at": "start",
+     "shift": 1.1
+    },
+    {
+     "name": "pop",
+     "line": 0,
+     "at": "start",
+     "shift": 1.8
+    },
+    {
+     "name": "toast",
+     "line": 1,
+     "at": "end",
+     "shift": 0,
+     "gain": 0.7
+    },
+    {
+     "name": "crumble",
+     "line": 1,
+     "at": "end",
+     "shift": 0.1,
+     "gain": 0.8
+    }
+   ]
+  },
+  {
+   "shot": "kevin-fridge",
+   "music": "sneaky",
+   "tail": 0.7,
+   "lines": [
+    {
+     "who": "kevin",
+     "text": "Hi, wall!",
+     "gap": 1.0
+    },
+    {
+     "who": "frida",
+     "text": "I am the fridge.",
+     "gap": 0.45
+    },
+    {
+     "who": "kevin",
+     "text": "Hi, fridge!",
+     "gap": 0.3
+    }
+   ],
+   "sfx": [
+    {
+     "name": "vacuum",
+     "gain": 0.7
+    },
+    {
+     "name": "thump",
+     "shift": 0.55,
+     "gain": 0.8
+    },
+    {
+     "name": "fridge-hum",
+     "line": 1,
+     "at": "start",
+     "shift": -0.3,
+     "gain": 0.5
+    },
+    {
+     "name": "shield",
+     "line": 2,
+     "at": "end",
+     "shift": -0.1
+    }
+   ]
+  },
+  {
+   "shot": "kevin-friends",
+   "music": "happy",
+   "tail": 0.6,
+   "lines": [
+    {
+     "who": "kevin",
+     "text": "Wow! So many friends!",
+     "gap": 0.5
+    },
+    {
+     "who": "bella",
+     "text": "Welcome, soldier!",
+     "gap": 0.2
+    },
+    {
+     "who": "walter",
+     "text": "Back in my day, we had a broom.",
+     "gap": 0.3
+    },
+    {
+     "who": "phil",
+     "text": "You get your own charger?",
+     "gap": 0.3,
+     "style": "Jealous, stunned, voice cracking upwards."
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "gain": 0.5
+    },
+    {
+     "name": "alarm",
+     "line": 1,
+     "at": "start",
+     "shift": -0.1,
+     "gain": 0.35
+    },
+    {
+     "name": "fan",
+     "line": 2,
+     "at": "start",
+     "shift": 0,
+     "gain": 0.7
+    },
+    {
+     "name": "sting",
+     "line": 3,
+     "at": "end",
+     "shift": -0.1,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "shot": "kevin-wanda",
+   "music": "sneaky",
+   "tail": 0.7,
+   "lines": [
+    {
+     "who": "wanda",
+     "text": "Kid. If you find a sock, you found nothing.",
+     "gap": 0.6
+    },
+    {
+     "who": "kevin",
+     "text": "Okay! What's a sock?",
+     "gap": 0.4
+    }
+   ],
+   "sfx": [
+    {
+     "name": "tense",
+     "shift": 0.1,
+     "gain": 0.6
+    },
+    {
+     "name": "bubbles",
+     "line": 0,
+     "at": "end",
+     "shift": 0,
+     "gain": 0.5
+    },
+    {
+     "name": "blink",
+     "line": 1,
+     "at": "end",
+     "shift": 0.1
+    }
+   ]
+  },
+  {
+   "shot": "kevin-rug",
+   "music": "run",
+   "tail": 0.7,
+   "lines": [
+    {
+     "who": "kevin",
+     "text": "Stop! A bottomless pit!",
+     "gap": 0.75
+    },
+    {
+     "who": "walter",
+     "text": "That is a rug, kid.",
+     "gap": 0.45
+    },
+    {
+     "who": "kevin",
+     "text": "To my sensors, black looks like a cliff!",
+     "gap": 0.35
+    }
+   ],
+   "sfx": [
+    {
+     "name": "vacuum",
+     "gain": 0.7
+    },
+    {
+     "name": "skid",
+     "shift": 0.3
+    },
+    {
+     "name": "drop",
+     "line": 0,
+     "at": "end",
+     "shift": -0.3
+    },
+    {
+     "name": "wrong",
+     "line": 1,
+     "at": "end",
+     "shift": 0,
+     "gain": 0.6
+    },
+    {
+     "name": "beepscan",
+     "line": 2,
+     "at": "start",
+     "shift": 0.1
+    }
+   ]
+  },
+  {
+   "shot": "kevin-stuck",
+   "music": "sneaky",
+   "tail": 0.7,
+   "lines": [
+    {
+     "who": "kevin",
+     "text": "Ooh! What's under the sofa?",
+     "gap": 0.45
+    },
+    {
+     "who": "kevin",
+     "text": "I'm stuck.",
+     "gap": 1.0
+    },
+    {
+     "who": "kevin",
+     "text": "I live here now!",
+     "gap": 0.45
+    }
+   ],
+   "sfx": [
+    {
+     "name": "vacuum",
+     "gain": 0.7
+    },
+    {
+     "name": "whoosh",
+     "line": 0,
+     "at": "end",
+     "shift": 0.1,
+     "gain": 0.6
+    },
+    {
+     "name": "thump",
+     "line": 0,
+     "at": "end",
+     "shift": 0.45,
+     "gain": 0.8
+    },
+    {
+     "name": "creak",
+     "line": 0,
+     "at": "end",
+     "shift": 0.6,
+     "gain": 0.6
+    },
+    {
+     "name": "fanfare",
+     "line": 2,
+     "at": "end",
+     "shift": -0.1,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "shot": "kevin-sock",
+   "music": "sad",
+   "tail": 0.7,
+   "lines": [
+    {
+     "who": "kevin",
+     "text": "Oh! Are you a crumb?",
+     "gap": 0.7
+    },
+    {
+     "who": "kevin",
+     "text": "You're the missing sock!",
+     "gap": 0.9
+    }
+   ],
+   "sfx": [
+    {
+     "name": "crickets",
+     "gain": 0.7
+    },
+    {
+     "name": "blink",
+     "line": 0,
+     "at": "start",
+     "shift": -0.35
+    },
+    {
+     "name": "swipe",
+     "line": 0,
+     "at": "end",
+     "shift": 0.2
+    },
+    {
+     "name": "swipe",
+     "line": 0,
+     "at": "end",
+     "shift": 0.45
+    },
+    {
+     "name": "power",
+     "line": 1,
+     "at": "start",
+     "shift": 0.3,
+     "gain": 0.7
+    }
+   ]
+  },
+  {
+   "shot": "kevin-found",
+   "music": "happy",
+   "tail": 0.8,
+   "lines": [
+    {
+     "who": "kevin",
+     "text": "Look! I found your sock!",
+     "gap": 0.7
+    },
+    {
+     "who": "wanda",
+     "text": "What sock?",
+     "gap": 0.7
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "shift": 0.1
+    },
+    {
+     "name": "pop",
+     "line": 0,
+     "at": "start",
+     "shift": 0.3
+    },
+    {
+     "name": "scratch",
+     "line": 0,
+     "at": "end",
+     "shift": 0.1,
+     "gain": 0.6
+    },
+    {
+     "name": "tense",
+     "line": 0,
+     "at": "end",
+     "shift": 0.1,
+     "gain": 0.6
+    }
+   ]
+  },
+  {
+   "shot": "kevin-night",
+   "music": "none",
+   "tail": 1.0,
+   "lines": [
+    {
+     "who": "kevin",
+     "text": "Best first day ever!",
+     "gap": 0.6
+    },
+    {
+     "who": "kevin",
+     "text": "Hello? New friend?",
+     "gap": 1.4
+    }
+   ],
+   "sfx": [
+    {
+     "name": "crickets"
+    },
+    {
+     "name": "plug",
+     "shift": 0.2,
+     "gain": 0.6
+    },
+    {
+     "name": "chirp",
+     "line": 0,
+     "at": "end",
+     "shift": 0.6
+    },
+    {
+     "name": "chirp",
+     "line": 1,
+     "at": "end",
+     "shift": 0.45
+    },
+    {
+     "name": "off",
+     "line": "",
+     "at": "end",
+     "shift": -0.3,
+     "gain": 0.4
+    }
+   ]
+  }
+ ]
+}
