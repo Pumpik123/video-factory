@@ -28,13 +28,14 @@ export type Scene = {
   words: Word[];
   frames: number;
 };
-export type Shot = 'dying' | 'flashback' | 'charge' | 'sprint' | 'lecture' | 'toaster' | 'pillow' | 'dark'
+export type Shot = 'dying' | 'flashback' | 'charge' | 'sprint' | 'lecture' | 'toaster' | 'pillow' | 'dark' | FridaShot
   | `tony-${'hello' | 'dial' | 'stare' | 'fork' | 'crumbs' | 'people' | 'morning' | 'said'}`
   | `mike-${'hello' | 'show' | 'done' | 'lava' | 'stir' | 'second' | 'soup' | 'people' | 'wifi'}`
   | `rowan-${'hello' | 'freeze' | 'cabinet' | 'restart' | 'alive' | 'thanks' | 'people' | 'slow'}`
   | `walter-${'hello' | 'fan' | 'tabs' | 'crumbs' | 'update' | 'blanket' | 'photos' | 'people' | 'night'}`
   | `bella-${'hello' | 'promise' | 'slap' | 'snooze' | 'phone' | 'far' | 'people' | 'socks'}`
   | `wanda-${'hello' | 'stuff' | 'pockets' | 'sock' | 'lamp' | 'tuesday' | 'people' | 'closed'}`;
+export type FridaShot = 'fourteen' | 'inside' | 'rounds' | 'magnets' | 'coldair' | 'milkdoor' | 'midnight' | 'fifteen';
 /** Сцена мультсериала: реплики с временем от начала сцены и формой рта на каждый кадр. */
 export type HomeScene = {
   shot: Shot;

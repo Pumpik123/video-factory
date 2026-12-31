@@ -22,6 +22,7 @@ ALLOWED = {
     "format": {"vertical", "horizontal", "square"},
     "theme": {"space", "home"},
     "shot": {"dying", "flashback", "charge", "sprint", "lecture", "toaster", "pillow", "dark",
+             "fourteen", "inside", "rounds", "magnets", "coldair", "milkdoor", "midnight", "fifteen",
              *(f"{hero}-{name}" for hero, names in {
                  "tony": "hello dial stare fork crumbs people morning said",
                  "mike": "hello show done lava stir second soup people wifi",
