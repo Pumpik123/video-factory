@@ -14,17 +14,19 @@
     {
       "shot": "alive-bella",
       "music": "happy",
-      "tail": 0.3,
+      "tail": 0.16,
       "lines": [
         {
           "who": "bella",
           "text": "He's gone! Everybody, wake up!",
-          "gap": 1.5
+          "gap": 1.5,
+          "tempo": 1.07
         },
         {
           "who": "bella",
           "text": "I'm Bella. I ruin mornings.",
-          "gap": 0.1
+          "gap": 0.1,
+          "tempo": 1.07
         }
       ],
       "sfx": [
@@ -60,19 +62,21 @@
     {
       "shot": "alive-phil",
       "music": "happy",
-      "tail": 0.3,
+      "tail": 0.16,
       "lines": [
         {
           "who": "phil",
           "text": "I'm Phil. I'm at one percent.",
           "gap": 0.2,
-          "style": "Panicking, breathless, theatrical, voice trembling."
+          "style": "Panicking, breathless, theatrical, voice trembling.",
+          "tempo": 1.05
         },
         {
           "who": "phil",
           "text": "This is how I die.",
           "gap": 0.15,
-          "style": "Dying on stage, tragic, weak, dramatic sigh."
+          "style": "Dying on stage, tragic, weak, dramatic sigh.",
+          "tempo": 1.05
         }
       ],
       "sfx": [
@@ -98,18 +102,19 @@
     {
       "shot": "alive-frida",
       "music": "happy",
-      "tail": 0.3,
+      "tail": 0.16,
       "lines": [
         {
           "who": "frida",
           "text": "Frida. You open me, you stare, you leave.",
           "gap": 0.2,
-          "tempo": 1.07
+          "tempo": 1.1
         },
         {
           "who": "frida",
           "text": "I saw that.",
-          "gap": 0.2
+          "gap": 0.2,
+          "tempo": 1.1
         }
       ],
       "sfx": [
@@ -135,17 +140,19 @@
     {
       "shot": "alive-tony",
       "music": "happy",
-      "tail": 0.3,
+      "tail": 0.16,
       "lines": [
         {
           "who": "tony",
           "text": "Tony. I know everything.",
-          "gap": 0.35
+          "gap": 0.35,
+          "tempo": 1.08
         },
         {
           "who": "tony",
           "text": "The moon? Big toast.",
-          "gap": 0.2
+          "gap": 0.2,
+          "tempo": 1.08
         }
       ],
       "sfx": [
@@ -173,17 +180,19 @@
     {
       "shot": "alive-mike",
       "music": "happy",
-      "tail": 0.3,
+      "tail": 0.16,
       "lines": [
         {
           "who": "mike",
           "text": "I'm Mike! Dinner in two minutes!",
-          "gap": 0.2
+          "gap": 0.2,
+          "tempo": 1.09
         },
         {
           "who": "mike",
           "text": "Hot outside, frozen inside. You're welcome!",
-          "gap": 0.15
+          "gap": 0.15,
+          "tempo": 1.09
         }
       ],
       "sfx": [
@@ -211,7 +220,7 @@
     {
       "shot": "alive-dolores",
       "music": "sneaky",
-      "tail": 0.3,
+      "tail": 0.16,
       "lines": [
         {
           "who": "dolores",
@@ -252,7 +261,7 @@
     {
       "shot": "alive-steve",
       "music": "run",
-      "tail": 0.3,
+      "tail": 0.32,
       "lines": [
         {
           "who": "steve",
@@ -309,17 +318,19 @@
     {
       "shot": "alive-rowan",
       "music": "sneaky",
-      "tail": 0.3,
+      "tail": 0.16,
       "lines": [
         {
           "who": "rowan",
           "text": "Rowan. The internet's slow?",
-          "gap": 0.25
+          "gap": 0.25,
+          "tempo": 1.03
         },
         {
           "who": "rowan",
           "text": "Is it me? It's me.",
-          "gap": 0.15
+          "gap": 0.15,
+          "tempo": 1.03
         }
       ],
       "sfx": [
@@ -347,13 +358,14 @@
     {
       "shot": "alive-walter",
       "music": "sneaky",
-      "tail": 0.3,
+      "tail": 0.16,
       "lines": [
         {
           "who": "walter",
           "text": "Walter. Back in my day, we had a CD drive.",
           "gap": 0.25,
-          "say": "Walter. Back in my day, we had a C D drive."
+          "say": "Walter. Back in my day, we had a C D drive.",
+          "tempo": 1.05
         }
       ],
       "sfx": [
@@ -379,17 +391,19 @@
     {
       "shot": "alive-wanda",
       "music": "sneaky",
-      "tail": 0.3,
+      "tail": 0.16,
       "lines": [
         {
           "who": "wanda",
           "text": "Wanda. Two socks go in. One comes out.",
-          "gap": 0.3
+          "gap": 0.3,
+          "tempo": 1.07
         },
         {
           "who": "wanda",
           "text": "What sock?",
-          "gap": 0.3
+          "gap": 0.3,
+          "tempo": 1.07
         }
       ],
       "sfx": [
@@ -417,17 +431,19 @@
     {
       "shot": "alive-greta",
       "music": "sad",
-      "tail": 0.3,
+      "tail": 0.16,
       "lines": [
         {
           "who": "greta",
           "text": "Greta. I was built for champions.",
-          "gap": 0.25
+          "gap": 0.25,
+          "tempo": 1.06
         },
         {
           "who": "greta",
           "text": "Now I hold pants.",
-          "gap": 0.2
+          "gap": 0.2,
+          "tempo": 1.06
         }
       ],
       "sfx": [
@@ -453,17 +469,19 @@
     {
       "shot": "alive-vincent",
       "music": "happy",
-      "tail": 0.3,
+      "tail": 0.16,
       "lines": [
         {
           "who": "vincent",
           "text": "Vincent. I'm gorgeous.",
-          "gap": 0.25
+          "gap": 0.25,
+          "tempo": 1.11
         },
         {
           "who": "vincent",
           "text": "You? I only reflect.",
-          "gap": 0.2
+          "gap": 0.2,
+          "tempo": 1.11
         }
       ],
       "sfx": [
@@ -491,17 +509,19 @@
     {
       "shot": "alive-kevin",
       "music": "happy",
-      "tail": 0.3,
+      "tail": 0.16,
       "lines": [
         {
           "who": "kevin",
           "text": "I'm Kevin! It's my first day!",
-          "gap": 0.45
+          "gap": 0.45,
+          "tempo": 1.03
         },
         {
           "who": "kevin",
           "text": "New crumb!",
-          "gap": 0.2
+          "gap": 0.2,
+          "tempo": 1.03
         }
       ],
       "sfx": [
@@ -534,17 +554,19 @@
     {
       "shot": "alive-otis",
       "music": "sneaky",
-      "tail": 0.3,
+      "tail": 0.16,
       "lines": [
         {
           "who": "otis",
           "text": "Otis, the elevator. I carry everyone.",
-          "gap": 0.25
+          "gap": 0.25,
+          "tempo": 1.1
         },
         {
           "who": "otis",
           "text": "Speaking of which... he's coming back.",
-          "gap": 0.25
+          "gap": 0.25,
+          "tempo": 1.1
         }
       ],
       "sfx": [
@@ -655,7 +677,7 @@
     {
       "shot": "alive-owner",
       "music": "none",
-      "tail": 2.6,
+      "tail": 2.4,
       "lines": [
         {
           "who": "owner",
@@ -665,7 +687,7 @@
         {
           "who": "kevin",
           "text": "Hi!",
-          "gap": 1.7
+          "gap": 1.5
         }
       ],
       "sfx": [

@@ -196,7 +196,7 @@ const MoonToast = ({t, at, flip}: {t: number; at: number; flip: number}) => {
 
 /** 4. Тони знает всё. */
 const tony = (c: Context): Staged => {
-  const {scene, t, fps, end} = c, [me, moon] = scene.lines, {nod, bob} = talk(c, 'tony'), POP = 0.08, big = inside(moon, 0.45), know = inside(me, 0.35);
+  const {scene, t, fps, end} = c, [me, moon] = scene.lines, {nod, bob} = talk(c, 'tony'), POP = 0.08, big = inside(moon, 0.49), know = inside(me, 0.35);
   const face = faceAt(scene, 'tony', t, fps, [[0, 'surprise'], [me.start, 'sarcasm'], [know, 'special'], [moon.start, 'calm'], [big, 'special']], {look: t > moon.start && t < big ? [0.1, -0.9] : undefined});
   const hop = Math.sin(clamp((t - POP) / 0.5) * Math.PI);
   return {
@@ -218,7 +218,7 @@ const tony = (c: Context): Staged => {
 
 /** 5. Майк рекламирует ужин: снаружи пар, внутри лёд. */
 const mike = (c: Context): Staged => {
-  const {scene, t, fps, end} = c, [me, hot] = scene.lines, {nod, bob} = talk(c, 'mike'), two = inside(me, 0.55), ice = inside(hot, 0.32), wel = inside(hot, 0.68), gate = keys(t, [[0, 0.62], [0.32, 0]]);
+  const {scene, t, fps, end} = c, [me, hot] = scene.lines, {nod, bob} = talk(c, 'mike'), two = inside(me, 0.55), ice = inside(hot, 0.32), wel = inside(hot, 0.74), gate = keys(t, [[0, 0.62], [0.32, 0]]);
   const face = faceAt(scene, 'mike', t, fps, [[0, 'joy'], [ice, 'surprise'], [wel, 'special']]), serve = go(t, hot.start - 0.2, hot.start + 0.1);
   return {
     ...DAY, sky: '#ffd23f', fill: ['#8fb4ff', 1.2, [-5, 2, 4]], camera: [Math.sin(t * 0.9) * 0.6 + whip(t, -1), 1.9, mix(9.8, 9.4, go(t, 0.2, end))], look: [whip(t, -1), 1.75, 0], roll: Math.sin(t * 1.4) * 0.025,
