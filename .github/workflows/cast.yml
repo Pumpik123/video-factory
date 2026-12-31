@@ -10,9 +10,6 @@ on:
       hero:
         description: "Новый герой из cast.json, если ему нужен голос"
         required: false
-  push:
-    branches: [claude/project-thread-yqpu7x]
-    paths: [".github/workflows/cast.yml"]
 
 concurrency:
   group: cast-${{ github.ref }}
@@ -22,8 +19,8 @@ permissions:
   contents: read
 
 env:
-  VIDEO: ${{ inputs.video || '010-vacuum' }}
-  HERO: ${{ inputs.hero || 'kevin' }}
+  VIDEO: ${{ inputs.video }}
+  HERO: ${{ inputs.hero }}
 
 jobs:
   voice:
@@ -41,11 +38,13 @@ jobs:
           pip install -q -r requirements-qwen.txt
       - run: |
           mkdir -p samples
-          python scripts/cast_voices.py cast "$HERO"
+          [ -z "$HERO" ] || python scripts/cast_voices.py cast "$HERO"
+          touch samples/.keep
       - uses: actions/upload-artifact@v7
         with:
           name: voice
-          path: samples/*
+          path: samples
+          include-hidden-files: true
 
   record:
     needs: voice
@@ -74,7 +73,7 @@ jobs:
           TAKE: ${{ matrix.take }}
         run: |
           for kind in wav txt; do
-            [ -e "voices/$HERO.$kind" ] || cp "new/cast-$HERO.$kind" "voices/$HERO.$kind"
+            [ -z "$HERO" ] || [ -e "voices/$HERO.$kind" ] || cp "new/cast-$HERO.$kind" "voices/$HERO.$kind"
           done
           python scripts/cast_voices.py lines "$TAKE" "videos/$VIDEO.json"
       - uses: actions/upload-artifact@v7

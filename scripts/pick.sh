@@ -6,7 +6,10 @@ if [ -n "${INPUT:-}" ]; then
   files="videos/$(basename "$INPUT" .json).json"
 else
   files=""
-  if [ -n "${BASE:-}" ] && git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+  if [ -n "${HEAD_SHA:-}" ]; then
+    # Pull request: только ролики, которые правили в самой ветке, а не пришедшие слиянием из соседней
+    files=$(git log --first-parent --no-merges --format= --name-only --diff-filter=AMR "$BASE..$HEAD_SHA" -- 'videos/*.json' | sort -u)
+  elif [ -n "${BASE:-}" ] && git cat-file -e "$BASE^{commit}" 2>/dev/null; then
     files=$(git diff --name-only --diff-filter=AMR "$BASE" HEAD -- 'videos/*.json')
   fi
   [ -n "$files" ] || files=$(ls videos/*.json | sort | tail -1)
