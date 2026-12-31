@@ -21,7 +21,8 @@ VOICES = BUILD / "piper"
 ALLOWED = {
     "format": {"vertical", "horizontal", "square"},
     "theme": {"space", "home"},
-    "shot": {"dying", "flashback", "charge", "sprint", "lecture", "toaster", "pillow", "dark"},
+    "shot": {"dying", "flashback", "charge", "sprint", "lecture", "toaster", "pillow", "dark",
+             "fourteen", "inside", "rounds", "magnets", "coldair", "milkdoor", "midnight", "fifteen"},
     "engine": {"auto", "edge", "piper", "qwen", "none"},
     "background": {"planet", "clouds", "ocean", "stars"},
     "planet": {"jupiter", "saturn", "earth", "mars", "moon", "neptune", "sun"},
