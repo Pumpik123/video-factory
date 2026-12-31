@@ -20,10 +20,10 @@ const shy = (k = 1): {left: Arm; right: Arm} => ({ // мнёт пальцы
 const panic = (t: number): {left: Arm; right: Arm} => ({
   left: {to: [-1.25 + Math.sin(t * 21) * 0.05, 1.75, 0.5], bend: [-0.6, -0.1, 0]}, right: {to: [1.25 + Math.cos(t * 21) * 0.05, 1.75, 0.5], bend: [0.6, -0.1, 0]},
 });
-const blinkLights = (t: number) => [0, 1, 2, 3].map((i) => (random(`l${i}${Math.floor(t * 9)}`) > 0.35 ? 1 : 0));
+export const blinkLights = (t: number) => [0, 1, 2, 3].map((i) => (random(`l${i}${Math.floor(t * 9)}`) > 0.35 ? 1 : 0));
 
 /** Гостиная: полка на высоте 0, над ней телевизор с картинкой screen. */
-const Living = ({screen, tv = 1, night = 0}: {screen?: (c: CanvasRenderingContext2D) => void; tv?: number; night?: number}) => (
+export const Living = ({screen, tv = 1, night = 0}: {screen?: (c: CanvasRenderingContext2D) => void; tv?: number; night?: number}) => (
   <group>
     <mesh position={[0, 3, -4]} receiveShadow><planeGeometry args={[34, 24]} /><meshStandardMaterial color={night ? '#33407f' : '#5b8fd1'} roughness={1} /></mesh>
     {Array.from({length: 12}, (_, i) => <mesh key={i} position={[(i - 5.5) * 1.5, 3, -3.98]}><planeGeometry args={[0.5, 24]} /><meshStandardMaterial color={night ? '#3b4a90' : '#6a9ddb'} roughness={1} /></mesh>)}
@@ -42,7 +42,7 @@ const Living = ({screen, tv = 1, night = 0}: {screen?: (c: CanvasRenderingContex
 );
 
 /** Кадр фильма: погоня. frozen: момент, на котором картинка встала. */
-const movie = (t: number, spinner: number) => (c: CanvasRenderingContext2D) => {
+export const movie = (t: number, spinner: number) => (c: CanvasRenderingContext2D) => {
   c.fillStyle = '#ffcf7a'; c.fillRect(0, 0, 810, 460); c.fillStyle = '#ff8f5a'; c.beginPath(); c.arc(610, 210, 90, 0, 7); c.fill();
   c.fillStyle = '#8a5ab5'; for (let i = -1; i < 6; i++) { const x = i * 190 - ((t * 160) % 190); c.beginPath(); c.moveTo(x, 330); c.lineTo(x + 100, 170); c.lineTo(x + 210, 330); c.fill(); }
   c.fillStyle = '#4a3b78'; c.fillRect(0, 330, 810, 130); c.fillStyle = '#fff'; for (let i = -1; i < 7; i++) c.fillRect(i * 150 - ((t * 700) % 150), 390, 80, 12);

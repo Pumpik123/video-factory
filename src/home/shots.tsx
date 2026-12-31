@@ -1,3 +1,4 @@
+import {ALIVE} from './alive';
 import {STEVE} from './steve';
 import {GRETA} from './greta';
 import {DOLORES} from './dolores';
@@ -371,4 +372,4 @@ const dark = ({scene, t, fps, end}: Context): Staged => {
   };
 };
 
-export const SHOTS: Record<Shot, (c: Context) => Staged> = {dying, flashback, charge, sprint, lecture, toaster, pillow, dark, ...FRIDA, ...TONY, ...MIKE, ...ROWAN, ...WALTER, ...BELLA, ...WANDA, ...KEVIN, ...STEVE, ...GRETA, ...DOLORES, ...VINCENT, ...OTIS} as Record<Shot, (c: Context) => Staged>;
+export const SHOTS: Record<Shot, (c: Context) => Staged> = {dying, flashback, charge, sprint, lecture, toaster, pillow, dark, ...FRIDA, ...TONY, ...MIKE, ...ROWAN, ...WALTER, ...BELLA, ...WANDA, ...KEVIN, ...STEVE, ...GRETA, ...DOLORES, ...VINCENT, ...OTIS, ...ALIVE} as Record<Shot, (c: Context) => Staged>;

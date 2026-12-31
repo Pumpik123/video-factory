@@ -163,11 +163,12 @@ const mouth = (c: C, look: Look, p: Pose, m: {gap: number; wide: number; round: 
 
 export type FaceState = {
   from: Mood; to: Mood; k: number; mouth: Mouth; before: Mouth; blink: number;
-  look?: [number, number]; art?: Record<string, HTMLImageElement>;
+  look?: [number, number]; off?: boolean; art?: Record<string, HTMLImageElement>;
 };
 
 /** Рисует лицо (skin: цвет век, он же цвет фона под лицом) с центром между глаз. Размах примерно 340 единиц по ширине. */
 export const drawFace = (c: C, hero: HeroName, f: FaceState, skin = LOOKS[hero].skin, ink = '#1a1833') => {
+  if (f.off) return; // герой притворяется обычной вещью
   INK = ink;
   const look = {...LOOKS[hero], skin};
   if (f.art) { // картинки вместо рисунка кодом, все размером 512 x 512

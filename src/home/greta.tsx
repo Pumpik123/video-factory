@@ -17,7 +17,7 @@ const clap = (t: number): {left: Arm; right: Arm} => { const d = Math.abs(Math.s
 const point = (t: number): Arm => ({to: [2.05, 3.7, 0.7], bend: [0.35, -0.3, 0], hand: 'point', turn: -0.15 + Math.sin(t * 10) * 0.2});
 
 /** Вешалка с рубашкой на пульте и вещи на поручнях. n: сколько уже повесили. */
-const Hung = ({n, t}: {n: number; t: number}) => {
+export const Hung = ({n, t}: {n: number; t: number}) => {
   const items: [V3, ReactNode][] = [
     [[-1.27, 1.95, 0.95], <Towel key="a" at={[0, -0.86, 0]} size={0.86} color="#39c98a" />], [[1.27, 1.95, 0.95], <Jeans key="b" at={[0, -0.72, 0]} size={0.98} />],
     [[-1.5, 3.75, 0.32], <Sock key="c" at={[0, -0.85, 0]} size={0.8} />], [[1.3, 4.0, 0.34], <Towel key="d" at={[0, -0.8, 0]} size={0.8} color="#ff9f43" />],

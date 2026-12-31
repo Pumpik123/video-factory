@@ -17,11 +17,11 @@ type Pair = {left: Arm; right: Arm};
 const rest: Pair = {left: {to: [-2.3, 2.5, 0.6], bend: [-0.35, 0, 0.1], hand: 'fist'}, right: {to: [2.3, 2.5, 0.6], bend: [0.35, 0, 0.1], hand: 'fist'}};
 const wise = (t: number): Pair => ({left: rest.left, right: {to: [2.35, 5.0 + Math.sin(t * 4) * 0.06, 0.7], bend: [0.35, -0.35, 0], hand: 'point', turn: 0}});
 const wide = (t: number): Pair => ({left: {to: [-2.75, 4.3 + Math.sin(t * 5) * 0.08, 0.7], bend: [0.05, -0.45, 0], turn: 0.7}, right: {to: [2.75, 4.3 + Math.sin(t * 5) * 0.08, 0.7], bend: [-0.05, -0.45, 0], turn: -0.7}});
-const WALL = '#8fc1b5';
-const lobby = () => ({...DAY, sky: '#8fc1b5', ambient: ['#f6fff4', 1.35] as [string, number], fill: ['#ffd9a0', 1.7, [-2, 4, 6]] as [string, number, V3]});
+export const WALL = '#8fc1b5';
+export const lobby = () => ({...DAY, sky: '#8fc1b5', ambient: ['#f6fff4', 1.35] as [string, number], fill: ['#ffd9a0', 1.7, [-2, 4, 6]] as [string, number, V3]});
 
 /** Лестничная площадка: пол в шашечку, плинтус, фикус. Стену приносит сам лифт. */
-const Landing = ({children, plant = true}: {children?: ReactNode; plant?: boolean}) => (
+export const Landing = ({children, plant = true}: {children?: ReactNode; plant?: boolean}) => (
   <group>
     {Array.from({length: 78}, (_, i) => { const a = i % 13, b = Math.floor(i / 13); return <Box key={i} size={[1.18, 0.1, 1.18]} radius={0.02} color={(a + b) % 2 ? '#f3ead6' : '#c56a55'} at={[(a - 6) * 1.2, -0.05, b * 1.2 + 0.55]} rough={0.4} />; })}
     {[-1, 1].map((s) => <Box key={s} size={[8, 0.34, 0.1]} radius={0.02} color="#f5efe0" at={[s * 5.5, 0.17, -0.02]} />)}
@@ -78,7 +78,7 @@ const press = (c: Context): Staged => {
 };
 
 /** Пижамы соседей: основной цвет, рисунок, фон карточки. */
-const PJ = [['#7fb4ff', '#3f6fd1', '#fff3c4'], ['#ff9dbb', '#d9457c', '#d9f7ea'], ['#ffe08a', '#e09a1f', '#e6dcff']];
+const PJ = [['#7fb4ff', '#3f6fd1', '#fff3c4'], ['#ff9dbb', '#d9457c', '#d9f7ea'], ['#ffe08a', '#e09a1f', '#e6dcff'], ['#7a5cff', '#3b4a8c', '#fff']];
 
 /** Карточка с пижамой: рубашка и штаны в рисунок. */
 const Pyjamas = ({at, kind, size, turn}: {at: V3; kind: 0 | 1 | 2; size: number; turn: number}) => {
@@ -181,13 +181,13 @@ const shaft = (c: Context): Staged => {
 const Label3 = ({text, at}: {text: string; at: V3}) => <group position={at}><Box size={[0.46, 0.46, 0.05]} radius={0.02} color="#3a3560" /><Decal w={0.42} h={0.42} px={[96, 96]} at={[0, 0, 0.035]} draw={(x) => { x.fillStyle = '#ffd23f'; x.font = '800 78px Rubik'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 48, 52); }} /></group>;
 
 /** Сосед со спины, в пижаме. Начало координат на полу между тапками. gaze: насколько голова задрана к табло. */
-const Neighbor = ({kind, skin, hair, style, gaze = 0, lean = 0, tap = 0}: {kind: 0 | 1 | 2; skin: string; hair: string; style: 'short' | 'bun' | 'curly'; gaze?: number; lean?: number; tap?: number}) => {
+export const Neighbor = ({kind, skin, hair, style, gaze = 0, lean = 0, tap = 0}: {kind: 0 | 1 | 2 | 3; skin: string; hair: string; style: 'short' | 'bun' | 'curly'; gaze?: number; lean?: number; tap?: number}) => {
   const [main, dark] = PJ[kind];
   return (
     <group rotation={[0, 0, lean]}>
       {[-1, 1].map((s) => <group key={s}>
-        <Tube points={[[s * 0.24, 0.95, 0], [s * 0.25, 0.5, 0], [s * 0.25, 0.14, 0]]} radius={0.17} color={main} />
-        <Box size={[0.36, 0.17, 0.52]} radius={0.08} color={dark} at={[s * 0.26, 0.09 + (s > 0 ? tap * 0.05 : 0), -0.06]} turn={[s > 0 ? tap * 0.3 : 0, 0, 0]} outline={LINE} />
+        <Tube points={[[s * 0.24, 0.95, 0], [s * 0.25, 0.5, 0], [s * 0.25, 0.14, 0]]} radius={0.17} color={kind === 3 ? '#3f6fd1' : main} />
+        <Box size={[0.36, 0.17, 0.52]} radius={0.08} color={kind === 3 ? '#ffd23f' : dark} at={[s * 0.26, 0.09 + (s > 0 ? tap * 0.05 : 0), -0.06]} turn={[s > 0 ? tap * 0.3 : 0, 0, 0]} outline={LINE} />
         {/* рукава отдельно от спины */}
         <Tube points={[[s * 0.47, 2.0, 0], [s * 0.62, 1.6, 0.02], [s * 0.6, 1.16, 0.02]]} radius={0.13} color={main} round />
         <Blob at={[s * 0.6, 1.0, 0.03]} scale={[0.12, 0.14, 0.12]} color={skin} />
@@ -197,7 +197,7 @@ const Neighbor = ({kind, skin, hair, style, gaze = 0, lean = 0, tap = 0}: {kind:
         x.beginPath(); x.roundRect(0, 0, 215, 310, 34); x.clip(); x.fillStyle = dark;
         if (kind === 0) for (let i = 0; i < 6; i++) x.fillRect(10 + i * 38, 0, 11, 310);
         else if (kind === 1) for (let i = 0; i < 35; i++) { x.beginPath(); x.arc((i % 5) * 50 + (Math.floor(i / 5) % 2) * 25, Math.floor(i / 5) * 46 + 18, 10, 0, 7); x.fill(); }
-        else for (let i = 0; i < 15; i++) { const a = (i % 3) * 74 + (Math.floor(i / 3) % 2) * 34 + 16, b = Math.floor(i / 3) * 64 + 36; x.fillStyle = dark; x.beginPath(); x.ellipse(a, b, 18, 12, 0, 0, 7); x.fill(); x.beginPath(); x.arc(a + 15, b - 13, 10, 0, 7); x.fill(); x.fillStyle = '#e0315c'; x.fillRect(a + 23, b - 16, 10, 6); }
+        else if (kind === 2) for (let i = 0; i < 15; i++) { const a = (i % 3) * 74 + (Math.floor(i / 3) % 2) * 34 + 16, b = Math.floor(i / 3) * 64 + 36; x.fillStyle = dark; x.beginPath(); x.ellipse(a, b, 18, 12, 0, 0, 7); x.fill(); x.beginPath(); x.arc(a + 15, b - 13, 10, 0, 7); x.fill(); x.fillStyle = '#e0315c'; x.fillRect(a + 23, b - 16, 10, 6); }
         x.strokeStyle = '#1a183355'; x.lineWidth = 5; x.lineCap = 'round'; x.beginPath(); x.moveTo(26, 40); x.quadraticCurveTo(107, 66, 189, 40); x.stroke(); // шов кокетки
       }} />
       <Tube points={[[0, 2.1, 0], [0, 2.24, 0], [0, 2.36, 0]]} radius={0.17} color={skin} />

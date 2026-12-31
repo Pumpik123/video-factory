@@ -9,6 +9,7 @@
   },
   "music": 0.45,
   "duck": 0.85,
+  "flow": true,
   "scenes": [
     {
       "shot": "alive-bella",
@@ -26,7 +27,35 @@
           "gap": 0.1
         }
       ],
-      "sfx": []
+      "sfx": [
+        {
+          "name": "steps",
+          "shift": 0,
+          "gain": 0.5
+        },
+        {
+          "name": "creak",
+          "shift": 0.1,
+          "gain": 0.4
+        },
+        {
+          "name": "slam",
+          "shift": 0.62,
+          "gain": 1.6
+        },
+        {
+          "name": "ring",
+          "shift": 1.2,
+          "gain": 1.1
+        },
+        {
+          "name": "ring",
+          "line": 0,
+          "at": "end",
+          "shift": 0.0,
+          "gain": 0.8
+        }
+      ]
     },
     {
       "shot": "alive-phil",
@@ -46,7 +75,25 @@
           "style": "Dying on stage, tragic, weak, dramatic sigh."
         }
       ],
-      "sfx": []
+      "sfx": [
+        {
+          "name": "whoosh",
+          "shift": 0,
+          "gain": 0.6
+        },
+        {
+          "name": "lowbattery",
+          "shift": 0.03,
+          "gain": 1.1
+        },
+        {
+          "name": "thump",
+          "line": 1,
+          "at": "end",
+          "shift": 0.05,
+          "gain": 0.6
+        }
+      ]
     },
     {
       "shot": "alive-frida",
@@ -65,7 +112,25 @@
           "gap": 0.2
         }
       ],
-      "sfx": []
+      "sfx": [
+        {
+          "name": "whoosh",
+          "shift": 0,
+          "gain": 0.5
+        },
+        {
+          "name": "chill",
+          "shift": 0,
+          "gain": 0.7
+        },
+        {
+          "name": "slam",
+          "line": 0,
+          "at": "end",
+          "shift": -0.05,
+          "gain": 1.1
+        }
+      ]
     },
     {
       "shot": "alive-tony",
@@ -83,7 +148,27 @@
           "gap": 0.2
         }
       ],
-      "sfx": []
+      "sfx": [
+        {
+          "name": "toast",
+          "shift": 0.05,
+          "gain": 1.3
+        },
+        {
+          "name": "pop",
+          "line": 1,
+          "at": "start",
+          "shift": -0.08,
+          "gain": 1
+        },
+        {
+          "name": "ding",
+          "line": 1,
+          "at": "end",
+          "shift": 0.02,
+          "gain": 0.7
+        }
+      ]
     },
     {
       "shot": "alive-mike",
@@ -101,11 +186,31 @@
           "gap": 0.15
         }
       ],
-      "sfx": []
+      "sfx": [
+        {
+          "name": "ding",
+          "shift": 0.0,
+          "gain": 1.1
+        },
+        {
+          "name": "pop",
+          "line": 1,
+          "at": "start",
+          "shift": -0.2,
+          "gain": 0.9
+        },
+        {
+          "name": "shield",
+          "line": 1,
+          "at": "end",
+          "shift": 0.02,
+          "gain": 0.5
+        }
+      ]
     },
     {
       "shot": "alive-dolores",
-      "music": "happy",
+      "music": "sneaky",
       "tail": 0.3,
       "lines": [
         {
@@ -122,11 +227,31 @@
           "style": "Suddenly explodes, screaming at the top of her lungs, furious."
         }
       ],
-      "sfx": []
+      "sfx": [
+        {
+          "name": "bubble",
+          "shift": 0,
+          "gain": 1
+        },
+        {
+          "name": "bubbles",
+          "line": 0,
+          "at": "end",
+          "shift": 0,
+          "gain": 1.1
+        },
+        {
+          "name": "whistle",
+          "line": 1,
+          "at": "end",
+          "shift": -0.1,
+          "gain": 1.3
+        }
+      ]
     },
     {
       "shot": "alive-steve",
-      "music": "happy",
+      "music": "run",
       "tail": 0.3,
       "lines": [
         {
@@ -147,11 +272,43 @@
           "say": "Oh. Toast."
         }
       ],
-      "sfx": []
+      "sfx": [
+        {
+          "name": "whoosh",
+          "shift": 0,
+          "gain": 1.1
+        },
+        {
+          "name": "chirp",
+          "shift": 0.2,
+          "gain": 1
+        },
+        {
+          "name": "alarm",
+          "line": 1,
+          "at": "end",
+          "shift": -0.02,
+          "gain": 1.3
+        },
+        {
+          "name": "scratch",
+          "line": 1,
+          "at": "end",
+          "shift": 0.33,
+          "gain": 0.7
+        },
+        {
+          "name": "pop",
+          "line": 2,
+          "at": "start",
+          "shift": -0.12,
+          "gain": 0.8
+        }
+      ]
     },
     {
       "shot": "alive-rowan",
-      "music": "happy",
+      "music": "sneaky",
       "tail": 0.3,
       "lines": [
         {
@@ -165,11 +322,31 @@
           "gap": 0.15
         }
       ],
-      "sfx": []
+      "sfx": [
+        {
+          "name": "glitch",
+          "shift": 0,
+          "gain": 1.3
+        },
+        {
+          "name": "blink",
+          "line": 0,
+          "at": "end",
+          "shift": 0,
+          "gain": 0.7
+        },
+        {
+          "name": "drop",
+          "line": 1,
+          "at": "end",
+          "shift": 0,
+          "gain": 0.6
+        }
+      ]
     },
     {
       "shot": "alive-walter",
-      "music": "happy",
+      "music": "sneaky",
       "tail": 0.3,
       "lines": [
         {
@@ -179,11 +356,29 @@
           "say": "Walter. Back in my day, we had a C D drive."
         }
       ],
-      "sfx": []
+      "sfx": [
+        {
+          "name": "fan",
+          "shift": 0,
+          "gain": 2.2
+        },
+        {
+          "name": "creak",
+          "shift": 0,
+          "gain": 0.5
+        },
+        {
+          "name": "fan",
+          "line": 0,
+          "at": "end",
+          "shift": -0.2,
+          "gain": 1.6
+        }
+      ]
     },
     {
       "shot": "alive-wanda",
-      "music": "happy",
+      "music": "sneaky",
       "tail": 0.3,
       "lines": [
         {
@@ -197,11 +392,31 @@
           "gap": 0.3
         }
       ],
-      "sfx": []
+      "sfx": [
+        {
+          "name": "tense",
+          "shift": 0,
+          "gain": 1
+        },
+        {
+          "name": "splat",
+          "line": 0,
+          "at": "end",
+          "shift": 0.02,
+          "gain": 0.8
+        },
+        {
+          "name": "blink",
+          "line": 1,
+          "at": "end",
+          "shift": 0.02,
+          "gain": 0.6
+        }
+      ]
     },
     {
       "shot": "alive-greta",
-      "music": "happy",
+      "music": "sad",
       "tail": 0.3,
       "lines": [
         {
@@ -215,7 +430,25 @@
           "gap": 0.2
         }
       ],
-      "sfx": []
+      "sfx": [
+        {
+          "name": "whoosh",
+          "shift": 0,
+          "gain": 0.6
+        },
+        {
+          "name": "ratchet",
+          "shift": 0.02,
+          "gain": 0.9
+        },
+        {
+          "name": "thump",
+          "line": 1,
+          "at": "end",
+          "shift": -0.1,
+          "gain": 0.8
+        }
+      ]
     },
     {
       "shot": "alive-vincent",
@@ -233,7 +466,27 @@
           "gap": 0.2
         }
       ],
-      "sfx": []
+      "sfx": [
+        {
+          "name": "shield",
+          "shift": 0,
+          "gain": 1.3
+        },
+        {
+          "name": "shield",
+          "line": 0,
+          "at": "end",
+          "shift": 0.0,
+          "gain": 0.7
+        },
+        {
+          "name": "ding",
+          "line": 1,
+          "at": "end",
+          "shift": 0.02,
+          "gain": 0.4
+        }
+      ]
     },
     {
       "shot": "alive-kevin",
@@ -251,11 +504,36 @@
           "gap": 0.2
         }
       ],
-      "sfx": []
+      "sfx": [
+        {
+          "name": "pop",
+          "shift": 0.05,
+          "gain": 1
+        },
+        {
+          "name": "fanfare",
+          "shift": 0.12,
+          "gain": 1.1
+        },
+        {
+          "name": "beepscan",
+          "line": 0,
+          "at": "end",
+          "shift": -0.02,
+          "gain": 1.1
+        },
+        {
+          "name": "jump",
+          "line": 1,
+          "at": "end",
+          "shift": 0,
+          "gain": 0.8
+        }
+      ]
     },
     {
       "shot": "alive-otis",
-      "music": "happy",
+      "music": "sneaky",
       "tail": 0.3,
       "lines": [
         {
@@ -269,12 +547,32 @@
           "gap": 0.25
         }
       ],
-      "sfx": []
+      "sfx": [
+        {
+          "name": "fridge-ding",
+          "shift": 0,
+          "gain": 1.1
+        },
+        {
+          "name": "hum",
+          "line": 0,
+          "at": "end",
+          "shift": 0,
+          "gain": 1
+        },
+        {
+          "name": "fridge-ding",
+          "line": 1,
+          "at": "end",
+          "shift": 0.02,
+          "gain": 0.8
+        }
+      ]
     },
     {
       "shot": "alive-freeze",
       "music": "run",
-      "tail": 1.0,
+      "tail": 1.6,
       "lines": [
         {
           "who": "bella",
@@ -283,7 +581,76 @@
           "say": "Freeze!"
         }
       ],
-      "sfx": []
+      "sfx": [
+        {
+          "name": "ring",
+          "shift": 0,
+          "gain": 0.6
+        },
+        {
+          "name": "sting",
+          "line": 0,
+          "at": "end",
+          "shift": 0.03,
+          "gain": 0.8
+        },
+        {
+          "name": "chop",
+          "line": 0,
+          "at": "end",
+          "shift": 0.2,
+          "gain": 0.8
+        },
+        {
+          "name": "chop",
+          "line": 0,
+          "at": "end",
+          "shift": 0.37,
+          "gain": 0.8
+        },
+        {
+          "name": "sting",
+          "line": 0,
+          "at": "end",
+          "shift": 0.54,
+          "gain": 0.8
+        },
+        {
+          "name": "chop",
+          "line": 0,
+          "at": "end",
+          "shift": 0.7100000000000001,
+          "gain": 0.8
+        },
+        {
+          "name": "chop",
+          "line": 0,
+          "at": "end",
+          "shift": 0.8800000000000001,
+          "gain": 0.8
+        },
+        {
+          "name": "sting",
+          "line": 0,
+          "at": "end",
+          "shift": 1.05,
+          "gain": 0.8
+        },
+        {
+          "name": "chop",
+          "line": 0,
+          "at": "end",
+          "shift": 1.2200000000000002,
+          "gain": 0.8
+        },
+        {
+          "name": "chop",
+          "line": 0,
+          "at": "end",
+          "shift": 1.3900000000000001,
+          "gain": 0.8
+        }
+      ]
     },
     {
       "shot": "alive-owner",
@@ -301,7 +668,63 @@
           "gap": 1.7
         }
       ],
-      "sfx": []
+      "sfx": [
+        {
+          "name": "off",
+          "shift": 0.26,
+          "gain": 0.8
+        },
+        {
+          "name": "click",
+          "shift": 0.55,
+          "gain": 1.3
+        },
+        {
+          "name": "creak",
+          "shift": 0.65,
+          "gain": 0.8
+        },
+        {
+          "name": "steps",
+          "shift": 0.85,
+          "gain": 0.5
+        },
+        {
+          "name": "vacuum",
+          "line": 0,
+          "at": "end",
+          "shift": 0.25,
+          "gain": 0.45
+        },
+        {
+          "name": "blink",
+          "line": 1,
+          "at": "start",
+          "shift": -0.3,
+          "gain": 0.9
+        },
+        {
+          "name": "jump",
+          "line": 1,
+          "at": "end",
+          "shift": 0.12,
+          "gain": 0.8
+        },
+        {
+          "name": "land",
+          "line": 1,
+          "at": "end",
+          "shift": 0.45,
+          "gain": 1.1
+        },
+        {
+          "name": "fanfare",
+          "line": 1,
+          "at": "end",
+          "shift": 0.5,
+          "gain": 0.9
+        }
+      ]
     }
   ]
 }

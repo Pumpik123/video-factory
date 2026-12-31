@@ -79,7 +79,7 @@ export const Living = ({night = 0, window: win = true, picture = true, children}
 );
 
 /** Крошка хлеба: светлый мякиш и полоска корочки. */
-const Crumb = ({at, size = 1, seed}: {at: V3; size?: number; seed: number}) => (
+export const Crumb = ({at, size = 1, seed}: {at: V3; size?: number; seed: number}) => (
   <group position={at} rotation={[seed * 0.4, seed * 2, seed * 0.3]} scale={size}>
     <Box size={[0.27, 0.19, 0.22]} radius={0.07} color="#ffe0a0" outline={0.025} rough={0.95} />
     <Box size={[0.285, 0.08, 0.235]} radius={0.035} color="#b8692c" at={[0, 0.075, 0]} rough={0.95} />

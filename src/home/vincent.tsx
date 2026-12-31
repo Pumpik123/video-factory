@@ -12,7 +12,7 @@ type Pair = {left: Arm; right: Arm};
 const C: V3 = [0, 3.05, 0];
 const hips: Pair = {left: {to: [-1.72, -1.35, 0.5], bend: [-0.5, 0, 0.1], hand: 'fist'}, right: {to: [1.72, -1.35, 0.5], bend: [0.5, 0, 0.1], hand: 'fist'}};
 /** Рука поправляет «причёску» на раме. */
-const groom = (t: number): Pair => ({left: hips.left, right: {to: [1.0 + Math.sin(t * 7) * 0.09, 2.45, 0.55], bend: [1.05, 0.2, 0.1], turn: 0.7}});
+export const groom = (t: number): Pair => ({left: hips.left, right: {to: [1.0 + Math.sin(t * 7) * 0.09, 2.45, 0.55], bend: [1.05, 0.2, 0.1], turn: 0.7}});
 const hurt: Pair = {left: hips.left, right: {to: [0.55, -1.15, 0.7], bend: [0.75, -0.35, 0.2], turn: 1.2}};
 const shrug: Pair = {left: {to: [-2.0, 0.15, 0.7], bend: [-0.15, -0.5, 0], turn: 0.7}, right: {to: [2.0, 0.15, 0.7], bend: [0.15, -0.5, 0], turn: -0.7}};
 
