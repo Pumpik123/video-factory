@@ -19,7 +19,7 @@
         {
           "who": "bella",
           "text": "He's gone! Everybody, wake up!",
-          "gap": 1.5,
+          "gap": 2.05,
           "tempo": 1.07
         },
         {
@@ -33,21 +33,21 @@
         {
           "name": "steps",
           "shift": 0,
-          "gain": 0.5
+          "gain": 0.7
         },
         {
           "name": "creak",
-          "shift": 0.1,
+          "shift": 0.6,
           "gain": 0.4
         },
         {
           "name": "slam",
-          "shift": 0.62,
+          "shift": 1.2,
           "gain": 1.6
         },
         {
           "name": "ring",
-          "shift": 1.2,
+          "shift": 1.75,
           "gain": 1.1
         },
         {

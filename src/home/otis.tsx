@@ -180,17 +180,19 @@ const shaft = (c: Context): Staged => {
 /** Номер этажа на табличке. */
 const Label3 = ({text, at}: {text: string; at: V3}) => <group position={at}><Box size={[0.46, 0.46, 0.05]} radius={0.02} color="#3a3560" /><Decal w={0.42} h={0.42} px={[96, 96]} at={[0, 0, 0.035]} draw={(x) => { x.fillStyle = '#ffd23f'; x.font = '800 78px Rubik'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 48, 52); }} /></group>;
 
-/** Сосед со спины, в пижаме. Начало координат на полу между тапками. gaze: насколько голова задрана к табло. */
-export const Neighbor = ({kind, skin, hair, style, gaze = 0, lean = 0, tap = 0}: {kind: 0 | 1 | 2 | 3; skin: string; hair: string; style: 'short' | 'bun' | 'curly'; gaze?: number; lean?: number; tap?: number}) => {
+/** Сосед со спины, в пижаме. Начало координат на полу между тапками. gaze: насколько голова задрана к табло, walk: фаза шага. */
+export const Neighbor = ({kind, skin, hair, style, gaze = 0, lean = 0, tap = 0, walk}: {kind: 0 | 1 | 2 | 3; skin: string; hair: string; style: 'short' | 'bun' | 'curly'; gaze?: number; lean?: number; tap?: number; walk?: number}) => {
   const [main, dark] = PJ[kind];
+  // шаг от зрителя: стопа ходит вдоль z, рука качается навстречу
+  const stride = (s: number) => { const a = (walk ?? 0) + (s > 0 ? Math.PI : 0), on = walk === undefined ? 0 : 1; return {z: Math.cos(a) * 0.34 * on, y: Math.max(0, Math.sin(a)) * 0.2 * on}; };
   return (
     <group rotation={[0, 0, lean]}>
       {[-1, 1].map((s) => <group key={s}>
-        <Tube points={[[s * 0.24, 0.95, 0], [s * 0.25, 0.5, 0], [s * 0.25, 0.14, 0]]} radius={0.17} color={kind === 3 ? '#3f6fd1' : main} />
-        <Box size={[0.36, 0.17, 0.52]} radius={0.08} color={kind === 3 ? '#ffd23f' : dark} at={[s * 0.26, 0.09 + (s > 0 ? tap * 0.05 : 0), -0.06]} turn={[s > 0 ? tap * 0.3 : 0, 0, 0]} outline={LINE} />
+        <Tube points={[[s * 0.24, 0.95, 0], [s * 0.25, 0.5 + stride(s).y * 0.6, stride(s).z * 0.35 - stride(s).y * 0.5], [s * 0.25, 0.14 + stride(s).y, stride(s).z]]} radius={0.17} color={kind === 3 ? '#3f6fd1' : main} />
+        <Box size={[0.36, 0.17, 0.52]} radius={0.08} color={kind === 3 ? '#ffd23f' : dark} at={[s * 0.26, 0.09 + stride(s).y + (s > 0 ? tap * 0.05 : 0), -0.06 + stride(s).z]} turn={[(s > 0 ? tap * 0.3 : 0) - stride(s).y * 1.6, 0, 0]} outline={LINE} />
         {/* рукава отдельно от спины */}
-        <Tube points={[[s * 0.47, 2.0, 0], [s * 0.62, 1.6, 0.02], [s * 0.6, 1.16, 0.02]]} radius={0.13} color={main} round />
-        <Blob at={[s * 0.6, 1.0, 0.03]} scale={[0.12, 0.14, 0.12]} color={skin} />
+        <Tube points={[[s * 0.47, 2.0, 0], [s * 0.62, 1.6, 0.02 - stride(s).z * 0.3], [s * 0.6, 1.16, 0.02 - stride(s).z * 0.9]]} radius={0.13} color={main} round />
+        <Blob at={[s * 0.6, 1.0, 0.03 - stride(s).z * 1.1]} scale={[0.12, 0.14, 0.12]} color={skin} />
       </group>)}
       <Box size={[0.98, 1.36, 0.52]} radius={0.2} color={main} at={[0, 1.5, 0]} outline={LINE} />
       <Decal w={0.86} h={1.24} px={[215, 310]} at={[0, 1.5, 0.265]} draw={(x) => {

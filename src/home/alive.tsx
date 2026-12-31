@@ -46,9 +46,9 @@ const Shout = ({t, at, lines, top, size = 118}: {t: number; at: number; lines: s
 const whip = (t: number, side: 1 | -1 = 1) => side * 2.4 * (1 - go(t, 0, 0.24, Easing.out(Easing.cubic)));
 
 const SHOE = '#ffd23f', DENIM = '#3f6fd1';
-/** Ноги хозяина до пояса, остальное выше кадра. Идут вдоль z. walk: фаза шага, back: спиной к зрителю. */
-const Legs = ({walk = 0, moving = 1, back = false, jump = 0}: {walk?: number; moving?: number; back?: boolean; jump?: number}) => (
-  <group rotation={[0, back ? Math.PI : 0, 0]} position={[0, jump, 0]}>
+/** Ноги хозяина до пояса, остальное выше кадра. Идут вдоль z. walk: фаза шага. */
+const Legs = ({walk = 0, moving = 1, jump = 0}: {walk?: number; moving?: number; jump?: number}) => (
+  <group position={[0, jump, 0]}>
     {[-1, 1].map((s) => {
       const a = walk + (s > 0 ? Math.PI : 0), z = Math.cos(a) * 0.75 * moving, y = Math.max(0, Math.sin(a)) * 0.45 * moving;
       return (
@@ -98,13 +98,13 @@ const Mat = ({x = 0}: {x?: number}) => <group position={[x, 0.05, -1.9]}><Box si
 
 /** 1. Дверь захлопнулась, Белла распахивает глаза. */
 const bella = (c: Context): Staged => {
-  const {scene, t, fps, end} = c, [gone, me] = scene.lines, CUT = 0.95, SLAM = 0.62;
+  const {scene, t, fps, end} = c, [gone, me] = scene.lines, CUT = 1.5, SLAM = 1.2;
   if (t < CUT) {
-    const shut = go(t, 0.2, SLAM, Easing.in(Easing.quad)), out = go(t, 0, 0.42, Easing.linear);
+    const shut = go(t, 0.72, SLAM, Easing.in(Easing.quad)), out = go(t, 0, 1, Easing.linear);
     return {
-      ...DAY, sky: '#f0c987', fill: ['#ffe2a8', 1.8, [0, 5, 0]], camera: [0.7, 2.6, 11.5], look: [0, 3.9, -3], roll: ring(t, SLAM, 40, 7) * 0.05,
-      node: <Hall open={0.8 * (1 - shut)}><Mat />{t < SLAM && <group position={[0.35, 0, mix(-4.3, -6.4, out)]}><Legs back walk={t * 13} /></group>}<Burst t={t} from={SLAM} at={[0, 0.4, -3.4]} color={['#fff', '#ffe9c0']} n={16} size={0.08} /></Hall>,
-      over: <Shout t={t} at={0.001} lines={['WHEN YOU', 'LEAVE HOME...']} top={260} />,
+      ...DAY, sky: '#f0c987', fill: ['#ffe2a8', 1.8, [0, 5, 0]], camera: [1.1, 3, 14.5], look: [0, 3.7, -3], roll: ring(t, SLAM, 40, 7) * 0.05,
+      node: <Hall open={1 - shut}><Mat />{t < SLAM && <group position={[0.1, Math.abs(Math.sin(t * 11)) * 0.1, mix(-3.4, -6.6, out)]} scale={2.35}><Neighbor kind={3} skin="#f0b48c" hair="#5b3426" style="short" walk={t * 11} lean={Math.sin(t * 11) * 0.03} /></group>}<Burst t={t} from={SLAM} at={[0, 0.4, -3.4]} color={['#fff', '#ffe9c0']} n={16} size={0.08} /></Hall>,
+      over: <Shout t={t} at={-0.3} lines={['WHEN YOU', 'LEAVE HOME...']} top={1400} />,
     };
   }
   const wake = CUT + 0.25, loud = t > wake ? 1 : 0, {nod} = talk(c, 'bella'), hop = Math.abs(Math.sin(t * 8)) * 0.35 * loud, ruin = inside(me, 0.42), on = t > gone.start - 0.1 && t < gone.end + 0.05 ? 1 : 0;
