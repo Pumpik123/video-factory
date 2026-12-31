@@ -50,10 +50,10 @@ const toast = (c: Context): Staged => {
     ...DAY, sky: '#ffd9a8', ambient: [alarm ? '#ffc0b0' : '#fff0e0', 1.4], fill: [alarm ? '#ff3b4e' : '#fff2d0', alarm ? 2 + siren(t) * 4 : 1.2, [0, 5, 4]], camera: [mix(-0.7, 0.4, go(t, 0, end)), 4.1, mix(11.8, 10.8, calm)], look: [0, mix(3.75, 3.9, calm), 0], roll: alarm * Math.sin(t * 40) * 0.012,
     node: (
       <>
-        <Galley day={1} hour={8} />
+        <Galley day={1} hour={8} pane={0.85} />
         <Box size={[3.5, 2.05, 2]} radius={0.08} color="#e8716a" at={[0, 1.03, -1.2]} /><Box size={[3.62, 0.24, 2.3]} radius={0.08} color="#fff4e0" at={[0, 2.16, -1.15]} outline={0.03} />
-        <Waves t={t} at={[0.05, 5.6, -2.05]} power={alarm} />
-        <group position={[0.05 + alarm * Math.sin(t * 60) * 0.03, 5.6, -1.95]} rotation={[0.12 + nod * 0.5, 0, 0]} scale={0.74}><Detector face={face} lit={alarm * siren(t)} limbs={alarm ? panic(t) : calm > 0 ? {left: REST.left, right: {to: mix3([1.75, -1.25, 0.35], [0.85, 1.25, 0.6], calm), bend: [0.8, 0.1, 0], turn: 0.9}} : REST} /></group>
+        <Waves t={t} at={[0.05, 5.6, -1.75]} power={alarm} />
+        <group position={[0.05 + alarm * Math.sin(t * 60) * 0.03, 5.6, -1.65]} rotation={[0.12 + nod * 0.5, 0, 0]} scale={0.74}><Detector face={face} lit={alarm * siren(t)} limbs={alarm ? panic(t) : calm > 0 ? {left: REST.left, right: {to: mix3([1.75, -1.25, 0.35], [0.85, 1.25, 0.6], calm), bend: [0.8, 0.1, 0], turn: 0.9}} : REST} /></group>
         <group position={[0, 2.28 + tony.bob, -0.75]} rotation={[tony.nod - 0.05, 0, 0]} scale={0.74}>
           <Toaster face={boss} toast={keys(t, [[0.1, 0], [0.25, 0.9], [0.45, 0.6]])} limbs={t > its.start - 0.15 ? {left: {to: [-1.55, 0.4, 0.75], bend: [-0.4, 0, 0], hand: 'fist'}, right: {to: [1.75, 1.75, 0.6], bend: [0.3, -0.3, 0], hand: 'point', turn: 0.75 + Math.sin(t * 9) * 0.12}} : {}} />
         </group>
@@ -146,7 +146,7 @@ const towel = (c: Context): Staged => {
 /** Спальня ночью: кровать, под одеялом кто-то спит. */
 const Sleepy = ({t, awake = 0, hour = '3:00', glow = 0}: {t: number; awake?: number; hour?: string; glow?: number}) => (
   <group>
-    <Living night={1} window={false} picture={false}><group scale={0.62} position={[-2.35, 4.7, -3.7]}><Window day={0} at={[0, 0, 0]} /></group></Living>
+    <Living night={1} window={false} picture={false}><group scale={0.62} position={[-2.8, 4.7, -3.7]}><Window day={0} at={[0, 0, 0]} /></group></Living>
     <Box size={[4.6, 2.4, 0.3]} radius={0.12} color="#8a5a44" at={[0, 1.2, -3.1]} outline={LINE} />
     <Box size={[4.3, 0.8, 4.2]} radius={0.25} color="#f3ecff" at={[0, 0.65, -0.9]} outline={LINE} />
     <Box size={[2.1, 0.5, 1.0]} radius={0.22} color="#fff" at={[0, 1.25, -2.3]} outline={LINE} />
