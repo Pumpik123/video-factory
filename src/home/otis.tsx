@@ -6,7 +6,7 @@ import {Box, Decal, INK, LINE, Phone, Tube, type Arm} from './Hero';
 import {Burst, Icon, inside, OwnerHand, OwnerHead, Rising, talk} from './kit';
 import {drawFace, LOOKS, type FaceState} from './faces';
 import {Vacuum} from './kevin';
-import {Alarm, Laptop, Router} from './models';
+import {Alarm, Laptop} from './models';
 import {CallButton, Detector, Kettle, Lift, Mirror} from './newcomers';
 import {clamp, faceAt, go, keys, mix, pop, ring, type V3} from './motion';
 import {heat} from './dolores';
@@ -257,7 +257,6 @@ const all = (c: Context): Staged => {
   const phil = faceAt(scene, 'phil', t, fps, [[0, 'surprise'], [charger.start, 'fear'], [mad.start, 'surprise'], [trouble, 'special']], {look: t > mad.start && t < floor.start ? [0.8, 0.1] : look(0.1, -0.9)});
   const dolores = faceAt(scene, 'dolores', t, fps, [[0, 'calm'], [charger.start, 'tired'], [charger.end - 0.1, 'special'], [mad.start - 0.04, 'anger'], [mad.end + 0.15, 'hurt'], [trouble, 'anger']]);
   const vincent = faceAt(scene, 'vincent', t, fps, [[0, 'special'], [mad.start, 'surprise'], [floor.start, 'sarcasm']]), steve = faceAt(scene, 'steve', t, fps, [[0, 'surprise'], [mad.start, 'fear'], [trouble, 'special']]);
-  const rowan = faceAt(scene, 'rowan', t, fps, [[0, 'calm'], [mad.start, 'fear']]);
   return {
     ...lobby(), fill: [boom > 0.3 ? '#ff4d3a' : late ? '#ffd23f' : '#ffd9a0', 1.7 + boom * 3, [0, 3, 6]], camera: [mix(-0.7, 0.35, go(t, 0, end)), 3.1, mix(12.8, 11.6, go(t, 0.2, floor.end))], look: [0, 1.75, 0], roll: jolt * 0.5 + ring(t, trouble, 20, 6) * 0.03,
     node: (
@@ -266,13 +265,12 @@ const all = (c: Context): Staged => {
           <>
             <group position={[0.1, 2.35, -2.75]} scale={0.36}><Mirror face={vincent} /></group>
             <group position={[-1.0, 2.8, -1.5]} rotation={[0.35, 0.15, 0]} scale={0.31}><Detector face={steve} lit={late ? 0.5 + 0.5 * Math.sin(t * 20) : 0} /></group>
-            <group position={[0.98, 0.05, -2.0]} scale={0.42}><Router face={rowan} limbs={{left: {to: [-1.7, 0.8, 0.5], bend: [-0.2, 0, 0]}, right: {to: [1.6, 1.6, 0.4], bend: [0.3, 0, 0]}}} /></group>
             <group position={[-0.98, 0.05 + p.bob, -1.35]} rotation={[p.nod, 0.12, p.on * Math.sin(t * 24) * 0.02]} scale={0.55}><Phone face={phil} screen={{percent: 1, blink: Math.sin(t * 14) > 0.6}} glow={0} limbs={{left: {to: p.on ? [-0.75, 2.35, 0.4] : [-0.98, 0.9, 0.4], bend: [-0.35, 0, 0]}, right: {to: p.on ? [0.8, 2.35, 0.4] : [1.05, 0.9, 0.4], bend: [0.35, 0, 0]}, feet: [[-0.32, 0.1, 0], [0.32, 0.1, 0]]}} /></group>
             <group position={[0.72 + jolt, 0.05, -1.15]} rotation={[0, -0.12, 0]} scale={0.46}><Kettle face={dolores} skin={heat(boom || (late ? 0.35 : 0.15))} lid={boom * (0.7 + Math.sin(t * 38) * 0.3)} limbs={boom > 0.3 ? {left: {to: [-1.6, 2.9, 0.6], bend: [-0.4, -0.3, 0], hand: 'fist'}, right: {to: [1.7, 2.9, 0.6], bend: [0.4, -0.3, 0], hand: 'fist'}} : {left: {to: [-1.15, 0.95, 1.15], bend: [-0.5, 0, 0.1], hand: 'fist'}, right: {to: [1.15, 0.95, 1.15], bend: [0.5, 0, 0.1], hand: 'fist'}}} /></group>
-            <group position={[-0.28, 0.05 + k.bob, -0.55]} rotation={[-k.on * 0.12, 0, 0]} scale={0.36}><Vacuum face={kevin} spin={t * 6} limbs={{left: {to: [-1.75, 0.5, 0.9], bend: [-0.2, -0.1, 0]}, right: k.on || late ? {to: [1.8, 1.95 + Math.sin(t * 14) * 0.15, 0.7], bend: [0.25, -0.35, 0], turn: -0.3} : {to: [1.75, 0.5, 0.9], bend: [0.2, -0.1, 0]}}} /></group>
+            <group position={[-0.42, 0.05 + k.bob, -0.55]} rotation={[-k.on * 0.12, 0, 0]} scale={0.36}><Vacuum face={kevin} spin={t * 6} limbs={{left: {to: [-1.75, 0.5, 0.9], bend: [-0.2, -0.1, 0]}, right: k.on || late ? {to: [1.3, 1.5 + Math.sin(t * 14) * 0.12, 0.95], bend: [0.45, -0.2, 0.1], turn: -0.2} : {to: [1.75, 0.5, 0.9], bend: [0.2, -0.1, 0]}}} /></group>
           </>
         } /></group>
-        {late && <Sign at={[0, -1.25, 1.8]} text="TROUBLE!" color="#e0315c" w={3.5} size={0.9 * pop(t, floor.end - 0.05) || 0.001} turn={-0.05 + Math.sin(t * 24) * 0.02} />}
+        {late && <Sign at={[0, 0.42, 4.5]} text="TROUBLE!" color="#e0315c" w={3.5} size={0.6 * pop(t, floor.end - 0.05) || 0.001} turn={-0.05 + Math.sin(t * 24) * 0.02} />}
         <Burst t={t} from={floor.end - 0.05} at={[0, 0.2, 2.2]} color={['#ffd23f', '#ff5d93', '#7a5cff', '#3ce07f']} n={30} size={0.09} />
       </Landing>
     ),
