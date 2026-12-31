@@ -2,7 +2,7 @@
 
 export type Mood = 'calm' | 'joy' | 'anger' | 'sad' | 'fear' | 'surprise' | 'sarcasm' | 'hurt' | 'tired' | 'special';
 export type Mouth = 'X' | 'M' | 'e' | 'A' | 'O' | 'E' | 'F';
-export type HeroName = 'phil' | 'frida' | 'tony' | 'rowan' | 'bella' | 'wanda' | 'mike' | 'walter' | 'kevin';
+export type HeroName = 'phil' | 'frida' | 'tony' | 'rowan' | 'bella' | 'wanda' | 'mike' | 'walter' | 'kevin' | 'steve' | 'greta' | 'dolores' | 'vincent' | 'otis';
 
 /** open: насколько открыт глаз; tilt: наклон века (плюс злость, минус грусть); brow*: высота и наклон бровей; smile: углы рта; gap: приоткрытый рот. */
 type Pose = {
@@ -45,6 +45,16 @@ export const LOOKS: Record<HeroName, Look> = {
     special: {openL: 0.95, openR: 0.02, low: 0.2, browL: 24, browR: -8, smile: 1, gap: 0.42, wide: 1.1, teeth: 1, skew: 0.2}},
   kevin: {skin: '#7fe3a4', iris: '#1d4f8f', brow: '#1f5a3c', browWidth: 11, eyeW: 64, eyeH: 70, eyeX: 120, pupil: 40, lid: 0, mouthW: 54,
     special: {openL: 1.16, openR: 1.16, pupil: 1.3, y: -0.15, browL: 18, browR: 18, browTilt: -0.12, smile: 1, gap: 0.62, wide: 1.1, teeth: 0}},
+  steve: {skin: '#fff3dc', iris: '#2f7d4f', brow: '#6b5a44', browWidth: 9, eyeW: 82, eyeH: 90, eyeX: 90, pupil: 22, lid: 0, mouthW: 44,
+    special: {openL: 1.2, openR: 1.2, pupil: 0.45, browL: 34, browR: 34, browTilt: -0.45, smile: -0.5, gap: 1.5, wide: 1.7, teeth: 1}},
+  greta: {skin: '#f07ba0', iris: '#2d4a7a', brow: '#3b1c3a', browWidth: 24, eyeW: 58, eyeH: 50, eyeX: 78, pupil: 24, lid: 0.16, mouthW: 78,
+    special: {openL: 0.7, openR: 0.7, tilt: -0.25, y: -0.9, x: 0.5, browL: 14, browR: 14, browTilt: -0.35, smile: -0.25, wide: 0.6}},
+  dolores: {skin: '#ffb39e', iris: '#8a2f6b', brow: '#5a1f2e', browWidth: 11, eyeW: 66, eyeH: 62, eyeX: 80, pupil: 27, lid: 0.06, lashes: true, mouthW: 72, lip: '#b5173a',
+    special: {openL: 0.8, openR: 0.8, tilt: 0.35, pupil: 0.55, browL: -16, browR: -16, browTilt: 0.45, smile: -0.35, wide: 0.42}},
+  vincent: {skin: '#cfe6f7', iris: '#5b4a9c', brow: '#3a2a22', browWidth: 15, eyeW: 64, eyeH: 48, eyeX: 80, pupil: 25, lid: 0.24, mouthW: 76,
+    special: {openL: 0.55, openR: 0.7, x: -0.5, y: -0.3, browL: 6, browR: 34, browTilt: 0.05, smile: 0.75, skew: 0.5, wide: 0.8}},
+  otis: {skin: '#d99a72', iris: '#3d3a6b', brow: '#f2ede4', browWidth: 22, eyeW: 62, eyeH: 50, eyeX: 84, pupil: 24, lid: 0.3, mouthW: 88,
+    special: {openL: 0.6, openR: 0.6, x: 0.9, y: -0.35, browL: 14, browR: 14, browTilt: -0.12, smile: 0.4, wide: 0.7}},
   walter: {skin: '#b9b2a3', iris: '#4c5a66', brow: '#f4f2ec', browWidth: 30, eyeW: 54, eyeH: 52, eyeX: 78, pupil: 22, lid: 0.22, bags: true, mouthW: 82,
     special: {openL: 0.75, openR: 0.18, browL: 6, browR: -20, browTilt: 0.28, smile: -0.7, skew: -0.3, wide: 0.9}},
 };

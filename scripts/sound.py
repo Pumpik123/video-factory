@@ -118,6 +118,10 @@ EFFECTS = {
     "vacuum": lambda: noise(1.8, 500, 3000) * .55 * np.minimum(1, clock(1.8) * 5) * np.minimum(1, (1.8 - clock(1.8)) * 3) * .28,
     "beepscan": lambda: layer(*[(i * .16, beep(1250 + 160 * i, .07)) for i in range(5)]) * .22,
     "chirp": lambda: beep(3100, .09) * .45,
+    # чайник
+    "whistle": lambda: (sweep(1500, 2700, 1.2, .5) * .5 + noise(1.2, 2000, 7000) * .5) * (.85 + .15 * np.sin(2 * np.pi * 11 * clock(1.2))) * bump(1.2) ** .4 * .35,
+    "crackle": lambda: layer(*[(rng.random() * 1.1, sweep(500 + 700 * rng.random(), 160, .05) * fall(.05, 60)) for _ in range(46)]) * .3,
+    "pour": lambda: noise(1.8, 500, 3500) * (.7 + .3 * np.sin(2 * np.pi * 9 * clock(1.8))) * bump(1.8) ** .4 * .3,
 }
 
 

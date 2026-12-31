@@ -59,14 +59,14 @@ export const Vacuum = ({face, limbs = {}, spin = 0, light = '#fff27a', children}
   );
 };
 
-const cheer = (t: number): {left: Arm; right: Arm} => ({
+export const cheer = (t: number): {left: Arm; right: Arm} => ({
   left: {to: [-1.95, 1.95 + Math.sin(t * 13) * 0.12, 0.7], bend: [-0.25, -0.35, 0], turn: 0.35 + Math.sin(t * 13) * 0.3},
   right: {to: [1.95, 1.95 + Math.cos(t * 13) * 0.12, 0.7], bend: [0.25, -0.35, 0], turn: -0.35 - Math.cos(t * 13) * 0.3},
 });
 const WOOD = ['#d99a63', '#cf8e57', '#e0a56f', '#c98650'];
 
 /** Гостиная: деревянный пол на высоте 0. */
-const Living = ({night = 0, window: win = true, picture = true, children}: {night?: number; window?: boolean; picture?: boolean; children?: ReactNode}) => (
+export const Living = ({night = 0, window: win = true, picture = true, children}: {night?: number; window?: boolean; picture?: boolean; children?: ReactNode}) => (
   <group>
     <mesh position={[0, 5, -4]} receiveShadow><planeGeometry args={[40, 24]} /><meshStandardMaterial color={night ? '#4a4f9e' : '#ffb7a0'} roughness={1} /></mesh>
     {Array.from({length: 9}, (_, i) => <mesh key={i} position={[(i - 4) * 1.7, 5, -3.98]}><planeGeometry args={[0.5, 24]} /><meshStandardMaterial color={night ? '#5157ab' : '#ffc4ae'} roughness={1} /></mesh>)}
