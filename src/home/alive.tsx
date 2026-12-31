@@ -17,6 +17,7 @@ import {Detector, Kettle, Lift, Mirror, Treadmill} from './newcomers';
 import {Landing, lobby, Neighbor, WALL} from './otis';
 import {Bedroom, Cylinder, Kitchen, Window} from './rooms';
 import {blinkLights, Living as Lounge, movie} from './rowan';
+import {Sneaker} from './Sneaker';
 import {DAY, NIGHT, type Context, type Staged} from './shots';
 import {panic, Waves} from './steve';
 import {Slice} from './tony';
@@ -45,7 +46,7 @@ const Shout = ({t, at, lines, top, size = 118}: {t: number; at: number; lines: s
 /** Рывок камеры в начале сцены: она перелетает из комнаты в комнату. */
 const whip = (t: number, side: 1 | -1 = 1) => side * 2.4 * (1 - go(t, 0, 0.24, Easing.out(Easing.cubic)));
 
-const SHOE = '#ffd23f', DENIM = '#3f6fd1';
+const DENIM = '#3f6fd1';
 /** Ноги хозяина до пояса, остальное выше кадра. Идут вдоль z. walk: фаза шага. */
 const Legs = ({walk = 0, moving = 1, jump = 0}: {walk?: number; moving?: number; jump?: number}) => (
   <group position={[0, jump, 0]}>
@@ -55,12 +56,9 @@ const Legs = ({walk = 0, moving = 1, jump = 0}: {walk?: number; moving?: number;
         <group key={s}>
           <Tube points={[[s * 0.62, 10, 0], [s * 0.7, 4.6, 0.12 + z * 0.35], [s * 0.72, 1.15 + y, z]]} radius={0.56} color={DENIM} steps={30} />
           <group position={[s * 0.72, y, z]}>
-            <Cylinder top={0.3} h={0.6} color="#fff" at={[0, 0.72, 0]} />
             <Cylinder top={0.64} bottom={0.66} h={0.38} color="#6d97ea" at={[0, 1.2, 0]} />
             <mesh position={[0, 1.2, 0]}><cylinderGeometry args={[0.68, 0.7, 0.45, 28]} /><meshBasicMaterial color={INK} side={1} /></mesh>
-            <Blob at={[0, 0.42, 0.05]} scale={[0.46, 0.4, 0.55]} color={SHOE} /><Blob at={[0, 0.34, 0.62]} scale={[0.45, 0.3, 0.62]} color={SHOE} />
-            <Box size={[0.98, 0.2, 1.95]} radius={0.09} color="#fff" at={[0, 0.12, 0.38]} outline={LINE} />
-            {[0, 1, 2].map((i) => <Tube key={i} points={[[-0.2, 0.7 - i * 0.05, 0.42 + i * 0.17], [0, 0.76 - i * 0.05, 0.45 + i * 0.17], [0.2, 0.7 - i * 0.05, 0.42 + i * 0.17]]} radius={0.035} color="#fff" outline={0.015} />)}
+            <group position={[0, 0, 0.18]} rotation={[0, s * 0.1, 0]}><Sneaker side={s as 1 | -1} /></group>
           </group>
         </group>
       );
