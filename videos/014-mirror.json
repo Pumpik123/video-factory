@@ -1,0 +1,258 @@
+{
+  "title": "Mirrors Don't Swap Left and Right",
+  "format": "vertical",
+  "fps": 30,
+  "theme": "home",
+  "voice": {
+    "engine": "qwen",
+    "language": "English"
+  },
+  "music": 0.45,
+  "duck": 0.85,
+  "scenes": [
+    {
+      "shot": "vincent-hello",
+      "music": "happy",
+      "tail": 0.6,
+      "lines": [
+        {
+          "who": "vincent",
+          "text": "Good morning, gorgeous.",
+          "gap": 0.6
+        },
+        {
+          "who": "vincent",
+          "text": "Oh. You are here too.",
+          "gap": 0.7
+        }
+      ],
+      "sfx": [
+        {
+          "name": "shield",
+          "shift": 0.2,
+          "gain": 0.6
+        },
+        {
+          "name": "power",
+          "line": 0,
+          "at": "end",
+          "shift": -0.1,
+          "gain": 0.5
+        },
+        {
+          "name": "scratch",
+          "line": 1,
+          "at": "start",
+          "shift": -0.35,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "shot": "vincent-honest",
+      "music": "sneaky",
+      "tail": 0.7,
+      "lines": [
+        {
+          "who": "vincent",
+          "text": "I'm Vincent. I only reflect. And yes, that is toothpaste.",
+          "gap": 0.5
+        }
+      ],
+      "sfx": [
+        {
+          "name": "whoosh",
+          "shift": 0.1,
+          "gain": 0.4
+        },
+        {
+          "name": "splat",
+          "line": 0,
+          "at": "end",
+          "shift": -0.53,
+          "gain": 0.6
+        }
+      ]
+    },
+    {
+      "shot": "vincent-flex",
+      "music": "run",
+      "tail": 0.7,
+      "lines": [
+        {
+          "who": "vincent",
+          "text": "You flex. You practice arguments. You always win.",
+          "gap": 0.5
+        }
+      ],
+      "sfx": [
+        {
+          "name": "thump",
+          "line": 0,
+          "at": "start",
+          "shift": 0.2,
+          "gain": 0.5
+        },
+        {
+          "name": "fanfare",
+          "line": 0,
+          "at": "end",
+          "shift": -0.1,
+          "gain": 0.6
+        }
+      ]
+    },
+    {
+      "shot": "vincent-myth",
+      "music": "sneaky",
+      "tail": 0.7,
+      "lines": [
+        {
+          "who": "vincent",
+          "text": "And then you say I swap left and right. How dare you.",
+          "gap": 0.5
+        }
+      ],
+      "sfx": [
+        {
+          "name": "sting",
+          "line": 0,
+          "at": "end",
+          "shift": 0,
+          "gain": 0.6
+        }
+      ]
+    },
+    {
+      "shot": "vincent-hand",
+      "music": "happy",
+      "tail": 0.7,
+      "lines": [
+        {
+          "who": "vincent",
+          "text": "Raise your right hand. See? Mine goes up on the same side.",
+          "gap": 0.5
+        }
+      ],
+      "sfx": [
+        {
+          "name": "whoosh",
+          "line": 0,
+          "at": "start",
+          "shift": 0.5,
+          "gain": 0.5
+        },
+        {
+          "name": "ding",
+          "line": 0,
+          "at": "end",
+          "shift": -0.2,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "shot": "vincent-front",
+      "music": "sneaky",
+      "tail": 0.8,
+      "lines": [
+        {
+          "who": "vincent",
+          "text": "But point at me, and I point back at you.",
+          "gap": 0.5
+        },
+        {
+          "who": "vincent",
+          "text": "I swap front and back.",
+          "gap": 0.45
+        }
+      ],
+      "sfx": [
+        {
+          "name": "whoosh",
+          "line": 0,
+          "at": "start",
+          "shift": 0.5,
+          "gain": 0.5
+        },
+        {
+          "name": "jump",
+          "line": 0,
+          "at": "end",
+          "shift": -0.87,
+          "gain": 0.6
+        },
+        {
+          "name": "shield",
+          "line": 1,
+          "at": "end",
+          "shift": -0.1,
+          "gain": 0.6
+        }
+      ]
+    },
+    {
+      "shot": "vincent-people",
+      "music": "sad",
+      "tail": 0.8,
+      "lines": [
+        {
+          "who": "vincent",
+          "text": "You look for every flaw. I see someone who shows up every day.",
+          "gap": 0.6
+        }
+      ],
+      "sfx": [
+        {
+          "name": "shield",
+          "line": 0,
+          "at": "end",
+          "shift": 0,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "shot": "vincent-next",
+      "music": "sneaky",
+      "tail": 0.9,
+      "lines": [
+        {
+          "who": "otis",
+          "text": "Going down?",
+          "gap": 1.1
+        },
+        {
+          "who": "vincent",
+          "text": "An elevator, with a mirror inside? Competition!",
+          "gap": 0.5
+        }
+      ],
+      "sfx": [
+        {
+          "name": "fridge-ding",
+          "shift": 0.25,
+          "gain": 0.7
+        },
+        {
+          "name": "creak",
+          "shift": 0.45,
+          "gain": 0.4
+        },
+        {
+          "name": "sting",
+          "line": 1,
+          "at": "end",
+          "shift": -0.1,
+          "gain": 0.6
+        },
+        {
+          "name": "off",
+          "at": "end",
+          "shift": -0.3,
+          "gain": 0.4
+        }
+      ]
+    }
+  ]
+}

@@ -35,7 +35,12 @@ export type Shot = 'dying' | 'flashback' | 'charge' | 'sprint' | 'lecture' | 'to
   | `walter-${'hello' | 'fan' | 'tabs' | 'crumbs' | 'update' | 'blanket' | 'photos' | 'people' | 'night'}`
   | `bella-${'hello' | 'promise' | 'slap' | 'snooze' | 'phone' | 'far' | 'people' | 'socks'}`
   | `wanda-${'hello' | 'stuff' | 'pockets' | 'sock' | 'lamp' | 'tuesday' | 'people' | 'closed'}`
-  | `kevin-${'box' | 'crumb' | 'fridge' | 'friends' | 'wanda' | 'rug' | 'stuck' | 'sock' | 'found' | 'night'}`;
+  | `kevin-${'box' | 'crumb' | 'fridge' | 'friends' | 'wanda' | 'rug' | 'stuck' | 'sock' | 'found' | 'night'}`
+  | `steve-${'toast' | 'hello' | 'false' | 'towel' | 'weak' | 'cold' | 'chirp' | 'sleep' | 'next'}`
+  | `greta-${'hanger' | 'january' | 'shirts' | 'prison' | 'wheel' | 'gym' | 'wait' | 'kevin' | 'next'}`
+  | `dolores-${'calm' | 'click' | 'look' | 'bubbles' | 'pop' | 'quiet' | 'forget' | 'tea' | 'next'}`
+  | `vincent-${'hello' | 'honest' | 'flex' | 'myth' | 'hand' | 'front' | 'people' | 'next'}`
+  | `otis-${'press' | 'hello' | 'count' | 'shaft' | 'silence' | 'cables' | 'down' | 'all'}`;
 export type FridaShot = 'fourteen' | 'inside' | 'rounds' | 'magnets' | 'coldair' | 'milkdoor' | 'midnight' | 'fifteen';
 /** Сцена мультсериала: реплики с временем от начала сцены и формой рта на каждый кадр. */
 export type HomeScene = {

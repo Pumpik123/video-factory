@@ -1,0 +1,395 @@
+{
+  "title": "Press It Again. Go On.",
+  "format": "vertical",
+  "fps": 30,
+  "theme": "home",
+  "voice": {
+    "engine": "qwen",
+    "language": "English"
+  },
+  "music": 0.45,
+  "duck": 0.85,
+  "scenes": [
+    {
+      "shot": "otis-press",
+      "music": "sneaky",
+      "tail": 0.8,
+      "lines": [
+        {
+          "who": "otis",
+          "text": "Press it again. Go on.",
+          "gap": 1.3
+        }
+      ],
+      "sfx": [
+        {
+          "name": "click",
+          "shift": 0.2,
+          "gain": 1.2
+        },
+        {
+          "name": "click",
+          "shift": 0.37,
+          "gain": 1.2
+        },
+        {
+          "name": "click",
+          "shift": 0.54,
+          "gain": 1.2
+        },
+        {
+          "name": "click",
+          "shift": 0.71,
+          "gain": 1.2
+        },
+        {
+          "name": "click",
+          "shift": 0.88,
+          "gain": 1.2
+        },
+        {
+          "name": "click",
+          "shift": 1.05,
+          "gain": 1.2
+        },
+        {
+          "name": "click",
+          "line": 0,
+          "at": "end",
+          "shift": 0.1,
+          "gain": 1.3
+        },
+        {
+          "name": "click",
+          "line": 0,
+          "at": "end",
+          "shift": 0.22,
+          "gain": 1.3
+        },
+        {
+          "name": "click",
+          "line": 0,
+          "at": "end",
+          "shift": 0.34,
+          "gain": 1.3
+        },
+        {
+          "name": "click",
+          "line": 0,
+          "at": "end",
+          "shift": 0.46,
+          "gain": 1.3
+        },
+        {
+          "name": "click",
+          "line": 0,
+          "at": "end",
+          "shift": 0.58,
+          "gain": 1.3
+        }
+      ]
+    },
+    {
+      "shot": "otis-hello",
+      "music": "sneaky",
+      "tail": 0.7,
+      "lines": [
+        {
+          "who": "otis",
+          "text": "I am Otis. I have met every neighbor. And all of their pajamas.",
+          "gap": 0.7
+        }
+      ],
+      "sfx": [
+        {
+          "name": "fridge-ding",
+          "shift": 0.1,
+          "gain": 0.7
+        },
+        {
+          "name": "creak",
+          "shift": 0.25,
+          "gain": 0.4
+        }
+      ]
+    },
+    {
+      "shot": "otis-count",
+      "music": "run",
+      "tail": 0.7,
+      "lines": [
+        {
+          "who": "otis",
+          "text": "Your first press calls me. The other eleven are just exercise.",
+          "gap": 0.5
+        }
+      ],
+      "sfx": [
+        {
+          "name": "ding",
+          "line": 0,
+          "at": "start",
+          "shift": 0.4,
+          "gain": 0.5
+        },
+        {
+          "name": "click",
+          "line": 0,
+          "at": "start",
+          "shift": 2.7,
+          "gain": 1
+        },
+        {
+          "name": "click",
+          "line": 0,
+          "at": "start",
+          "shift": 2.84,
+          "gain": 1
+        },
+        {
+          "name": "click",
+          "line": 0,
+          "at": "start",
+          "shift": 2.98,
+          "gain": 1
+        },
+        {
+          "name": "click",
+          "line": 0,
+          "at": "start",
+          "shift": 3.12,
+          "gain": 1
+        },
+        {
+          "name": "click",
+          "line": 0,
+          "at": "start",
+          "shift": 3.26,
+          "gain": 1
+        },
+        {
+          "name": "click",
+          "line": 0,
+          "at": "start",
+          "shift": 3.4,
+          "gain": 1
+        },
+        {
+          "name": "click",
+          "line": 0,
+          "at": "start",
+          "shift": 3.54,
+          "gain": 1
+        },
+        {
+          "name": "click",
+          "line": 0,
+          "at": "start",
+          "shift": 3.68,
+          "gain": 1
+        },
+        {
+          "name": "click",
+          "line": 0,
+          "at": "start",
+          "shift": 3.82,
+          "gain": 1
+        },
+        {
+          "name": "click",
+          "line": 0,
+          "at": "start",
+          "shift": 3.96,
+          "gain": 1
+        },
+        {
+          "name": "click",
+          "line": 0,
+          "at": "start",
+          "shift": 4.1,
+          "gain": 1
+        }
+      ]
+    },
+    {
+      "shot": "otis-shaft",
+      "music": "happy",
+      "tail": 0.7,
+      "lines": [
+        {
+          "who": "otis",
+          "text": "One press is enough. Then I pick up everyone along the way.",
+          "gap": 0.5
+        }
+      ],
+      "sfx": [
+        {
+          "name": "hum",
+          "gain": 0.6
+        },
+        {
+          "name": "fridge-ding",
+          "line": 0,
+          "at": "start",
+          "shift": 2.3,
+          "gain": 0.5
+        },
+        {
+          "name": "fridge-ding",
+          "line": 0,
+          "at": "end",
+          "shift": -0.4,
+          "gain": 0.5
+        }
+      ]
+    },
+    {
+      "shot": "otis-silence",
+      "music": "none",
+      "tail": 0.9,
+      "lines": [
+        {
+          "who": "otis",
+          "text": "Inside, nobody speaks. You all just admire the numbers.",
+          "gap": 0.7
+        }
+      ],
+      "sfx": [
+        {
+          "name": "hum",
+          "gain": 0.5
+        },
+        {
+          "name": "hum",
+          "shift": 2,
+          "gain": 0.5
+        },
+        {
+          "name": "blink",
+          "line": 0,
+          "at": "end",
+          "shift": 0.1,
+          "gain": 0.6
+        }
+      ]
+    },
+    {
+      "shot": "otis-cables",
+      "music": "sneaky",
+      "tail": 0.7,
+      "lines": [
+        {
+          "who": "otis",
+          "text": "You fear the fall. But I have several cables. Each one can hold me alone.",
+          "gap": 0.5
+        }
+      ],
+      "sfx": [
+        {
+          "name": "tense",
+          "shift": 0.1,
+          "gain": 0.7
+        },
+        {
+          "name": "creak",
+          "shift": 0.4,
+          "gain": 0.5
+        },
+        {
+          "name": "shield",
+          "line": 0,
+          "at": "end",
+          "shift": 0,
+          "gain": 0.7
+        }
+      ]
+    },
+    {
+      "shot": "otis-down",
+      "music": "sad",
+      "tail": 0.8,
+      "lines": [
+        {
+          "who": "otis",
+          "text": "We all go down. And then, we all go up again.",
+          "gap": 0.7
+        }
+      ],
+      "sfx": [
+        {
+          "name": "hum",
+          "gain": 0.5
+        },
+        {
+          "name": "fridge-ding",
+          "line": 0,
+          "at": "end",
+          "shift": 0.05,
+          "gain": 0.6
+        }
+      ]
+    },
+    {
+      "shot": "otis-all",
+      "music": "happy",
+      "tail": 1.0,
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "Hi, tall friend!",
+          "gap": 0.8
+        },
+        {
+          "who": "phil",
+          "text": "Is there a charger in here?",
+          "gap": 0.25,
+          "style": "Panicking, desperate, breathless."
+        },
+        {
+          "who": "dolores",
+          "text": "I'm CALM!",
+          "gap": 0.25,
+          "style": "Suddenly explodes, screaming at the top of her lungs, furious."
+        },
+        {
+          "who": "otis",
+          "text": "Next floor. Trouble.",
+          "gap": 0.6
+        }
+      ],
+      "sfx": [
+        {
+          "name": "fridge-ding",
+          "shift": 0.1,
+          "gain": 0.7
+        },
+        {
+          "name": "creak",
+          "shift": 0.25,
+          "gain": 0.4
+        },
+        {
+          "name": "whistle",
+          "line": 2,
+          "at": "start",
+          "shift": 0,
+          "gain": 0.5
+        },
+        {
+          "name": "fridge-ding",
+          "line": 3,
+          "at": "end",
+          "shift": 0.1,
+          "gain": 0.7
+        },
+        {
+          "name": "fanfare",
+          "line": 3,
+          "at": "end",
+          "shift": 0.3,
+          "gain": 0.6
+        }
+      ]
+    }
+  ]
+}

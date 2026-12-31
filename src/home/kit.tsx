@@ -15,12 +15,12 @@ export const OwnerHand = ({at, turn, back, ...props}: ComponentProps<typeof Hand
 );
 
 /** Затылок хозяина на переднем плане. */
-export const OwnerHead = ({at, turn = 0, size = 1}: {at: V3; turn?: number; size?: number}) => (
+export const OwnerHead = ({at, turn = 0, size = 1, hair = '#5b3426', shirt = '#7a5cff', skin = SKIN}: {at: V3; turn?: number; size?: number; hair?: string; shirt?: string; skin?: string}) => (
   <group position={at} rotation={[0, 0, turn]} scale={size}>
-    <Blob at={[0, 0, 0]} scale={[1, 1.12, 1]} color="#5b3426" />
-    {[-0.5, 0, 0.45].map((x, i) => <Blob key={x} at={[x, 1 - Math.abs(x) * 0.4, 0.1]} scale={[0.24, 0.34, 0.24]} turn={[0, 0, -x * 0.9 + i * 0.1]} color="#5b3426" />)}
-    {[-1, 1].map((s) => <Blob key={s} at={[s * 1.02, -0.15, 0]} scale={[0.16, 0.27, 0.13]} color={SKIN} />)}
-    <Box size={[3.4, 2, 1.4]} radius={0.6} color="#7a5cff" at={[0, -2, 0]} outline={LINE} />
+    <Blob at={[0, 0, 0]} scale={[1, 1.12, 1]} color={hair} />
+    {[-0.5, 0, 0.45].map((x, i) => <Blob key={x} at={[x, 1 - Math.abs(x) * 0.4, 0.1]} scale={[0.24, 0.34, 0.24]} turn={[0, 0, -x * 0.9 + i * 0.1]} color={hair} />)}
+    {[-1, 1].map((s) => <Blob key={s} at={[s * 1.02, -0.15, 0]} scale={[0.16, 0.27, 0.13]} color={skin} />)}
+    <Box size={[3.4, 2, 1.4]} radius={0.6} color={shirt} at={[0, -2, 0]} outline={LINE} />
   </group>
 );
 

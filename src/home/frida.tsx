@@ -228,7 +228,8 @@ const SUNNY = {sky: '#ffd9a8', ambient: ['#fff3e6', 1.35] as [string, number], s
 const NIGHT_TONE = '#a9c6e6';
 
 /** Кухня в полный рост. hour: время на стенных часах. */
-export const Galley = ({day = 0, hour = 2}: {day?: number; hour?: number}) => (
+/** pane: на сколько сдвинуть окно вправо, чтобы штора не попадала под чьи-то руки. */
+export const Galley = ({day = 0, hour = 2, pane = 0}: {day?: number; hour?: number; pane?: number}) => (
   <group>
     <mesh position={[0, 5, -2.4]} receiveShadow><planeGeometry args={[36, 22]} /><meshStandardMaterial color={day ? '#ffb98a' : '#5b6fc4'} roughness={1} /></mesh>
     {Array.from({length: 84}, (_, i) => { const x = i % 12 - 5.5, z = Math.floor(i / 12); return <Box key={i} size={[1.46, 0.1, 1.46]} radius={0.03} color={(i % 12 + z) % 2 ? '#f3ead9' : '#7c9fd6'} at={[x * 1.5, -0.05, z * 1.5 - 1.6]} rough={0.4} />; })}
@@ -241,7 +242,7 @@ export const Galley = ({day = 0, hour = 2}: {day?: number; hour?: number}) => (
         {[-1.5, 0, 1.5].map((x) => <group key={x} position={[x, 1.35, 1.03]}><Box size={[1.3, 2, 0.1]} radius={0.05} color="#f28b7d" /><mesh position={[s * -0.45, 0.5, 0.12]}><sphereGeometry args={[0.09, 14, 10]} /><meshStandardMaterial color="#ffd23f" /></mesh></group>)}
       </group>
     ))}
-    <group scale={0.62} position={[0.95, 2.5, 0]}><Window day={day} at={[3.6, 5.1, -3.6]} /></group>
+    <group scale={0.62} position={[0.95 + pane, 2.5, 0]}><Window day={day} at={[3.6, 5.1, -3.6]} /></group>
     {/* чайник и банки */}
     <mesh position={[2.45, 3.15, -1]} castShadow><sphereGeometry args={[0.46, 24, 18]} /><meshStandardMaterial color="#39b58a" roughness={0.35} /></mesh>
     <Tube points={[[2.75, 3.1, -1], [3.05, 3.3, -1], [3.12, 3.55, -1]]} radius={0.07} color="#39b58a" outline={0} />
