@@ -14,7 +14,7 @@ import {DAY, Sign, type Context, type Staged} from './shots';
 import {Hat, Laundry} from './wanda';
 
 const SKIN = LOOKS.kevin.skin, DARK = '#2c2850';
-const R = 1.5, LOW = 0.12, TOP = 1.46, SOFT = 0.2;
+export const R = 1.5, LOW = 0.12, TOP = 1.46, SOFT = 0.2;
 
 /** Корпус-шайба: профиль вращения со скруглёнными краями. grow: на сколько раздуть, для контура. */
 const profile = (grow: number) => {

@@ -47,7 +47,7 @@ export const Blob = ({at, scale, color, turn = [0, 0, 0]}: {at: V3; scale: V3; c
   </group>
 );
 
-export type Hand = 'open' | 'fist' | 'point' | 'grip'; // grip: пальцы спереди обхватывают предмет
+export type Hand = 'open' | 'fist' | 'point' | 'grip' | 'pinch'; // grip: пальцы спереди обхватывают предмет; pinch: лист зажат, большой палец спереди, остальные за листом
 /** Рука: плечо, кисть, прогиб локтя, поворот и жест кисти. */
 export type Arm = {to: V3; bend?: V3; hand?: Hand; turn?: number};
 
@@ -58,11 +58,12 @@ export const Limb = ({from, arm, side, sleeve}: {from: V3; arm: Arm; side: -1 | 
   return (
     <>
       <Tube points={[from, middle, to]} radius={0.055} color={sleeve} />
-      <group position={to} rotation={[0, 0, turn]}>
+      <group position={to} rotation={[0, 0, turn]} scale={hand === 'pinch' ? 1.2 : 1}>
         <Blob at={[0, 0, 0]} scale={[0.15, 0.16, 0.12]} color="#fff" />
         {fingers.map(([a, l]) => <Blob key={a} at={[Math.sin(a) * l, Math.cos(a) * l, 0]} scale={[0.055, 0.12, 0.055]} turn={[0, 0, -a]} color="#fff" />)}
         {hand === 'grip' && [0.08, 0, -0.08].map((y) => <Blob key={y} at={[side * 0.02, y, 0.1]} scale={[0.13, 0.05, 0.07]} color="#fff" />)}
-        <Blob at={[-side * 0.15, 0.05, 0.05]} scale={[0.05, 0.1, 0.05]} turn={[0, 0, side * 0.9]} color="#fff" />
+        {hand === 'pinch' && [-0.13, 0, 0.13].map((x) => <Blob key={x} at={[x, 0.17, -0.06]} scale={[0.055, 0.12, 0.05]} color="#fff" />)}
+        {hand === 'pinch' ? <Blob at={[-side * 0.06, 0.13, 0.3]} scale={[0.06, 0.17, 0.06]} turn={[0, 0, side * 0.3]} color="#fff" /> : <Blob at={[-side * 0.15, 0.05, 0.05]} scale={[0.05, 0.1, 0.05]} turn={[0, 0, side * 0.9]} color="#fff" />}
       </group>
     </>
   );

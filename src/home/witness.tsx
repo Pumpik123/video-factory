@@ -6,7 +6,7 @@ import {Sock} from './cloth';
 import {drawFace, type FaceState, type HeroName} from './faces';
 import {Fridge, Galley} from './frida';
 import {Blob, Box, Decal, INK, LINE, Phone, Toaster, Tube, type Arm} from './Hero';
-import {cheer, Living, Sofa, Vacuum} from './kevin';
+import {cheer, Living, Sofa, TOP, Vacuum} from './kevin';
 import {Burst, Icon, inside, Rising, Smoke, talk} from './kit';
 import {Rays} from './mike';
 import {Alarm, Laptop, Microwave, Washer} from './models';
@@ -88,16 +88,16 @@ const DAYROOM = {sky: '#ffb7a0', ambient: ['#fff0e0', 1.4] as [string, number], 
 const funeral = (c: Context): Staged => {
   const {scene, t, fps, end} = c, [oh, had] = scene.lines, CUT = oh.start - 0.12;
   if (t < CUT) {
-    const k = go(t, 0, CUT - 0.1, Easing.out(Easing.quad)), z = mix(-1.6, 2.1, k);
+    const k = go(t, 0, CUT - 0.1, Easing.out(Easing.quad)), z = mix(0.85, 2.3, k); // пульт на спине выше сиденья, поэтому стартует уже перед диваном
     return {
       ...DAYROOM, camera: [mix(1.4, 0, k), 2.6, 12], look: [0, 1.4, 0], roll: Math.sin(t * 30) * 0.008,
       node: <><Living /><group position={[0, 0, -0.6]}><Sofa /></group>
         <group position={[0, 0, z]}>
-          <group scale={0.62}><Vacuum face={still('joy')} spin={t * 14} limbs={cheer(t)} /></group>
-          <group position={[0.1, 0.95, -0.1]} rotation={[0, 0, Math.sin(t * 9) * 0.06]} scale={0.5}><Remote face={still('special')} limbs={REMY} /></group>
-          <group position={[-0.95, 0.35, 0.75]} rotation={[0, 0, 0.3 + Math.sin(t * 11) * 0.1]} scale={0.55}><Sock /></group>
+          <group scale={0.62}><Vacuum face={still('joy')} spin={t * 14} limbs={{left: {to: [-1.86, 1.38, 1.62], bend: [-0.5, -0.3, 0], hand: 'grip'}, right: cheer(t).right}} /></group>
+          <group position={[0, (TOP + 0.3) * 0.62, -0.02]} rotation={[0, 0, Math.sin(t * 9) * 0.05]} scale={0.5}><Remote face={still('special')} limbs={REMY} /></group>
+          <group position={[-1.0, 0.42, 0.78]} rotation={[0, 0, 0.22]} scale={0.55}><Sock /></group>
         </group>
-        <Smoke t={t * 1.6} at={[0, 0.1, z - 1]} color="#d9d3e6" power={0.8} n={8} spread={2} /></>,
+        <Smoke t={t * 1.6} at={[0, 0, z - 2]} color="#d9d3e6" power={0.5} n={8} spread={3.4} /></>,
     };
   }
   const T = t - CUT, {nod} = talk(c, 'phil'), hop = Math.max(0, Math.sin(clamp(T / 0.4) * Math.PI)) * 0.5, drama = t > had.start;
@@ -125,9 +125,9 @@ const speech = (c: Context): Staged => {
     node: <><Galley bare day={1} hour={9} pane={0.85} />
       <Box size={[4.4, 2.3, 1.9]} radius={0.08} color="#e8716a" at={[0, 1.15, 0.9]} /><Box size={[4.6, 0.24, 2.2]} radius={0.08} color="#fff4e0" at={[0, 2.42, 0.95]} outline={0.03} />
       <group position={[0, 2.54 + bob + hop * 0.1, 1.05]} rotation={[nod + bow * 0.16, 0, 0]} scale={0.8}>
-        <Toaster face={faceAt(scene, 'tony', t, fps, [[0, 'surprise'], [me.start - 0.1, 'special']])} toast={0.5 + hop * 1.3} limbs={{left: {to: [-1.45, 1.05, 1.05], bend: [-0.4, -0.3, 0.2], hand: 'grip'}, right: {to: mix3([1.5, 0.35, 0.8], [0.72, 0.5, 1.15], go(t, me.start - 0.2, me.start)), bend: [0.7, -0.2, 0.2]}}} />
+        <Toaster face={faceAt(scene, 'tony', t, fps, [[0, 'surprise'], [me.start - 0.1, 'special']])} toast={0.5 + hop * 1.3} limbs={{left: {to: [-1.68, 0.8, 0.78], bend: [-0.2, -0.3, -0.1], hand: 'pinch'}, right: {to: mix3([1.5, 0.35, 0.8], [0.72, 0.5, 1.15], go(t, me.start - 0.2, me.start)), bend: [0.7, -0.2, 0.2]}}} />
         {/* листок с речью */}
-        <group position={[-1.5, 1.45, 0.98]} rotation={[-0.15, 0.25, 0.1]}><Box size={[0.95, 1.2, 0.04]} radius={0.015} color="#fffdf4" outline={0.025} /><Decal w={0.9} h={1.15} px={[180, 230]} at={[0, 0, 0.03]} draw={(x) => { x.fillStyle = INK; x.font = '800 34px Rubik'; x.textAlign = 'center'; x.fillText('SPEECH', 90, 44); x.fillStyle = '#9a94b8'; for (let i = 0; i < 6; i++) x.fillRect(22, 66 + i * 25, i === 5 ? 70 : 136, 9); }} /></group>
+        <group position={[-1.6, 1.5, 0.92]} rotation={[-0.08, 0.12, 0.08]}><Box size={[0.95, 1.2, 0.04]} radius={0.015} color="#fffdf4" outline={0.025} /><Decal w={0.9} h={1.15} px={[180, 230]} at={[0, 0, 0.03]} draw={(x) => { x.fillStyle = INK; x.font = '800 34px Rubik'; x.textAlign = 'center'; x.fillText('SPEECH', 90, 44); x.fillStyle = '#9a94b8'; for (let i = 0; i < 6; i++) x.fillRect(22, 66 + i * 25, i === 5 ? 70 : 136, 9); }} /></group>
       </group>
       <Burst t={t} from={P} at={[0, 4.5, 1.3]} color={['#d9984f', '#ffe2a8']} n={14} size={0.05} speed={0.7} /></>,
   };
