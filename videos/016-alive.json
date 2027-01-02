@@ -57,6 +57,10 @@
           "shift": 0.0,
           "gain": 0.8
         }
+      ],
+      "parts": [
+        "part1",
+        "full"
       ]
     },
     {
@@ -97,6 +101,10 @@
           "shift": 0.05,
           "gain": 0.6
         }
+      ],
+      "parts": [
+        "part1",
+        "full"
       ]
     },
     {
@@ -135,6 +143,10 @@
           "shift": -0.05,
           "gain": 1.1
         }
+      ],
+      "parts": [
+        "part1",
+        "full"
       ]
     },
     {
@@ -175,6 +187,10 @@
           "shift": 0.02,
           "gain": 0.7
         }
+      ],
+      "parts": [
+        "part1",
+        "full"
       ]
     },
     {
@@ -215,6 +231,10 @@
           "shift": 0.02,
           "gain": 0.5
         }
+      ],
+      "parts": [
+        "part1",
+        "full"
       ]
     },
     {
@@ -256,6 +276,10 @@
           "shift": -0.1,
           "gain": 1.3
         }
+      ],
+      "parts": [
+        "part1",
+        "full"
       ]
     },
     {
@@ -313,6 +337,30 @@
           "shift": -0.12,
           "gain": 0.8
         }
+      ],
+      "parts": [
+        "part1",
+        "full"
+      ]
+    },
+    {
+      "shot": "card",
+      "parts": [
+        "part1"
+      ],
+      "card": [
+        "WHO ELSE",
+        "LIVES HERE?"
+      ],
+      "music": "none",
+      "tail": 2.5,
+      "lines": [],
+      "sfx": [
+        {
+          "name": "sting",
+          "shift": 0.1,
+          "gain": 1.1
+        }
       ]
     },
     {
@@ -353,6 +401,10 @@
           "shift": 0,
           "gain": 0.6
         }
+      ],
+      "parts": [
+        "part2",
+        "full"
       ]
     },
     {
@@ -386,6 +438,10 @@
           "shift": -0.2,
           "gain": 1.6
         }
+      ],
+      "parts": [
+        "part2",
+        "full"
       ]
     },
     {
@@ -426,6 +482,10 @@
           "shift": 0.02,
           "gain": 0.6
         }
+      ],
+      "parts": [
+        "part2",
+        "full"
       ]
     },
     {
@@ -464,6 +524,10 @@
           "shift": -0.1,
           "gain": 0.8
         }
+      ],
+      "parts": [
+        "part2",
+        "full"
       ]
     },
     {
@@ -504,6 +568,10 @@
           "shift": 0.02,
           "gain": 0.4
         }
+      ],
+      "parts": [
+        "part2",
+        "full"
       ]
     },
     {
@@ -549,6 +617,10 @@
           "shift": 0,
           "gain": 0.8
         }
+      ],
+      "parts": [
+        "part2",
+        "full"
       ]
     },
     {
@@ -589,6 +661,10 @@
           "shift": 0.02,
           "gain": 0.8
         }
+      ],
+      "parts": [
+        "part2",
+        "full"
       ]
     },
     {
@@ -672,6 +748,10 @@
           "shift": 1.3900000000000001,
           "gain": 0.8
         }
+      ],
+      "parts": [
+        "part2",
+        "full"
       ]
     },
     {
@@ -746,7 +826,12 @@
           "shift": 0.5,
           "gain": 0.9
         }
+      ],
+      "parts": [
+        "part2",
+        "full"
       ]
     }
-  ]
+  ],
+  "release": "S01E01"
 }

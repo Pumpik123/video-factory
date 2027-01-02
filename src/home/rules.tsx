@@ -21,7 +21,7 @@ import {Desk} from './walter';
 import {Hat, Laundry} from './wanda';
 
 type Pair = {left: Arm; right: Arm};
-const HIPS = (w: number, y: number): Pair => ({left: {to: [-w, y, 0.7], bend: [-0.55, 0.05, 0], hand: 'fist'}, right: {to: [w, y, 0.7], bend: [0.55, 0.05, 0], hand: 'fist'}});
+export const HIPS = (w: number, y: number): Pair => ({left: {to: [-w, y, 0.7], bend: [-0.55, 0.05, 0], hand: 'fist'}, right: {to: [w, y, 0.7], bend: [0.55, 0.05, 0], hand: 'fist'}});
 /** Начало каждого слова реплики. */
 const words = (c: Context, line: {start: number; end: number}) => c.scene.words.filter((w) => w.start >= line.start - 0.01 && w.start < line.end).map((w) => w.start);
 
@@ -130,17 +130,17 @@ const otis = (c: Context): Staged => {
 };
 
 /** Тёмная кухня суда. lit: насколько открыт холодильник, из него бьёт свет. */
-const NIGHTISH = {sky: '#1c1f52', ambient: ['#9aa0ff', 0.62] as [string, number], sun: ['#a9b8ff', 0.75, [4, 9, 6]] as [string, number, V3]};
-const Court = ({t, lit}: {t: number; lit: number}) => <>
+export const NIGHTISH = {sky: '#1c1f52', ambient: ['#9aa0ff', 0.62] as [string, number], sun: ['#a9b8ff', 0.75, [4, 9, 6]] as [string, number, V3]};
+export const Court = ({t, lit}: {t: number; lit: number}) => <>
   <Galley bare day={0} hour={9} pane={0.85} />
   {/* присяжные на столешницах */}
   <group position={[-2.45, 2.74, -0.75]} rotation={[0, 0.35, 0]} scale={0.42}><Microwave face={jury('mike', t)} /></group>
   <group position={[2.35, 2.74, -0.75]} rotation={[0, -0.35, 0]} scale={0.42}><Kettle face={jury('dolores', t)} lid={0.1 * Math.abs(Math.sin(t * 9)) * lit} /></group>
 </>;
-const jury = (who: HeroName, t: number): FaceState => ({from: 'anger', to: 'anger', k: 1, mouth: 'X', before: 'X', blink: 1 - clamp(Math.abs((t + who.length * 0.37) % 2.3 - 1.1) / 0.09), look: [who === 'mike' ? 0.6 : -0.6, 0.6]});
-const Chill = () => <><Cylinder top={0.3} h={0.6} color="#ffd23f" at={[0.5, 2.75, 0]} /><Blob at={[-0.4, 2.62, 0]} scale={[0.24, 0.17, 0.17]} color="#fff06a" /><Cylinder top={0.42} h={0.45} color="#e8716a" at={[0.3, 1.72, 0]} /></>;
+export const jury = (who: HeroName, t: number): FaceState => ({from: 'anger', to: 'anger', k: 1, mouth: 'X', before: 'X', blink: 1 - clamp(Math.abs((t + who.length * 0.37) % 2.3 - 1.1) / 0.09), look: [who === 'mike' ? 0.6 : -0.6, 0.6]});
+export const Chill = () => <><Cylinder top={0.3} h={0.6} color="#ffd23f" at={[0.5, 2.75, 0]} /><Blob at={[-0.4, 2.62, 0]} scale={[0.24, 0.17, 0.17]} color="#fff06a" /><Cylinder top={0.42} h={0.45} color="#e8716a" at={[0.3, 1.72, 0]} /></>;
 /** Луч: от точки from до круга на полу at. */
-const Beam = ({from, at, r, power}: {from: V3; at: V3; r: number; power: number}) => {
+export const Beam = ({from, at, r, power}: {from: V3; at: V3; r: number; power: number}) => {
   const d = Math.hypot(from[0] - at[0], from[1] - at[1], from[2] - at[2]), mid = mix3(from, at, 0.5);
   return power > 0.01 && <>
     <group position={mid} rotation={[0, Math.atan2(from[0] - at[0], from[2] - at[2]), 0]}><mesh rotation={[Math.acos((from[1] - at[1]) / d), 0, 0]}><cylinderGeometry args={[0.25, r, d, 40, 1, true]} /><meshBasicMaterial color="#dff6ff" transparent opacity={0.13 * power} side={2} depthWrite={false} toneMapped={false} /></mesh></group>
@@ -329,7 +329,7 @@ const turned = (points: [number, number][], grow = 0) => points.map(([r, y], i) 
 const HEAD: [number, number][] = [[0, -0.6], [0.35, -0.6], [0.4, -0.55], [0.4, -0.4], [0.33, -0.34], [0.31, 0], [0.33, 0.34], [0.4, 0.4], [0.4, 0.55], [0.35, 0.6], [0, 0.6]];
 const GRIP: [number, number][] = [[0, -0.52], [0.09, -0.52], [0.145, -0.45], [0.145, -0.38], [0.1, -0.3], [0.115, 0], [0.085, 0.5], [0.1, 0.72], [0.1, 0.9]];
 /** Судейский молоток. Рукоять лежит вдоль x, кулак в нуле, пальцы обхватывают её спереди. */
-const Mallet = () => {
+export const Mallet = () => {
   const [side, end, stick] = useMemo(() => [grain(512, 256, '#c67a3e', '#7f4220'), grain(256, 256, '#dc9a5a', '#94552a', true), grain(128, 512, '#d99a5c', '#9a5c30')], []);
   return (
     <group>
@@ -368,7 +368,7 @@ const verdict = (c: Context): Staged => {
 };
 
 /** Пространство под диваном. */
-const Below = ({t, springs = [-1.75, -0.65, 0.6, 1.7], children}: {t: number; springs?: number[]; children: ReactNode}) => <>
+export const Below = ({t, springs = [-1.75, -0.65, 0.6, 1.7], children}: {t: number; springs?: number[]; children: ReactNode}) => <>
   <mesh position={[0, 3, -4]}><planeGeometry args={[24, 14]} /><meshStandardMaterial color="#171a45" roughness={1} /></mesh>
   {Array.from({length: 36}, (_, i) => <Box key={i} size={[3.9, 0.1, 0.9]} radius={0.03} color={['#6e5a86', '#65527e', '#76628e'][i % 3]} at={[(i % 3 - 1) * 4 + (Math.floor(i / 3) % 2) * 1.6 - 0.8, -0.05, Math.floor(i / 3) * 0.94 - 3.6]} />)}
   <Box size={[12, 4, 6]} radius={0.2} color="#2b3680" at={[0, 5.3, -1.2]} outline={LINE} />
@@ -376,9 +376,9 @@ const Below = ({t, springs = [-1.75, -0.65, 0.6, 1.7], children}: {t: number; sp
   {[[-2.1, -1.5, 0.34], [-0.6, -2.3, 0.3], [2.1, -1.9, 0.3]].map(([x, z, r], i) => <group key={x} position={[x + Math.sin(t * 1.5 + i) * 0.05, r * 0.85, z]}>{[0, 1, 2, 3, 4].map((k) => <mesh key={k} position={[Math.cos(k * 1.26) * r * 0.55, Math.sin(k * 2.3) * r * 0.25, Math.sin(k * 1.26) * r * 0.5]}><sphereGeometry args={[r * 0.62, 14, 10]} /><meshStandardMaterial color="#a7a3c4" roughness={1} /></mesh>)}</group>)}
   {children}
 </>;
-const DEEP = {sky: '#0a0c26', ambient: ['#8f95ff', 0.5] as [string, number], sun: ['#a9b8ff', 0.45, [-3, 5, 8]] as [string, number, V3]};
+export const DEEP = {sky: '#0a0c26', ambient: ['#8f95ff', 0.5] as [string, number], sun: ['#a9b8ff', 0.45, [-3, 5, 8]] as [string, number, V3]};
 /** Фара: светлое пятно на полу и конус к нему. */
-const Lamp = ({x, z, to}: {x: number; z: number; to: number}) => <>
+export const Lamp = ({x, z, to}: {x: number; z: number; to: number}) => <>
   <mesh position={[to, 0.02, z + 1.55]} rotation={[-Math.PI / 2, 0, 0]} scale={[1.05, 0.75, 1]}><circleGeometry args={[1, 40]} /><meshBasicMaterial color="#ffe9a8" transparent opacity={0.42} depthWrite={false} toneMapped={false} /></mesh>
   <pointLight position={[mix(x, to, 0.6), 1.5, z + 2.2]} intensity={9} distance={5} color="#ffe9a8" />
 </>;
@@ -437,5 +437,34 @@ const eyes = (c: Context): Staged => {
   };
 };
 
-const SCENES = {hi, psst, beep, charge, otis, one, two, wrote, phil, box, dark, can, map, gasp, verdict, under, wanda, eyes};
-export const RULES = series('rules', SCENES, {hi: 0.4, beep: 0.5, charge: 0.7, otis: 0.8, one: 1.25, two: 0.4, wrote: 0.9, dark: 1.1, can: 1, map: 1.25, gasp: 0.6, verdict: 0.8, under: 0.5, eyes: 0.5});
+/** Фрида берёт решение на себя: удар молотком. */
+const decide = (c: Context): Staged => {
+  const {scene, t, fps, end} = c, [mine] = scene.lines, {nod} = talk(c, 'frida'), A = mine.end + 0.24, down = Math.exp(-Math.abs(t - A) * (t < A ? 13 : 7)), hit = ring(t, A, 26, 8), k = go(t, 0, end);
+  const hand: V3 = [mix(1.42, 1.32, down), mix(2.6, 2.2, down), 1.75], swing = mix(-1.5, 0, down);
+  return {
+    ...NIGHTISH, ambient: ['#c4baff', 0.8], fill: ['#ffd9b0', 2.4, [-2, 5, 6]], camera: [mix(0.9, 0.2, k), 2.6, mix(11, 9.9, k)], look: [0.34, 3.05, 0], roll: mix(0.05, 0.02, k) + hit * 0.03,
+    node: <>
+      <Galley bare pane={0.85} />
+      <group position={[-0.3, 0, 0]} rotation={[nod * 0.4, 0, 0]}><Fridge face={faceAt(scene, 'frida', t, fps, [[0, 'sarcasm'], [mine.start - 0.1, 'special']], {look: [0, 0]})} left={HIPS(1.75, 1.75).left} right={{to: [hand[0] + 0.3, hand[1], hand[2]], bend: [0.5, -0.1, 0.1], hand: 'fist', turn: swing}} /></group>
+      <group position={[hand[0], hand[1], hand[2] + 0.2]} rotation={[0, 0, swing]} scale={0.78}><Mallet /></group>
+      <Box size={[3.6, 1.45, 1.2]} radius={0.08} color="#a8683c" at={[0, 0.72, 2.25]} outline={LINE} /><Box size={[3.9, 0.2, 1.45]} radius={0.07} color="#c98a55" at={[0, 1.5, 2.25]} outline={LINE} /><Cylinder top={0.5} h={0.16} color="#7d4a2c" at={[0.45, 1.68, 2.1]} />
+      <Burst t={t} from={A} at={[0.45, 1.8, 2.6]} color={['#fff', '#ffd23f']} n={12} size={0.06} speed={0.7} seed="decide" />
+    </>,
+  };
+};
+
+/** Начало второй части: Кевин сам пересказывает, что случилось. */
+const recap = (c: Context): Staged => {
+  const {scene, t, fps, end} = c, [hi, human, box] = scene.lines, {nod, bob} = talk(c, 'kevin'), sad = t > box.start - 0.1, k = go(t, 0, end), wave = t < human.start - 0.1;
+  return {
+    ...NIGHTISH, ambient: ['#c4c0ff', 0.85], fill: ['#ffe0b8', 2, [-2, 4, 6]], camera: [mix(-0.5, 0.1, k), 3.2, mix(11.4, 10.2, k)], look: [0, 1.7, 0],
+    node: <>
+      <Galley bare /><Beam from={[-1.5, 8, 0]} at={[-0.4, 0, 1.9]} r={1.6} power={0.7} />
+      <group position={[0.75, 0, -0.9]} rotation={[0, -0.16, 0]} scale={0.92}><Carton open={0} /></group>
+      <group position={[-0.4, 0.08 + bob, 1.9]} rotation={[nod * 0.5, 0, 0]} scale={0.66}><Vacuum face={faceAt(scene, 'kevin', t, fps, [[0, 'joy'], [human.start, 'calm'], [box.start - 0.1, 'fear']], {look: t > box.start + 0.2 && t < box.end - 0.1 ? [0.7, 0.4] : [0, 0]})} spin={t * 2} limbs={{left: {to: [-1.8, 0.7, 0.9], bend: [-0.3, -0.2, 0]}, right: wave ? {to: [1.75 + Math.sin(t * 13) * 0.15, 2.0, 0.8], bend: [0.35, -0.3, 0], turn: Math.sin(t * 13) * 0.3} : sad ? {to: [1.5, 2.1, 0.6], bend: [0.45, -0.1, 0], hand: 'point'} : {to: [1.85, 1.0, 0.9], bend: [0.3, -0.2, 0]}}} /></group>
+    </>,
+  };
+};
+
+const SCENES = {hi, psst, beep, charge, otis, one, two, wrote, phil, box, dark, can, map, gasp, verdict, under, wanda, eyes, decide, recap};
+export const RULES = series('rules', SCENES, {hi: 0.4, beep: 0.5, charge: 0.7, otis: 0.8, one: 1.25, two: 0.4, wrote: 0.9, dark: 1.1, can: 1, map: 1.25, gasp: 0.6, verdict: 0.8, under: 0.5, eyes: 0.5, decide: 0.9, recap: 0.9});

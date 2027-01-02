@@ -47,6 +47,10 @@
           "line": 1,
           "at": "end"
         }
+      ],
+      "parts": [
+        "part1",
+        "full"
       ]
     },
     {
@@ -71,6 +75,10 @@
           "shift": 0,
           "gain": 0.6
         }
+      ],
+      "parts": [
+        "part1",
+        "full"
       ]
     },
     {
@@ -117,6 +125,10 @@
           "line": 0,
           "at": "end"
         }
+      ],
+      "parts": [
+        "part1",
+        "full"
       ]
     },
     {
@@ -167,6 +179,10 @@
           "line": 2,
           "at": "end"
         }
+      ],
+      "parts": [
+        "part1",
+        "full"
       ]
     },
     {
@@ -198,6 +214,10 @@
           "line": 0,
           "at": "end"
         }
+      ],
+      "parts": [
+        "part1",
+        "full"
       ]
     },
     {
@@ -246,6 +266,10 @@
           "line": 1,
           "at": "end"
         }
+      ],
+      "parts": [
+        "part1",
+        "full"
       ]
     },
     {
@@ -272,6 +296,10 @@
           "line": 0,
           "at": "end"
         }
+      ],
+      "parts": [
+        "part1",
+        "full"
       ]
     },
     {
@@ -303,6 +331,10 @@
           "line": 1,
           "at": "end"
         }
+      ],
+      "parts": [
+        "part1",
+        "full"
       ]
     },
     {
@@ -336,6 +368,10 @@
           "line": 1,
           "at": "end"
         }
+      ],
+      "parts": [
+        "part1",
+        "full"
       ]
     },
     {
@@ -362,6 +398,10 @@
           "line": 0,
           "at": "end"
         }
+      ],
+      "parts": [
+        "part1",
+        "full"
       ]
     },
     {
@@ -393,6 +433,99 @@
           "line": 1,
           "at": "start"
         }
+      ],
+      "parts": [
+        "part1",
+        "full"
+      ]
+    },
+    {
+      "shot": "rules-decide",
+      "parts": [
+        "part1",
+        "full"
+      ],
+      "music": "sneaky",
+      "tail": 0.75,
+      "lines": [
+        {
+          "who": "frida",
+          "text": "Then I decide.",
+          "gap": 0.5
+        }
+      ],
+      "sfx": [
+        {
+          "name": "fridge-hum",
+          "shift": 0,
+          "gain": 0.5
+        },
+        {
+          "name": "thump",
+          "shift": 0.22,
+          "gain": 1.2,
+          "line": 0,
+          "at": "end"
+        }
+      ]
+    },
+    {
+      "shot": "card",
+      "parts": [
+        "part1"
+      ],
+      "card": [
+        "BOX",
+        "OR STAY?"
+      ],
+      "music": "none",
+      "tail": 2.5,
+      "lines": [],
+      "sfx": [
+        {
+          "name": "sting",
+          "shift": 0.1,
+          "gain": 1.1
+        }
+      ]
+    },
+    {
+      "shot": "rules-recap",
+      "parts": [
+        "part2"
+      ],
+      "music": "sneaky",
+      "tail": 0.45,
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "Hi. I'm Kevin.",
+          "gap": 0.25
+        },
+        {
+          "who": "kevin",
+          "text": "I talked to the human.",
+          "gap": 0.2
+        },
+        {
+          "who": "kevin",
+          "text": "Now they want me back in the box!",
+          "gap": 0.2
+        }
+      ],
+      "sfx": [
+        {
+          "name": "chirp",
+          "shift": 0.02,
+          "gain": 0.5
+        },
+        {
+          "name": "sting",
+          "shift": -0.05,
+          "gain": 0.5,
+          "line": 2,
+          "at": "start"
+        }
       ]
     },
     {
@@ -418,6 +551,10 @@
           "shift": 0.3,
           "gain": 0.4
         }
+      ],
+      "parts": [
+        "part2",
+        "full"
       ]
     },
     {
@@ -456,6 +593,10 @@
           "line": 0,
           "at": "start"
         }
+      ],
+      "parts": [
+        "part2",
+        "full"
       ]
     },
     {
@@ -509,6 +650,10 @@
           "line": 0,
           "at": "end"
         }
+      ],
+      "parts": [
+        "part2",
+        "full"
       ]
     },
     {
@@ -542,6 +687,10 @@
           "line": 0,
           "at": "end"
         }
+      ],
+      "parts": [
+        "part2",
+        "full"
       ]
     },
     {
@@ -605,6 +754,10 @@
           "line": 3,
           "at": "start"
         }
+      ],
+      "parts": [
+        "part2",
+        "full"
       ]
     },
     {
@@ -638,6 +791,10 @@
           "line": 0,
           "at": "end"
         }
+      ],
+      "parts": [
+        "part2",
+        "full"
       ]
     },
     {
@@ -702,7 +859,12 @@
           "shift": 2.5,
           "gain": 1
         }
+      ],
+      "parts": [
+        "part2",
+        "full"
       ]
     }
-  ]
+  ],
+  "release": "S01E02"
 }

@@ -272,7 +272,7 @@ const rug = (c: Context): Staged => {
 };
 
 /** Диван. Низ сиденья на высоте 1.02. */
-const Sofa = ({lift = 0}: {lift?: number}) => (
+export const Sofa = ({lift = 0}: {lift?: number}) => (
   <group position={[0, 0, -1.9]} rotation={[-lift, 0, 0]}>
     <group position={[0, 0, 1.9]}>
       {[-2.1, 2.1].map((x) => [0.7, -1.7].map((z) => <Cylinder key={`${x}${z}`} top={0.15} bottom={0.1} h={1.02} color="#6e4535" at={[x, 0.51, z]} />))}

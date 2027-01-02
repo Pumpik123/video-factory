@@ -36,7 +36,7 @@ ALLOWED = {
                  "vincent": "hello honest flex myth hand front people next",
                  "otis": "press hello count shaft silence cables down all",
                  "alive": "bella phil frida tony mike dolores steve rowan walter wanda greta vincent kevin otis freeze owner",
-                 "rules": "hi psst beep charge otis one two wrote phil box dark can map gasp verdict under wanda eyes",
+                 "rules": "hi psst beep charge otis one two wrote phil box dark can map gasp verdict under wanda eyes decide recap",
                  "witness": "saw who remy funeral speech court what that drunk know fade dead battery smile recap bridge steve bella human innocent why eleven seal hair stay night interview",
                  "wanda": "hello stuff pockets sock lamp tuesday people closed",
              }.items() for name in names.split())},

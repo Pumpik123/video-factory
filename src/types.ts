@@ -41,7 +41,7 @@ export type Shot = 'dying' | 'flashback' | 'charge' | 'sprint' | 'lecture' | 'to
   | `dolores-${'calm' | 'click' | 'look' | 'bubbles' | 'pop' | 'quiet' | 'forget' | 'tea' | 'next'}`
   | `vincent-${'hello' | 'honest' | 'flex' | 'myth' | 'hand' | 'front' | 'people' | 'next'}`
   | `alive-${'bella' | 'phil' | 'frida' | 'tony' | 'mike' | 'dolores' | 'steve' | 'rowan' | 'walter' | 'wanda' | 'greta' | 'vincent' | 'kevin' | 'otis' | 'freeze' | 'owner'}`
-  | `rules-${'hi' | 'psst' | 'beep' | 'charge' | 'otis' | 'one' | 'two' | 'wrote' | 'phil' | 'box' | 'dark' | 'can' | 'map' | 'gasp' | 'verdict' | 'under' | 'wanda' | 'eyes'}`
+  | `rules-${'hi' | 'psst' | 'beep' | 'charge' | 'otis' | 'one' | 'two' | 'wrote' | 'phil' | 'box' | 'dark' | 'can' | 'map' | 'gasp' | 'verdict' | 'under' | 'wanda' | 'eyes' | 'decide' | 'recap'}`
   | `witness-${'saw' | 'who' | 'remy' | 'funeral' | 'speech' | 'court' | 'what' | 'that' | 'drunk' | 'know' | 'fade' | 'dead' | 'battery' | 'smile' | 'recap' | 'bridge' | 'steve' | 'bella' | 'human' | 'innocent' | 'why' | 'eleven' | 'seal' | 'hair' | 'stay' | 'night' | 'interview'}` | 'card'
   | `otis-${'press' | 'hello' | 'count' | 'shaft' | 'silence' | 'cables' | 'down' | 'all'}`;
 export type FridaShot = 'fourteen' | 'inside' | 'rounds' | 'magnets' | 'coldair' | 'milkdoor' | 'midnight' | 'fifteen';

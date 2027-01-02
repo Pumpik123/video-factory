@@ -46,18 +46,18 @@ const stroke = (c: CanvasRenderingContext2D, color: string, width: number, point
 const disc = (c: CanvasRenderingContext2D, color: string, x: number, y: number, rx: number, ry = rx, turn = 0) => { c.fillStyle = color; c.beginPath(); c.ellipse(x, y, rx, ry, turn, 0, 7); c.fill(); };
 
 /** Носок: резинка сверху около y = 1, носок смотрит вправо. */
-export const Sock = (p: Props) => (
-  <Piece {...p} id="sock" cut={() => ({
+export const Sock = ({tone = ['#e0315c', '#ffd23f', '#9ad8ff'], ...p}: Props & {tone?: [string, string, string]}) => (
+  <Piece {...p} id={`sock${tone.join('')}`} cut={() => ({
     box: [-0.4, -0.4, 1.0, 1.25], depth: 0.16, soft: 0.1,
     path: (s) => { s.moveTo(-0.2, 1.06); s.lineTo(0.2, 1.06); s.bezierCurveTo(0.2, 0.7, 0.17, 0.5, 0.24, 0.34); s.bezierCurveTo(0.34, 0.22, 0.52, 0.24, 0.66, 0.2); s.bezierCurveTo(0.9, 0.14, 0.9, -0.17, 0.64, -0.2); s.bezierCurveTo(0.4, -0.23, 0.18, -0.24, 0, -0.22); s.bezierCurveTo(-0.24, -0.18, -0.27, 0.04, -0.22, 0.24); s.bezierCurveTo(-0.17, 0.5, -0.2, 0.8, -0.2, 1.06); },
     paint: (c) => {
-      fill(c, '#e0315c');
-      for (const y of [0.64, 0.44]) { c.fillStyle = '#ffd23f'; c.fillRect(-0.5, y - 0.05, 1, 0.1); }
-      c.fillStyle = '#9ad8ff'; c.fillRect(-0.5, 0.82, 1.4, 0.5);
+      fill(c, tone[0]);
+      for (const y of [0.64, 0.44]) { c.fillStyle = tone[1]; c.fillRect(-0.5, y - 0.05, 1, 0.1); }
+      c.fillStyle = tone[2]; c.fillRect(-0.5, 0.82, 1.4, 0.5);
       for (let x = -0.24; x < 0.3; x += 0.075) stroke(c, '#5fa9dc', 0.018, [[x, 0.86], [x, 1.2]]);
       stroke(c, '#b81f46', 0.025, [[-0.4, 0.82], [0.4, 0.82]]);
-      disc(c, '#ffd23f', -0.2, -0.12, 0.27, 0.25); stroke(c, '#c98a10', 0.018, [[-0.02, -0.3], [0.12, -0.08, -0.12, 0.14]], [0.04, 0.035]); // пятка
-      disc(c, '#ffd23f', 0.86, 0, 0.27, 0.34); stroke(c, '#c98a10', 0.018, [[0.6, 0.3], [0.5, 0.02, 0.62, -0.3]], [0.04, 0.035]); // мысок
+      disc(c, tone[1], -0.2, -0.12, 0.27, 0.25); stroke(c, '#c98a10', 0.018, [[-0.02, -0.3], [0.12, -0.08, -0.12, 0.14]], [0.04, 0.035]); // пятка
+      disc(c, tone[1], 0.86, 0, 0.27, 0.34); stroke(c, '#c98a10', 0.018, [[0.6, 0.3], [0.5, 0.02, 0.62, -0.3]], [0.04, 0.035]); // мысок
       stroke(c, '#b81f46', 0.025, [[0.2, 0.32], [0.08, 0.24, 0.02, 0.26]]); stroke(c, '#b81f46', 0.022, [[0.27, 0.24], [0.17, 0.12, 0.09, 0.12]]);
     },
   })} />
