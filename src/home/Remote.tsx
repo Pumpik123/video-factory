@@ -17,7 +17,7 @@ export const Remote = ({face, limbs = {}, led = 1, off = 0, dust = 1, children}:
         <Box size={[0.7, 0.2, 0.34]} radius={0.08} color="#4a1830" at={[0, 2.08, 0]} outline={0.025} />
         <mesh position={[0, 1.78, 0.27]}><sphereGeometry args={[0.085, 18, 14]} /><meshBasicMaterial color={led > 0.3 ? '#ff3b4e' : '#5d3044'} toneMapped={false} /></mesh>
         {led > 0.3 && <pointLight position={[0, 1.8, 1]} intensity={led * 4} distance={4} color="#ff5a6a" />}
-        <Decal w={1.58} h={1.5} px={[632, 600]} at={[0, 0.86, 0.256]} draw={(c) => { c.translate(316, 245); c.scale(1.72, 1.72); drawFace(c, 'remy', face, skin); }} />
+        <Decal w={1.58} h={1.75} px={[632, 700]} at={[0, 0.94, 0.256]} draw={(c) => { c.translate(316, 345); c.scale(1.72, 1.72); drawFace(c, 'remy', face, skin); }} />
         {/* кнопки: питание, цифры, качелька громкости */}
         <Decal w={1.5} h={1.9} px={[600, 760]} at={[0, -0.98, 0.257]} draw={(c) => {
           c.strokeStyle = '#1a1833'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '800 62px Rubik'; c.lineWidth = 11;

@@ -316,7 +316,7 @@ const human = (c: Context): Staged => {
     const T = t - ON, {nod} = talk(c, 'remy');
     return {
       sky: '#ffcf5a', ambient: ['#fff0e0', 1.3], sun: ['#fff4e0', 1.3, [0, 3, 9]], camera: [0, 2.1, mix(8.4, 7.2, go(t, ON, CUT))], look: [0, 1.95, 0], roll: ring(T, 0, 26, 6) * 0.05,
-      node: <><group position={[0, 2, 0]}><Rays t={t * 2} colors={['#ffb02e', '#ffd978']} /></group><group position={[0, Math.sin(clamp(T / 0.35) * Math.PI) * 0.45, 0]} rotation={[0, 0, nod]} scale={0.78}><Remote face={{...faceAt(scene, 'remy', t, fps, [[0, 'surprise']]), blink: 0}} dust={Math.max(0, 1 - T * 3)} led={1} limbs={{...REMY, left: {to: [-1.55, 3.0, 0.5], bend: [-0.3, -0.3, 0], turn: 0.3}, right: {to: [1.55, 3.0, 0.5], bend: [0.3, -0.3, 0], turn: -0.3}}} /></group><Burst t={t} from={ON} at={[0, 2.4, 1]} color={['#c9c5dd', '#fff', '#a7a3c4']} n={26} size={0.08} /></>,
+      node: <><group position={[0, 2, 0]}><Rays t={t * 2} colors={['#ffb02e', '#ffd978']} /></group><group position={[0, Math.sin(clamp(T / 0.35) * Math.PI) * 0.45, 0]} rotation={[0, 0, nod]} scale={0.78}><Remote face={{...faceAt(scene, 'remy', t, fps, [[0, 'surprise']]), blink: 0}} dust={Math.max(0, 1 - T * 3)} led={1} limbs={{...REMY, left: {to: [-1.55, 3.0, 0.5], bend: [-0.3, -0.3, 0], turn: 0.3}, right: {to: [1.55, 3.0, 0.5], bend: [0.3, -0.3, 0], turn: -0.3}}} /></group><Burst t={t} from={ON} at={[0, 2.4, -0.7]} color={['#c9c5dd', '#fff', '#a7a3c4']} n={26} size={0.08} /></>,
     };
   }
   // воспоминание: хозяин идёт мимо дивана и роняет носок
