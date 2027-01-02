@@ -1,5 +1,6 @@
 /** Серия 2, «Rule Number One»: Кевин чуть не выдал всех, и Фрида устраивает суд. */
-import type {ReactNode} from 'react';
+import {useMemo, type ReactNode} from 'react';
+import {CanvasTexture, SRGBColorSpace, Vector2} from 'three';
 import {Easing, random} from 'remotion';
 import {Carton, Hall, Legs, Mat, Scared, Shout} from './alive';
 import {Blob, Box, Decal, INK, LINE, Phone, Toaster, Tube, type Arm} from './Hero';
@@ -187,7 +188,7 @@ const wrote = (c: Context): Staged => {
     ...NIGHTISH, ambient: ['#c9c6ff', 0.95], fill: ['#ffd9a8', 2, [-3, 5, 6]], camera: [mix(-0.9, 0.35, cut), 3.9, mix(9.2, 8.6, cut)], look: [mix(-0.75, 0.55, cut), mix(3.35, 3.5, cut), 0], roll: ring(t, POP, 24, 6) * 0.025,
     node: <>
       <Galley bare />
-      <group position={[1.25, 0, -0.7]} rotation={[fr.nod * 0.5, 0.12, 0]} scale={0.95}><Fridge face={fri} {...HIPS(1.7, 1.75)} /></group>
+      <group position={[1.25, 0, -0.7]} rotation={[fr.nod * 0.5, 0.12, 0]} scale={0.95}><Fridge face={fri} left={{to: [0.35, 2.05, 1.5], bend: [-0.9, -0.2, 0.5], hand: 'fist'}} right={{to: [-0.35, 1.8, 1.5], bend: [0.9, -0.2, 0.5], hand: 'fist'}} /></group>
       <Box size={[2.7, 2.3, 1.9]} radius={0.08} color="#e8716a" at={[-1.6, 1.15, 0.9]} /><Box size={[2.9, 0.24, 2.2]} radius={0.08} color="#fff4e0" at={[-1.6, 2.42, 0.95]} outline={0.03} />
       <group position={[-1.45, 2.54 + bob + hop * 0.1, 1.05]} rotation={[nod, 0.14, nod * 0.6]} scale={0.74}>
         <Toaster face={face} toast={0.55 + hop * 1.2 - wrong * 0.5} limbs={t > me.start && t < no.end - 0.1 ? {left: HIPS(1.5, 0.3).left, right: {to: [0.75, 0.3, 1.2], bend: [0.75, -0.25, 0.2], hand: 'point', turn: 1.1}} : HIPS(1.5, 0.3)} />
@@ -208,7 +209,7 @@ const phil = (c: Context): Staged => {
       <group position={[DOCK[0] + shake, DOCK[1], DOCK[2]]} rotation={[-0.2, 0, nod + swoon * 0.13]} scale={0.86}>
         <Phone face={face} screen={{percent: 3, charging: true, color: '#38c6c0'}} glow={0.4} limbs={t < me.start - 0.05 ? {left: {to: [-1.25, 0.75, 0.5], bend: [-0.45, 0, 0], hand: 'fist'}, right: {to: [1.75, 1.95 + Math.sin(t * 17) * 0.1, 0.9], bend: [0.25, -0.25, 0], hand: 'point', turn: -0.9}} : {left: {to: [-1.4, 0.6 - swoon * 0.2, 0.5], bend: [-0.25, 0, 0]}, right: {to: [0.35, 2.72, 0.55], bend: [0.95, 0.3, 0.2], turn: 0.9}}} />
       </group>
-      {[0, 1].map((i) => { const k = (t * 1.3 + i / 2) % 1; return <Icon key={i} name="sweat" color="#8fe3ff" at={[-1.1 - k * 0.5, 2.7 + Math.sin(k * 3.1) * 0.5, 1]} size={0.34} opacity={1 - k} turn={0.6} />; })}
+      {[0, 1].map((i) => { const k = (t * 1.3 + i / 2) % 1; return <Icon key={i} name="sweat" color="#8fe3ff" at={[-0.85 - k * 0.3, 2.55 + Math.sin(k * 3.1) * 0.5, 1]} size={0.34} opacity={1 - k} turn={0.6} />; })}
     </>,
   };
 };
@@ -279,10 +280,10 @@ const map = (c: Context): Staged => {
   const {scene, t, fps, end} = c, [all, but] = scene.lines, {nod, bob} = talk(c, 'kevin'), k = go(t, 0.1, all.end, Easing.out(Easing.quad)), red = t > but.start - 0.05;
   const face = faceAt(scene, 'kevin', t, fps, [[0, 'joy'], [all.start, 'special'], [but.start - 0.05, 'calm'], [but.end, 'fear']], {look: red ? [0.45, 0.9] : [0, 0.6]});
   return {
-    ...NIGHTISH, ambient: ['#9aa8ff', 0.7], fill: [red ? '#ff7a8a' : '#6fe0ff', 3 * k, [0, 1.5, 4.5]], camera: [mix(-0.8, 0.4, go(t, 0, end)), 6.0, mix(10.4, 9.8, go(t, 0, end))], look: [0, 1.25, 1.2], roll: ring(t, but.start, 20, 7) * 0.02,
+    ...NIGHTISH, ambient: ['#9aa8ff', 0.7], fill: [red ? '#ff7a8a' : '#6fe0ff', 3 * k, [0, 1.5, 4.5]], camera: [mix(-0.5, 0.2, go(t, 0, end)), 6.0, mix(10.4, 9.8, go(t, 0, end))], look: [0, 1.25, 1.2], roll: ring(t, but.start, 20, 7) * 0.02,
     node: <>
       <Galley bare pane={0.85} />
-      <group position={[0, 0, 2.6]}><Plan k={k} warn={red && Math.floor(t * 6) % 2 ? 1 : 0} /></group>
+      <group position={[0, 0, 2.3]} scale={0.8}><Plan k={k} warn={red && Math.floor(t * 6) % 2 ? 1 : 0} /></group>
       <group position={[0, 0.12 + bob, -0.45]} rotation={[nod * 0.5, 0, 0]} scale={0.8}><Vacuum face={face} light="#8ff4ff" spin={t * 5} limbs={red ? {left: {to: [-1.7, 0.5, 1], bend: [-0.35, 0, 0], hand: 'fist'}, right: {to: [1.55, 0.5, 1.5], bend: [0.4, 0, 0.1], hand: 'point', turn: 2.7}} : cheer(t)} /></group>
       {Array.from({length: 14}, (_, i) => { const l = (t * 0.6 + random(`m${i}`)) % 1; return <mesh key={i} position={[(random(`mx${i}`) - 0.5) * 5, l * 2, 0.4 + random(`mz${i}`) * 4.3]} scale={0.04 * Math.sin(l * 3.1) * k}><sphereGeometry args={[1, 8, 6]} /><meshBasicMaterial color={red ? '#ff9aa6' : '#a8f4ff'} toneMapped={false} /></mesh>; })}
     </>,
@@ -295,7 +296,7 @@ const gasp = (c: Context): Staged => {
   const {scene, t, fps, end} = c, [no] = scene.lines, n = Math.floor(t / GAP), T = t - n * GAP;
   if (n < GASP.length) {
     const [who, a, b] = GASP[n], face: FaceState = {from: 'fear', to: 'surprise', k: 0.4, mouth: 'O', before: 'O', blink: 0};
-    return {...DAY, ambient: ['#d6d0ff', 1.1], camera: [0, 0.4, (who === 'dolores' ? 8.3 : 7) - T * 2.4], look: [0, -0.1, 0], roll: (n % 2 ? 1 : -1) * 0.06, node: <><group position={[0, -1.4, 0]}><Rays t={t * 2} colors={[a, b]} /></group><Scared who={who} face={face} t={t} /></>};
+    return {...DAY, sun: ['#fff4e0', 1.1, [0, 2.5, 9]], ambient: ['#d6d0ff', 1.1], camera: [0, 0.4, (who === 'dolores' ? 8.3 : 7) - T * 2.4], look: [0, -0.1, 0], roll: (n % 2 ? 1 : -1) * 0.06, node: <><group position={[0, -1.4, 0]}><Rays t={t * 2} colors={[a, b]} /></group><Scared who={who} face={face} t={t} /></>};
   }
   const {nod, bob} = talk(c, 'walter'), flick = Math.max(Math.exp(-Math.max(0, t - no.start + 0.25) * 7), Math.exp(-Math.max(0, t - no.end - 0.02) * 7) * (t > no.end ? 1 : 0)), under = inside(no, 0.55);
   const face = faceAt(scene, 'walter', t, fps, [[0, 'tired'], [no.start, 'fear'], [under, 'special']]);
@@ -312,23 +313,57 @@ const gasp = (c: Context): Staged => {
 };
 
 /** Кухонный молоток вместо судейского. Ручка идёт вдоль x, боёк на конце. */
-const Mallet = () => <group><Tube points={[[0.25, 0, 0], [-0.3, 0, 0], [-0.95, 0, 0]]} radius={0.1} color="#c98650" round /><Box size={[0.62, 1.05, 0.62]} radius={0.08} color="#dfe6f7" at={[-1.1, 0, 0]} outline={LINE} rough={0.3} />{[-1, 1].map((s) => <Box key={s} size={[0.68, 0.12, 0.68]} radius={0.04} color="#9fb0cc" at={[-1.1, s * 0.5, 0]} outline={0.02} />)}</group>;
+/** Дерево: волокна вдоль доски, пара сучков. ring: торец с годовыми кольцами. */
+const grain = (w: number, h: number, base: string, dark: string, ring = false) => {
+  const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
+  const c = canvas.getContext('2d')!; c.fillStyle = base; c.fillRect(0, 0, w, h); c.strokeStyle = dark; c.lineCap = 'round';
+  if (ring) for (let r = 12; r < w * 0.5; r += 17) { c.globalAlpha = 0.75; c.lineWidth = 4 + random(`r${r}`) * 4; c.beginPath(); c.ellipse(w / 2 + 6, h / 2 - 4, r, r * 0.94, 0.4, 0, 7); c.stroke(); }
+  else for (let i = 0; i < 17; i++) {
+    const x = (i + 0.5) * w / 17 + (random(`g${i}`) - 0.5) * 9, a = 5 + random(`a${i}`) * 7; c.globalAlpha = 0.35 + random(`o${i}`) * 0.4; c.lineWidth = 2.5 + random(`w${i}`) * 5;
+    c.beginPath(); for (let y = -10; y <= h + 10; y += 10) c.lineTo(x + Math.sin(y / h * 5 + i * 0.5) * a, y); c.stroke();
+  }
+  const map = new CanvasTexture(canvas); map.colorSpace = SRGBColorSpace; map.anisotropy = 8; return map;
+};
+const turned = (points: [number, number][], grow = 0) => points.map(([r, y], i) => new Vector2(r ? r + grow : 0, y + (i < 2 ? -grow : i > points.length - 3 ? grow : 0)));
+/** Точёные детали молотка: радиус и высота. */
+const HEAD: [number, number][] = [[0, -0.6], [0.35, -0.6], [0.4, -0.55], [0.4, -0.4], [0.33, -0.34], [0.31, 0], [0.33, 0.34], [0.4, 0.4], [0.4, 0.55], [0.35, 0.6], [0, 0.6]];
+const GRIP: [number, number][] = [[0, -0.52], [0.09, -0.52], [0.145, -0.45], [0.145, -0.38], [0.1, -0.3], [0.115, 0], [0.085, 0.5], [0.1, 0.72], [0.1, 0.9]];
+/** Судейский молоток. Рукоять лежит вдоль x, кулак в нуле, пальцы обхватывают её спереди. */
+const Mallet = () => {
+  const [side, end, stick] = useMemo(() => [grain(512, 256, '#c67a3e', '#7f4220'), grain(256, 256, '#dc9a5a', '#94552a', true), grain(128, 512, '#d99a5c', '#9a5c30')], []);
+  return (
+    <group>
+      <group rotation={[0, 0, Math.PI / 2]}>
+        <mesh castShadow><latheGeometry args={[turned(GRIP), 28]} /><meshStandardMaterial map={stick} roughness={0.45} /></mesh>
+        <mesh><latheGeometry args={[turned(GRIP, LINE), 28]} /><meshBasicMaterial color={INK} side={1} /></mesh>
+      </group>
+      <group position={[-1.12, 0, 0]}>
+        <mesh castShadow rotation={[0, 1, 0]}><latheGeometry args={[turned(HEAD), 44]} /><meshStandardMaterial map={side} roughness={0.4} /></mesh>
+        <mesh><latheGeometry args={[turned(HEAD, LINE), 44]} /><meshBasicMaterial color={INK} side={1} /></mesh>
+        {[-1, 1].map((s) => <mesh key={s} position={[0, s * 0.603, 0]} rotation={[-s * Math.PI / 2, 0, 0]}><circleGeometry args={[0.345, 40]} /><meshStandardMaterial map={end} roughness={0.5} /></mesh>)}
+        {[-1, 1].map((s) => <mesh key={s} position={[0, s * 0.2, 0]} castShadow><cylinderGeometry args={[0.345, 0.345, 0.1, 44]} /><meshStandardMaterial color="#ffcf4a" roughness={0.25} metalness={0.2} emissive="#b87400" emissiveIntensity={0.25} /></mesh>)}
+        {[-0.26, -0.14, 0.14, 0.26].map((y) => <mesh key={y} position={[0, y, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.338, 0.016, 8, 44]} /><meshBasicMaterial color={INK} /></mesh>)}
+      </group>
+      {[-0.21, -0.07, 0.07, 0.21].map((x, i) => <Blob key={x} at={[x, -0.015, 0.1]} scale={[0.075, i === 3 ? 0.15 : 0.175, 0.095]} color="#fff" />)}
+    </group>
+  );
+};
 
 /** 15. Приговор. */
 const verdict = (c: Context): Staged => {
   const {scene, t, fps, end} = c, [clean] = scene.lines, {nod} = talk(c, 'frida'), A = 0.22, B = clean.end + 0.06, near = (h: number) => Math.exp(-Math.abs(t - h) * (t < h ? 13 : 7)), down = Math.max(near(A), near(B)), hit = ring(t, A, 26, 8) + ring(t, B, 26, 8);
-  const hand: V3 = [mix(1.35, 1.3, down), mix(2.65, 2.1, down), 1.75];
+  const hand: V3 = [mix(1.42, 1.32, down), mix(2.6, 2.2, down), 1.75], swing = mix(-1.5, 0, down);
   return {
-    ...NIGHTISH, ambient: ['#d9ccff', 0.95], fill: ['#ffd9b0', 2.4, [-2, 5, 6]], camera: [mix(-0.5, 0.1, go(t, 0, end)), 3.5, mix(9.6, 8.9, go(t, 0, end))], look: [0, 3.05, 0], roll: hit * 0.02,
+    ...NIGHTISH, ambient: ['#d9ccff', 0.95], fill: ['#ffd9b0', 2.4, [-2, 5, 6]], camera: [mix(-0.4, 0.15, go(t, 0, end)), 3.5, mix(10.7, 10.1, go(t, 0, end))], look: [0.34, 2.95, 0], roll: hit * 0.02,
     node: <>
       <Galley bare pane={0.85} />
-      <group rotation={[nod * 0.4, 0, 0]}><Fridge face={faceAt(scene, 'frida', t, fps, [[0, 'special'], [clean.start, 'calm'], [B, 'sarcasm']], {look: [0, 0.35]})} left={HIPS(1.75, 1.75).left} right={{to: hand, bend: [0.55, 0, 0.1], hand: 'fist'}} /></group>
-      <group position={[hand[0], hand[1] + 0.05, hand[2] + 0.1]} rotation={[0, 0, mix(-1.95, 0.0, down)]} scale={0.76}><Mallet /></group>
+      <group rotation={[nod * 0.4, 0, 0]}><Fridge face={faceAt(scene, 'frida', t, fps, [[0, 'special'], [clean.start, 'calm'], [B, 'sarcasm']], {look: [0, 0.35]})} left={HIPS(1.75, 1.75).left} right={{to: hand, bend: [0.5, -0.1, 0.1], hand: 'fist', turn: swing}} /></group>
+      <group position={[hand[0], hand[1], hand[2] + 0.2]} rotation={[0, 0, swing]} scale={0.78}><Mallet /></group>
       <Box size={[3.6, 1.45, 1.2]} radius={0.08} color="#a8683c" at={[0, 0.72, 2.25]} outline={LINE} /><Box size={[3.9, 0.2, 1.45]} radius={0.07} color="#c98a55" at={[0, 1.5, 2.25]} outline={LINE} />
       <Cylinder top={0.5} h={0.16} color="#7d4a2c" at={[0.45, 1.68, 2.1]} />
       {[A, B].map((h) => <Burst key={h} t={t} from={h} at={[0.45, 1.8, 2.6]} color={['#fff', '#ffd23f']} n={12} size={0.06} speed={0.7} seed={`v${h}`} />)}
     </>,
-    over: t > B ? <Shout t={t} at={B} lines={['LAST', 'CHANCE']} top={200} size={130} /> : undefined,
+    over: t > B ? <Shout t={t} at={B} lines={['LAST', 'CHANCE']} top={140} size={130} /> : undefined,
   };
 };
 
@@ -374,7 +409,7 @@ const wanda = (c: Context): Staged => {
   const {scene, t, fps, end} = c, [put] = scene.lines, w = words(c, put), WAKE = 0.28, punch = w.reduce((s, x) => s + go(t, x - 0.03, x + 0.07, Easing.out(Easing.quad)), 0), kick = w.reduce((s, x) => s + ring(t, x, 34, 9), 0);
   const face = faceAt(scene, 'wanda', t, fps, [[0, 'fear'], [put.start - 0.12, 'anger']], {blink: t < WAKE ? 1 - go(t, WAKE - 0.07, WAKE) : 0, look: t > put.start - 0.12 ? [0, 0] : undefined}), on = t > WAKE ? 1 : 0;
   return {
-    sky: '#170f28', ambient: ['#b39cff', mix(0.25, 0.7, on)], sun: ['#ffe2a8', 0.45, [1, 9, 6]], fill: [t > put.start ? '#ff5a4a' : '#ffe08a', mix(0.4, 3.2, on), [0, 4.5, 4]], camera: [0, 2.3, 9.8 - on * 0.5 - punch * 1.05], look: [0, mix(1.9, 2.15, clamp(punch / 3)), 0], roll: kick * 0.03,
+    sky: '#170f28', ambient: ['#b39cff', mix(0.25, 0.7, on)], sun: ['#ffe2a8', 0.45, [0.5, 2.6, 9]], fill: [t > put.start ? '#ff5a4a' : '#ffe08a', mix(0.4, 3.2, on), [0, 4.5, 4]], camera: [0, 2.3, 9.8 - on * 0.5 - punch * 1.05], look: [0, mix(1.9, 2.15, clamp(punch / 3)), 0], roll: kick * 0.03,
     node: <>
       <Laundry blinds={0.35 * on} />
       <group position={[Math.sin(t * 60) * 0.015 * (t > put.start ? 1 : 0), 0, 0]} scale={0.66}><Washer face={face} spin={t > put.start ? t * 9 : t} load={3} limbs={t > put.start - 0.1 ? {left: HIPS(1.9, 1.1).left, right: {to: [0.95, 1.5, 2.3], bend: [0.8, -0.2, 0.2], hand: 'point', turn: -0.3}} : {left: {to: [-1.75, 0.5, 0.6], bend: [-0.35, 0, 0]}, right: {to: [1.75, 0.5, 0.6], bend: [0.35, 0, 0]}}}><Hat tilt={-0.06} /></Washer></group>
@@ -396,8 +431,8 @@ const eyes = (c: Context): Staged => {
       <group position={[-0.65 + Math.sin(t * 50) * 0.012 * open, 0.05, 0.6]} rotation={[0, turn * 0.5, 0]} scale={0.62}><Vacuum face={face} light="#fff27a" limbs={{left: {to: [-1.3, 0.9, 1.3], bend: [-0.5, -0.2, 0]}, right: {to: [1.7, mix(1.5, 0.75, down), 1.3], bend: [0.3, -0.2, 0], hand: 'fist'}}} /></group>
       <group position={[0.55, mix(0.7, 0.1, down), 1.75]} rotation={[0, -0.2, mix(0.3, 0.06, down)]} scale={0.8}><Sock at={[0, 0.28, 0]} size={0.98} /></group>
       {/* глаза: рот скрыт темнотой */}
-      {t > OPEN && <Decal w={3.0} h={1.74} px={[750, 435]} at={[0.95, 2.2, -1.4]} draw={(x) => { x.beginPath(); x.rect(0, 0, 750, 328); x.clip(); x.translate(375, 225); x.scale(1.7, 1.7); drawFace(x, 'remy', remy, turn > 0.5 ? '#5b5690' : '#343a80', '#07081c'); }} />}
-      {turn > 0 && <mesh position={[0.95, 2.05, -1.6]} scale={[1.55, 0.95, 1]}><circleGeometry args={[1, 48]} /><meshBasicMaterial color="#ffe9a8" transparent opacity={0.3 * turn} depthWrite={false} toneMapped={false} /></mesh>}
+      {t > OPEN && <Decal w={3.0} h={2.2} px={[750, 550]} at={[0.68, 2.3, -1.4]} draw={(x) => { x.beginPath(); x.rect(0, 0, 750, 420); x.clip(); x.translate(375, 308); x.scale(1.7, 1.7); drawFace(x, 'remy', remy, turn > 0.5 ? '#5b5690' : '#343a80', '#07081c'); }} />}
+      {turn > 0 && <mesh position={[0.68, 2.08, -1.6]} scale={[1.45, 1.0, 1]}><circleGeometry args={[1, 48]} /><meshBasicMaterial color="#ffe9a8" transparent opacity={0.3 * turn} depthWrite={false} toneMapped={false} /></mesh>}
     </Below>,
   };
 };

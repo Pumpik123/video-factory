@@ -1,4 +1,5 @@
 /** Фрида, холодильник: модель, её кухня и все сцены. */
+import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import type {ReactNode} from 'react';
 import {Easing, random} from 'remotion';
 import {BackSide, Color, Euler, ExtrudeGeometry, Matrix4, Shape, Vector2, Vector3} from 'three';
@@ -20,6 +21,7 @@ type FridgeProps = {
 };
 
 /** Ноль координат на полу. door: угол открытой дверцы в радианах, петли слева. */
+const HULL = new RoundedBoxGeometry(2.47, 4.38, 1.78, 5, 0.13);
 export const Fridge = ({face, tone = LOOKS.frida.skin, door = 0, light = 1, inside, rack, magnets, left, right, feet = [[-0.62, 0.17, 0.1], [0.62, 0.17, 0.1]]}: FridgeProps) => {
   const lit = clamp(door * 3) * light, small = (a: Arm): Arm => ({...a, to: a.to.map((v) => v / ARM) as V3, bend: a.bend?.map((v) => v / ARM) as V3 | undefined});
   return (
@@ -27,7 +29,7 @@ export const Fridge = ({face, tone = LOOKS.frida.skin, door = 0, light = 1, insi
       {feet.map((to, i) => <Leg key={i} from={[i ? 0.62 : -0.62, LIFT + 0.1, 0]} to={to} shoe="#28415e" />)}
       <group position={[0, LIFT, 0]}>
         {/* корпус из панелей, внутри пусто */}
-        <mesh position={[0, 2.15, -0.1]}><boxGeometry args={[2.48, 4.4, 1.78]} /><meshBasicMaterial color={INK} side={1} /></mesh>
+        <mesh position={[0, 2.15, -0.1]} geometry={HULL}><meshBasicMaterial color={INK} side={1} /></mesh>
         <Box size={[2.4, 4.3, 0.16]} radius={0.07} color={BODY} at={[0, 2.15, -0.9]} />
         <Box size={[0.16, 4.3, 1.7]} radius={0.07} color={BODY} at={[-1.12, 2.15, -0.1]} />
         <Box size={[0.16, 4.3, 1.7]} radius={0.07} color={BODY} at={[1.12, 2.15, -0.1]} />
@@ -232,7 +234,7 @@ const NIGHT_TONE = '#a9c6e6';
 export const Galley = ({day = 0, hour = 2, pane = 0, bare = false}: {day?: number; hour?: number; pane?: number; bare?: boolean}) => (
   <group>
     <mesh position={[0, 5, -2.4]} receiveShadow><planeGeometry args={[36, 22]} /><meshStandardMaterial color={day ? '#ffb98a' : '#5b6fc4'} roughness={1} /></mesh>
-    {Array.from({length: 84}, (_, i) => { const x = i % 12 - 5.5, z = Math.floor(i / 12); return <Box key={i} size={[1.46, 0.1, 1.46]} radius={0.03} color={(i % 12 + z) % 2 ? '#f3ead9' : '#7c9fd6'} at={[x * 1.5, -0.05, z * 1.5 - 1.6]} rough={0.4} />; })}
+    {Array.from({length: 120}, (_, i) => { const x = i % 12 - 5.5, z = Math.floor(i / 12); return <Box key={i} size={[1.46, 0.1, 1.46]} radius={0.03} color={(i % 12 + z) % 2 ? '#f3ead9' : '#7c9fd6'} at={[x * 1.5, -0.05, z * 1.5 - 1.6]} rough={0.4} />; })}
     <Box size={[36, 0.35, 0.2]} color="#f3ecff" at={[0, 0.18, -2.3]} />
     {/* тумбы по бокам */}
     {[-1, 1].map((s) => (
