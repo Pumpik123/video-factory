@@ -2,7 +2,7 @@
 
 export type Mood = 'calm' | 'joy' | 'anger' | 'sad' | 'fear' | 'surprise' | 'sarcasm' | 'hurt' | 'tired' | 'special';
 export type Mouth = 'X' | 'M' | 'e' | 'A' | 'O' | 'E' | 'F';
-export type HeroName = 'phil' | 'frida' | 'tony' | 'rowan' | 'bella' | 'wanda' | 'mike' | 'walter' | 'kevin' | 'steve' | 'greta' | 'dolores' | 'vincent' | 'otis';
+export type HeroName = 'phil' | 'frida' | 'tony' | 'rowan' | 'bella' | 'wanda' | 'mike' | 'walter' | 'kevin' | 'steve' | 'greta' | 'dolores' | 'vincent' | 'otis' | 'remy';
 
 /** open: насколько открыт глаз; tilt: наклон века (плюс злость, минус грусть); brow*: высота и наклон бровей; smile: углы рта; gap: приоткрытый рот. */
 type Pose = {
@@ -26,7 +26,7 @@ const MOODS: Record<Mood, Partial<Pose>> = {
 
 type Look = {
   skin: string; iris: string; brow: string; browWidth: number; eyeW: number; eyeH: number; eyeX: number; pupil: number;
-  lid: number; lashes?: boolean; bags?: boolean; mouthW: number; lip?: string; special: Partial<Pose>;
+  lid: number; lashes?: boolean; bags?: boolean; mouthW: number; lip?: string; messy?: boolean; always?: Partial<Pose>; special: Partial<Pose>;
 };
 export const LOOKS: Record<HeroName, Look> = {
   phil: {skin: '#38c6c0', iris: '#2b2350', brow: '#1a1833', browWidth: 13, eyeW: 62, eyeH: 78, eyeX: 78, pupil: 42, lid: 0, mouthW: 74,
@@ -57,9 +57,16 @@ export const LOOKS: Record<HeroName, Look> = {
     special: {openL: 0.6, openR: 0.6, x: 0.9, y: -0.35, browL: 14, browR: 14, browTilt: -0.12, smile: 0.4, wide: 0.7}},
   walter: {skin: '#b9b2a3', iris: '#4c5a66', brow: '#f4f2ec', browWidth: 30, eyeW: 54, eyeH: 52, eyeX: 78, pupil: 22, lid: 0.22, bags: true, mouthW: 82,
     special: {openL: 0.75, openR: 0.18, browL: 6, browR: -20, browTilt: 0.28, smile: -0.7, skew: -0.3, wide: 0.9}},
+  // messy: растрёпанные брови; always: поправка ко всем эмоциям, здесь кривой рот
+  remy: {skin: '#a9a3d6', iris: '#7a4a2b', brow: '#6a4630', browWidth: 15, eyeW: 64, eyeH: 58, eyeX: 80, pupil: 25, lid: 0.34, bags: true, mouthW: 78, messy: true, always: {skew: 0.5, browR: 7, smile: 0.22, openL: 0.09, openR: 0.09},
+    special: {openL: 0.56, openR: 0.46, low: 0.3, y: 0.12, pupil: 0.55, browL: -24, browR: -28, browTilt: 0.3, smile: -0.25, gap: 0.36, wide: 1.05, teeth: 1}},
 };
 
-const pose = (hero: HeroName, mood: Mood): Pose => ({...base, ...MOODS[mood], ...(mood === 'special' ? LOOKS[hero].special : {})});
+const pose = (hero: HeroName, mood: Mood): Pose => {
+  const p: Pose = {...base, ...MOODS[mood], ...(mood === 'special' ? LOOKS[hero].special : {})};
+  for (const [key, add] of Object.entries(LOOKS[hero].always ?? {})) p[key as keyof Pose] += add;
+  return p;
+};
 const blend = (a: Pose, b: Pose, k: number) =>
   Object.fromEntries((Object.keys(a) as (keyof Pose)[]).map((key) => [key, a[key] + (b[key] - a[key]) * k])) as Pose;
 
@@ -118,6 +125,15 @@ const brow = (c: C, look: Look, p: Pose, side: -1 | 1) => {
   c.rotate(-turn);
   c.strokeStyle = INK; c.lineWidth = look.browWidth + (look.browWidth > 16 ? 11 : 0);
   const arc = () => { c.beginPath(); c.moveTo(-w, 6); c.quadraticCurveTo(0, -16 - Math.max(0, lift) * 0.3, w, 6); c.stroke(); };
+  if (look.messy) { // пучок волосков торчит в разные стороны
+    const hairs = [[-1, 20, -0.5], [-0.72, 33, -0.95], [-0.42, 26, -0.15], [-0.12, 37, -0.5], [0.2, 27, 0.35], [0.48, 38, 0.1], [0.78, 28, 0.75], [1, 21, 0.45]];
+    for (const [width, color] of [[look.browWidth + 11, INK], [look.browWidth, look.brow]] as const) {
+      c.strokeStyle = color; c.lineWidth = width; arc();
+      c.lineWidth = width - 5;
+      for (const [x, l, a] of hairs) { const y = 6 - (1 - x * x) * 13, k = a * side + 0.12; c.beginPath(); c.moveTo(x * side * w, y); c.lineTo(x * side * w + Math.sin(k) * l, y - Math.cos(k) * l); c.stroke(); }
+    }
+    c.restore(); return;
+  }
   arc();
   if (look.browWidth > 16) { c.strokeStyle = look.brow; c.lineWidth = look.browWidth; arc(); }
   c.restore();

@@ -27,11 +27,31 @@
           "gap": 0.9
         }
       ],
-      "sfx": []
+      "sfx": [
+        {
+          "name": "fanfare",
+          "shift": 0.05,
+          "gain": 0.8
+        },
+        {
+          "name": "scratch",
+          "shift": 0.15,
+          "gain": 0.9,
+          "line": 0,
+          "at": "end"
+        },
+        {
+          "name": "crickets",
+          "shift": 0.1,
+          "gain": 1,
+          "line": 1,
+          "at": "end"
+        }
+      ]
     },
     {
       "shot": "rules-psst",
-      "music": "none",
+      "music": "sneaky",
       "tail": 0.15,
       "lines": [
         {
@@ -45,24 +65,63 @@
           "gap": 0.1
         }
       ],
-      "sfx": []
+      "sfx": [
+        {
+          "name": "whoosh",
+          "shift": 0,
+          "gain": 0.6
+        }
+      ]
     },
     {
       "shot": "rules-beep",
-      "music": "none",
+      "music": "sneaky",
       "tail": 0.3,
       "lines": [
         {
           "who": "kevin",
           "text": "Cleaning. Complete. Beep.",
-          "gap": 0.5
+          "gap": 0.5,
+          "robot": true
         }
       ],
-      "sfx": []
+      "sfx": [
+        {
+          "name": "off",
+          "shift": 0.15,
+          "gain": 0.8
+        },
+        {
+          "name": "beepscan",
+          "shift": -0.15,
+          "gain": 1,
+          "line": 0,
+          "at": "start"
+        },
+        {
+          "name": "vacuum",
+          "shift": 0,
+          "gain": 0.5
+        },
+        {
+          "name": "thump",
+          "shift": 0.14,
+          "gain": 0.6,
+          "line": 0,
+          "at": "end"
+        },
+        {
+          "name": "beepscan",
+          "shift": 0.1,
+          "gain": 0.9,
+          "line": 0,
+          "at": "end"
+        }
+      ]
     },
     {
       "shot": "rules-charge",
-      "music": "none",
+      "music": "sneaky",
       "tail": 0.3,
       "lines": [
         {
@@ -81,7 +140,34 @@
           "gap": 0.25
         }
       ],
-      "sfx": []
+      "sfx": [
+        {
+          "name": "whoosh",
+          "shift": 0,
+          "gain": 0.6
+        },
+        {
+          "name": "lowbattery",
+          "shift": -0.12,
+          "gain": 1.1,
+          "line": 1,
+          "at": "start"
+        },
+        {
+          "name": "plug",
+          "shift": -0.25,
+          "gain": 1.4,
+          "line": 2,
+          "at": "end"
+        },
+        {
+          "name": "ding",
+          "shift": -0.15,
+          "gain": 0.7,
+          "line": 2,
+          "at": "end"
+        }
+      ]
     },
     {
       "shot": "rules-otis",
@@ -94,11 +180,29 @@
           "gap": 0.6
         }
       ],
-      "sfx": []
+      "sfx": [
+        {
+          "name": "hum",
+          "shift": 0,
+          "gain": 1
+        },
+        {
+          "name": "fridge-ding",
+          "shift": 0.7,
+          "gain": 1
+        },
+        {
+          "name": "blink",
+          "shift": 0.05,
+          "gain": 0.7,
+          "line": 0,
+          "at": "end"
+        }
+      ]
     },
     {
       "shot": "rules-one",
-      "music": "tense",
+      "music": "none",
       "tail": 0.3,
       "lines": [
         {
@@ -112,11 +216,41 @@
           "gap": 0.15
         }
       ],
-      "sfx": []
+      "sfx": [
+        {
+          "name": "fridge-hum",
+          "shift": 0,
+          "gain": 0.6
+        },
+        {
+          "name": "door",
+          "shift": 0.38,
+          "gain": 1.4
+        },
+        {
+          "name": "sting",
+          "shift": 0.5,
+          "gain": 1
+        },
+        {
+          "name": "tense",
+          "shift": 0.1,
+          "gain": 1,
+          "line": 0,
+          "at": "end"
+        },
+        {
+          "name": "tense",
+          "shift": 0,
+          "gain": 1,
+          "line": 1,
+          "at": "end"
+        }
+      ]
     },
     {
       "shot": "rules-two",
-      "music": "tense",
+      "music": "none",
       "tail": 0.25,
       "lines": [
         {
@@ -125,7 +259,20 @@
           "gap": 0.35
         }
       ],
-      "sfx": []
+      "sfx": [
+        {
+          "name": "pop",
+          "shift": 0.1,
+          "gain": 1
+        },
+        {
+          "name": "blink",
+          "shift": 0.02,
+          "gain": 0.6,
+          "line": 0,
+          "at": "end"
+        }
+      ]
     },
     {
       "shot": "rules-wrote",
@@ -143,7 +290,20 @@
           "gap": 0.35
         }
       ],
-      "sfx": []
+      "sfx": [
+        {
+          "name": "toast",
+          "shift": 0.03,
+          "gain": 1.3
+        },
+        {
+          "name": "wrong",
+          "shift": 0.02,
+          "gain": 1,
+          "line": 1,
+          "at": "end"
+        }
+      ]
     },
     {
       "shot": "rules-phil",
@@ -163,7 +323,20 @@
           "style": "Dramatic sob, as if dying on stage, over the top."
         }
       ],
-      "sfx": []
+      "sfx": [
+        {
+          "name": "whoosh",
+          "shift": 0,
+          "gain": 0.6
+        },
+        {
+          "name": "thump",
+          "shift": 0,
+          "gain": 0.5,
+          "line": 1,
+          "at": "end"
+        }
+      ]
     },
     {
       "shot": "rules-box",
@@ -176,7 +349,20 @@
           "gap": 0.2
         }
       ],
-      "sfx": []
+      "sfx": [
+        {
+          "name": "sting",
+          "shift": 0.02,
+          "gain": 1
+        },
+        {
+          "name": "thump",
+          "shift": 0.02,
+          "gain": 1,
+          "line": 0,
+          "at": "end"
+        }
+      ]
     },
     {
       "shot": "rules-dark",
@@ -194,7 +380,20 @@
           "gap": 0.25
         }
       ],
-      "sfx": []
+      "sfx": [
+        {
+          "name": "drop",
+          "shift": 0.1,
+          "gain": 0.6
+        },
+        {
+          "name": "creak",
+          "shift": -0.15,
+          "gain": 0.6,
+          "line": 1,
+          "at": "start"
+        }
+      ]
     },
     {
       "shot": "rules-can",
@@ -208,7 +407,18 @@
           "say": "What can you even do?"
         }
       ],
-      "sfx": []
+      "sfx": [
+        {
+          "name": "fridge-hum",
+          "shift": 0,
+          "gain": 0.6
+        },
+        {
+          "name": "chill",
+          "shift": 0.3,
+          "gain": 0.4
+        }
+      ]
     },
     {
       "shot": "rules-map",
@@ -226,11 +436,31 @@
           "gap": 0.3
         }
       ],
-      "sfx": []
+      "sfx": [
+        {
+          "name": "power",
+          "shift": 0.1,
+          "gain": 1
+        },
+        {
+          "name": "wrong",
+          "shift": -0.05,
+          "gain": 1,
+          "line": 1,
+          "at": "start"
+        },
+        {
+          "name": "beepscan",
+          "shift": 0.05,
+          "gain": 0.7,
+          "line": 0,
+          "at": "start"
+        }
+      ]
     },
     {
       "shot": "rules-gasp",
-      "music": "tense",
+      "music": "none",
       "tail": 0.3,
       "lines": [
         {
@@ -239,11 +469,51 @@
           "gap": 1.1
         }
       ],
-      "sfx": []
+      "sfx": [
+        {
+          "name": "sting",
+          "shift": 0,
+          "gain": 1
+        },
+        {
+          "name": "sting",
+          "shift": 0.27,
+          "gain": 1
+        },
+        {
+          "name": "sting",
+          "shift": 0.54,
+          "gain": 1
+        },
+        {
+          "name": "zap",
+          "shift": 0.78,
+          "gain": 1.1
+        },
+        {
+          "name": "fan",
+          "shift": 0.9,
+          "gain": 1.6
+        },
+        {
+          "name": "thump",
+          "shift": 0,
+          "gain": 1.4,
+          "line": 0,
+          "at": "end"
+        },
+        {
+          "name": "zap",
+          "shift": 0,
+          "gain": 0.9,
+          "line": 0,
+          "at": "end"
+        }
+      ]
     },
     {
       "shot": "rules-verdict",
-      "music": "tense",
+      "music": "none",
       "tail": 0.35,
       "lines": [
         {
@@ -252,7 +522,27 @@
           "gap": 0.35
         }
       ],
-      "sfx": []
+      "sfx": [
+        {
+          "name": "chop",
+          "shift": 0.2,
+          "gain": 1.8
+        },
+        {
+          "name": "chop",
+          "shift": 0.05,
+          "gain": 2,
+          "line": 0,
+          "at": "end"
+        },
+        {
+          "name": "fanfare",
+          "shift": 0.12,
+          "gain": 0.5,
+          "line": 0,
+          "at": "end"
+        }
+      ]
     },
     {
       "shot": "rules-under",
@@ -281,11 +571,45 @@
           "say": "Sock?"
         }
       ],
-      "sfx": []
+      "sfx": [
+        {
+          "name": "vacuum",
+          "shift": 0,
+          "gain": 0.8
+        },
+        {
+          "name": "pop",
+          "shift": 0,
+          "gain": 1,
+          "line": 0,
+          "at": "end"
+        },
+        {
+          "name": "ding",
+          "shift": 0,
+          "gain": 0.8,
+          "line": 1,
+          "at": "end"
+        },
+        {
+          "name": "pop",
+          "shift": 0,
+          "gain": 1,
+          "line": 2,
+          "at": "end"
+        },
+        {
+          "name": "shield",
+          "shift": -0.3,
+          "gain": 0.8,
+          "line": 3,
+          "at": "start"
+        }
+      ]
     },
     {
       "shot": "rules-wanda",
-      "music": "tense",
+      "music": "none",
       "tail": 0.3,
       "lines": [
         {
@@ -294,7 +618,27 @@
           "gap": 0.7
         }
       ],
-      "sfx": []
+      "sfx": [
+        {
+          "name": "sting",
+          "shift": 0.24,
+          "gain": 1.3
+        },
+        {
+          "name": "thump",
+          "shift": -0.05,
+          "gain": 1,
+          "line": 0,
+          "at": "start"
+        },
+        {
+          "name": "fan",
+          "shift": 0,
+          "gain": 1,
+          "line": 0,
+          "at": "end"
+        }
+      ]
     },
     {
       "shot": "rules-eyes",
@@ -307,7 +651,44 @@
           "gap": 1.7
         }
       ],
-      "sfx": []
+      "sfx": [
+        {
+          "name": "creep",
+          "shift": 0.15,
+          "gain": 0.8
+        },
+        {
+          "name": "blink",
+          "shift": 0.95,
+          "gain": 0.9
+        },
+        {
+          "name": "heart",
+          "shift": 1.25,
+          "gain": 1
+        },
+        {
+          "name": "heart",
+          "shift": 0.05,
+          "gain": 1,
+          "line": 0,
+          "at": "end"
+        },
+        {
+          "name": "sting",
+          "shift": 0.55,
+          "gain": 1.3,
+          "line": 0,
+          "at": "end"
+        },
+        {
+          "name": "thump",
+          "shift": 0.75,
+          "gain": 1.5,
+          "line": 0,
+          "at": "end"
+        }
+      ]
     }
   ]
 }

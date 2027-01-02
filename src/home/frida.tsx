@@ -229,7 +229,7 @@ const NIGHT_TONE = '#a9c6e6';
 
 /** Кухня в полный рост. hour: время на стенных часах. */
 /** pane: на сколько сдвинуть окно вправо, чтобы штора не попадала под чьи-то руки. */
-export const Galley = ({day = 0, hour = 2, pane = 0}: {day?: number; hour?: number; pane?: number}) => (
+export const Galley = ({day = 0, hour = 2, pane = 0, bare = false}: {day?: number; hour?: number; pane?: number; bare?: boolean}) => (
   <group>
     <mesh position={[0, 5, -2.4]} receiveShadow><planeGeometry args={[36, 22]} /><meshStandardMaterial color={day ? '#ffb98a' : '#5b6fc4'} roughness={1} /></mesh>
     {Array.from({length: 84}, (_, i) => { const x = i % 12 - 5.5, z = Math.floor(i / 12); return <Box key={i} size={[1.46, 0.1, 1.46]} radius={0.03} color={(i % 12 + z) % 2 ? '#f3ead9' : '#7c9fd6'} at={[x * 1.5, -0.05, z * 1.5 - 1.6]} rough={0.4} />; })}
@@ -243,10 +243,12 @@ export const Galley = ({day = 0, hour = 2, pane = 0}: {day?: number; hour?: numb
       </group>
     ))}
     <group scale={0.62} position={[0.95 + pane, 2.5, 0]}><Window day={day} at={[3.6, 5.1, -3.6]} /></group>
-    {/* чайник и банки */}
+    {/* чайник и банки; bare: столешницы пустые, на них стоят герои */}
+    {!bare && <>
     <mesh position={[2.45, 3.15, -1]} castShadow><sphereGeometry args={[0.46, 24, 18]} /><meshStandardMaterial color="#39b58a" roughness={0.35} /></mesh>
     <Tube points={[[2.75, 3.1, -1], [3.05, 3.3, -1], [3.12, 3.55, -1]]} radius={0.07} color="#39b58a" outline={0} />
     {[-2.2, -2.95, -3.6].map((x, i) => <Cylinder key={x} top={0.3} h={0.7 + i * 0.2} color={['#ffd23f', '#6fd3e8', '#ff8f6b'][i]} at={[x, 3.1 + i * 0.1, -1.3]} />)}
+    </>}
     {/* часы */}
     <group position={[-2.05, 5.85, -2.2]}>
       <mesh rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.66, 0.66, 0.16, 40]} /><meshStandardMaterial color="#ffd23f" /></mesh>

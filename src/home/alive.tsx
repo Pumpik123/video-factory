@@ -38,7 +38,7 @@ const Tag = ({t, at, until = 99, name, what, color, turn = -3}: {t: number; at: 
   </div>
 );
 /** Вопрос или пояснение большими буквами. */
-const Shout = ({t, at, lines, top, size = 118}: {t: number; at: number; lines: string[]; top: number; size?: number}) => t < at ? null : (
+export const Shout = ({t, at, lines, top, size = 118}: {t: number; at: number; lines: string[]; top: number; size?: number}) => t < at ? null : (
   <div style={{position: 'absolute', top, width: '100%', textAlign: 'center', fontFamily: 'Rubik', fontWeight: 800, fontSize: size, lineHeight: 1.08, color: '#ffd23f', transform: `scale(${pop(t, at, 1.3)}) rotate(-2deg)`, WebkitTextStroke: `22px ${INK}`, paintOrder: 'stroke fill'}}>
     {lines.map((line, i) => <div key={line} style={{color: i === lines.length - 1 ? '#ffd23f' : '#fff'}}>{line}</div>)}
   </div>
@@ -48,7 +48,7 @@ const whip = (t: number, side: 1 | -1 = 1) => side * 2.4 * (1 - go(t, 0, 0.24, E
 
 const DENIM = '#3f6fd1';
 /** Ноги хозяина до пояса, остальное выше кадра. Идут вдоль z. walk: фаза шага. */
-const Legs = ({walk = 0, moving = 1, jump = 0}: {walk?: number; moving?: number; jump?: number}) => (
+export const Legs = ({walk = 0, moving = 1, jump = 0}: {walk?: number; moving?: number; jump?: number}) => (
   <group position={[0, jump, 0]}>
     {[-1, 1].map((s) => {
       const a = walk + (s > 0 ? Math.PI : 0), z = Math.cos(a) * 0.75 * moving, y = Math.max(0, Math.sin(a)) * 0.45 * moving;
@@ -67,7 +67,7 @@ const Legs = ({walk = 0, moving = 1, jump = 0}: {walk?: number; moving?: number;
 );
 
 /** Прихожая глазами вещей: дверь такая высокая, что верх не виден. open: дверь открывается внутрь; x: где она стоит. */
-const Hall = ({open = 0, x = 0, front = true, children}: {open?: number; x?: number; front?: boolean; children?: ReactNode}) => {
+export const Hall = ({open = 0, x = 0, front = true, children}: {open?: number; x?: number; front?: boolean; children?: ReactNode}) => {
   const W = 4.2, H = 10.4, wall = '#f0c987';
   return (
     <group>
@@ -92,7 +92,7 @@ const Hall = ({open = 0, x = 0, front = true, children}: {open?: number; x?: num
     </group>
   );
 };
-const Mat = ({x = 0}: {x?: number}) => <group position={[x, 0.05, -1.9]}><Box size={[3.4, 0.08, 1.7]} radius={0.03} color="#4f9a78" outline={0.03} /><Decal w={3} h={1.3} px={[480, 208]} at={[0, 0.05, 0]} turn={[-Math.PI / 2, 0, 0]} draw={(c) => { c.fillStyle = '#dff7e8'; c.font = '800 120px Rubik'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('HOME', 240, 112); }} /></group>;
+export const Mat = ({x = 0}: {x?: number}) => <group position={[x, 0.05, -1.9]}><Box size={[3.4, 0.08, 1.7]} radius={0.03} color="#4f9a78" outline={0.03} /><Decal w={3} h={1.3} px={[480, 208]} at={[0, 0.05, 0]} turn={[-Math.PI / 2, 0, 0]} draw={(c) => { c.fillStyle = '#dff7e8'; c.font = '800 120px Rubik'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('HOME', 240, 112); }} /></group>;
 
 /** 1. Дверь захлопнулась, Белла распахивает глаза. */
 const bella = (c: Context): Staged => {
@@ -406,7 +406,7 @@ const vincent = (c: Context): Staged => {
 };
 
 /** Коробка робота: крышка и передняя стенка раскрываются. */
-const Carton = ({open}: {open: number}) => {
+export const Carton = ({open}: {open: number}) => {
   const card = '#d9a066', inner = '#b98049', W = 3.5, H = 2.2, D = 3.3;
   return (
     <group>
@@ -459,7 +459,7 @@ const PANIC: [HeroName, string, string][] = [['phil', '#ff8a5c', '#ffa27a'], ['t
 const CUTS = 0.17;
 /** Руки у щёк. w: полширины корпуса, y: высота ладоней. */
 const cheeks = (w: number, y: number, t: number): Pair => ({left: {to: [-w + Math.sin(t * 60) * 0.03, y, 0.7], bend: [-0.55, -0.2, 0], turn: 0.2}, right: {to: [w + Math.sin(t * 60) * 0.03, y, 0.7], bend: [0.55, -0.2, 0], turn: -0.2}});
-const Scared = ({who, face, t}: {who: HeroName; face: FaceState; t: number}) => {
+export const Scared = ({who, face, t}: {who: HeroName; face: FaceState; t: number}) => {
   switch (who) {
     case 'phil': return <group position={[0, -1.3, 0]}><Phone face={face} screen={{percent: 1}} glow={0} limbs={cheeks(1.0, 1.7, t)} /></group>;
     case 'tony': return <group position={[0, -1.0, 0]}><Toaster face={face} toast={0.7} limbs={cheeks(1.6, 1.2, t)} /></group>;

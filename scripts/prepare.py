@@ -36,6 +36,7 @@ ALLOWED = {
                  "vincent": "hello honest flex myth hand front people next",
                  "otis": "press hello count shaft silence cables down all",
                  "alive": "bella phil frida tony mike dolores steve rowan walter wanda greta vincent kevin otis freeze owner",
+                 "rules": "hi psst beep charge otis one two wrote phil box dark can map gasp verdict under wanda eyes",
                  "wanda": "hello stuff pockets sock lamp tuesday people closed",
              }.items() for name in names.split())},
     "engine": {"auto", "edge", "piper", "qwen", "none"},

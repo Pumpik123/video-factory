@@ -6,6 +6,8 @@ import wave
 import numpy as np
 
 RATE = 48000
+# Голос робота: у каждого куска звука обнуляется фаза, поэтому он гудит на одной ноте
+ROBOT = ",afftfilt=real='hypot(re,im)*sin(0)':imag='hypot(re,im)*cos(0)':win_size=512:overlap=0.75"
 
 
 def read(path):
@@ -100,7 +102,7 @@ def voice_line(line, hero, language, raw, polished, root):
     marks = say_line(line.get("say", line["text"]), voice, line.get("style", ""), language, line["who"], raw, root / "voice-cache")
     pitch, tempo = voice.get("pitch", 1), voice.get("tempo", 1) * line.get("tempo", 1)
     run(ffmpeg(), "-v", "error", "-y", "-i", raw, "-af",
-        f"aresample={RATE},asetrate={round(RATE * pitch)},aresample={RATE},atempo={tempo / pitch:.5f}", "-ac", "1", polished)
+        f"aresample={RATE},asetrate={round(RATE * pitch)},aresample={RATE},atempo={tempo / pitch:.5f}" + (ROBOT if line.get("robot") else ""), "-ac", "1", polished)
     marks = [(a / tempo, b / tempo) for a, b in marks]
     audio, marks = clean(read(polished), marks, line.get("cut"), line.get("gain", 1))
     length = len(audio) / RATE

@@ -41,6 +41,7 @@ export type Shot = 'dying' | 'flashback' | 'charge' | 'sprint' | 'lecture' | 'to
   | `dolores-${'calm' | 'click' | 'look' | 'bubbles' | 'pop' | 'quiet' | 'forget' | 'tea' | 'next'}`
   | `vincent-${'hello' | 'honest' | 'flex' | 'myth' | 'hand' | 'front' | 'people' | 'next'}`
   | `alive-${'bella' | 'phil' | 'frida' | 'tony' | 'mike' | 'dolores' | 'steve' | 'rowan' | 'walter' | 'wanda' | 'greta' | 'vincent' | 'kevin' | 'otis' | 'freeze' | 'owner'}`
+  | `rules-${'hi' | 'psst' | 'beep' | 'charge' | 'otis' | 'one' | 'two' | 'wrote' | 'phil' | 'box' | 'dark' | 'can' | 'map' | 'gasp' | 'verdict' | 'under' | 'wanda' | 'eyes'}`
   | `otis-${'press' | 'hello' | 'count' | 'shaft' | 'silence' | 'cables' | 'down' | 'all'}`;
 export type FridaShot = 'fourteen' | 'inside' | 'rounds' | 'magnets' | 'coldair' | 'milkdoor' | 'midnight' | 'fifteen';
 /** Сцена мультсериала: реплики с временем от начала сцены и формой рта на каждый кадр. */
