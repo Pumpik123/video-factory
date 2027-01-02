@@ -1,0 +1,313 @@
+{
+  "title": "Rule Number One",
+  "format": "vertical",
+  "fps": 30,
+  "theme": "home",
+  "voice": {
+    "engine": "qwen",
+    "language": "English"
+  },
+  "music": 0.45,
+  "duck": 0.85,
+  "flow": true,
+  "scenes": [
+    {
+      "shot": "rules-hi",
+      "music": "none",
+      "tail": 0.3,
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "Hi!",
+          "gap": 0.5
+        },
+        {
+          "who": "owner",
+          "text": "Did the vacuum just... talk?",
+          "gap": 0.9
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "shot": "rules-psst",
+      "music": "none",
+      "tail": 0.15,
+      "lines": [
+        {
+          "who": "rowan",
+          "text": "Psst!",
+          "gap": 0.3
+        },
+        {
+          "who": "rowan",
+          "text": "Say robot things!",
+          "gap": 0.1
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "shot": "rules-beep",
+      "music": "none",
+      "tail": 0.3,
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "Cleaning. Complete. Beep.",
+          "gap": 0.5
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "shot": "rules-charge",
+      "music": "none",
+      "tail": 0.3,
+      "lines": [
+        {
+          "who": "owner",
+          "text": "Fancy.",
+          "gap": 0.3
+        },
+        {
+          "who": "owner",
+          "text": "One percent?!",
+          "gap": 0.5
+        },
+        {
+          "who": "owner",
+          "text": "Fine, phone, stay here.",
+          "gap": 0.25
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "shot": "rules-otis",
+      "music": "sneaky",
+      "tail": 0.3,
+      "lines": [
+        {
+          "who": "otis",
+          "text": "Going down. You may panic now.",
+          "gap": 0.6
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "shot": "rules-one",
+      "music": "tense",
+      "tail": 0.3,
+      "lines": [
+        {
+          "who": "frida",
+          "text": "Rule number one.",
+          "gap": 0.9
+        },
+        {
+          "who": "frida",
+          "text": "We never talk to him.",
+          "gap": 0.15
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "shot": "rules-two",
+      "music": "tense",
+      "tail": 0.25,
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "What's rule two?",
+          "gap": 0.35
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "shot": "rules-wrote",
+      "music": "sneaky",
+      "tail": 0.3,
+      "lines": [
+        {
+          "who": "tony",
+          "text": "No rule two. I wrote the rules.",
+          "gap": 0.3
+        },
+        {
+          "who": "frida",
+          "text": "You did not.",
+          "gap": 0.35
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "shot": "rules-phil",
+      "music": "run",
+      "tail": 0.2,
+      "lines": [
+        {
+          "who": "phil",
+          "text": "He almost exposed us!",
+          "gap": 0.2,
+          "style": "Outraged, theatrical, accusing, voice cracking, over the top."
+        },
+        {
+          "who": "phil",
+          "text": "I almost died!",
+          "gap": 0.1,
+          "style": "Dramatic sob, as if dying on stage, over the top."
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "shot": "rules-box",
+      "music": "run",
+      "tail": 0.3,
+      "lines": [
+        {
+          "who": "tony",
+          "text": "Back in the box!",
+          "gap": 0.2
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "shot": "rules-dark",
+      "music": "sad",
+      "tail": 0.5,
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "Not the box.",
+          "gap": 0.7
+        },
+        {
+          "who": "kevin",
+          "text": "It's dark in there.",
+          "gap": 0.25
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "shot": "rules-can",
+      "music": "sad",
+      "tail": 0.3,
+      "lines": [
+        {
+          "who": "frida",
+          "text": "...What can you even do?",
+          "gap": 1.0,
+          "say": "What can you even do?"
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "shot": "rules-map",
+      "music": "happy",
+      "tail": 0.3,
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "I map every room!",
+          "gap": 0.4
+        },
+        {
+          "who": "kevin",
+          "text": "Except under the sofa.",
+          "gap": 0.3
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "shot": "rules-gasp",
+      "music": "tense",
+      "tail": 0.3,
+      "lines": [
+        {
+          "who": "walter",
+          "text": "Nobody comes back from under the sofa.",
+          "gap": 1.1
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "shot": "rules-verdict",
+      "music": "tense",
+      "tail": 0.35,
+      "lines": [
+        {
+          "who": "frida",
+          "text": "Clean it, and you can stay.",
+          "gap": 0.35
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "shot": "rules-under",
+      "music": "sneaky",
+      "tail": 0.6,
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "Crumb!",
+          "gap": 0.8
+        },
+        {
+          "who": "kevin",
+          "text": "Coin!",
+          "gap": 0.35
+        },
+        {
+          "who": "kevin",
+          "text": "Crumb!",
+          "gap": 0.35
+        },
+        {
+          "who": "kevin",
+          "text": "...Sock?",
+          "gap": 0.8,
+          "say": "Sock?"
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "shot": "rules-wanda",
+      "music": "tense",
+      "tail": 0.3,
+      "lines": [
+        {
+          "who": "wanda",
+          "text": "Put. That. Back.",
+          "gap": 0.7
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "shot": "rules-eyes",
+      "music": "none",
+      "tail": 2.6,
+      "lines": [
+        {
+          "who": "remy",
+          "text": "Is the movie over?",
+          "gap": 1.7
+        }
+      ],
+      "sfx": []
+    }
+  ]
+}

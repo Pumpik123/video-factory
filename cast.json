@@ -75,5 +75,10 @@
     "title": "Хозяин (только голос)",
     "voice": { "design": "American man, about 28, ordinary natural relaxed everyday voice, medium pitch, casual, slightly tired and absent-minded, mumbling to himself, realistic, not a cartoon." },
     "sample": "Huh. That's weird. I could have sworn I heard somebody talking in here. Whatever."
+  },
+  "remy": {
+    "title": "Remy, пропавший пульт",
+    "voice": { "design": "American man, about 50, very sleepy slow husky low voice, just woken up after a year long nap, yawning, mellow, laid-back, warm couch potato, mumbling a little, dry comedy." },
+    "sample": "Huh? Who turned on the light? I was sleeping. Is it still Tuesday? Nobody ever looks down here."
   }
 }
