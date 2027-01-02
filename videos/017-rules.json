@@ -14,7 +14,7 @@
     {
       "shot": "rules-hi",
       "music": "none",
-      "tail": 0.3,
+      "tail": 0.6,
       "lines": [
         {
           "who": "kevin",
@@ -24,7 +24,7 @@
         {
           "who": "owner",
           "text": "Did the vacuum just... talk?",
-          "gap": 0.9
+          "gap": 1.15
         }
       ],
       "sfx": [
@@ -76,12 +76,12 @@
     {
       "shot": "rules-beep",
       "music": "sneaky",
-      "tail": 0.3,
+      "tail": 1.0,
       "lines": [
         {
           "who": "kevin",
           "text": "Cleaning. Complete. Beep.",
-          "gap": 0.5,
+          "gap": 0.6,
           "robot": true
         }
       ],
@@ -122,22 +122,22 @@
     {
       "shot": "rules-charge",
       "music": "sneaky",
-      "tail": 0.3,
+      "tail": 0.5,
       "lines": [
         {
           "who": "owner",
           "text": "Fancy.",
-          "gap": 0.3
+          "gap": 0.35
         },
         {
           "who": "owner",
           "text": "One percent?!",
-          "gap": 0.5
+          "gap": 0.55
         },
         {
           "who": "owner",
           "text": "Fine, phone, stay here.",
-          "gap": 0.25
+          "gap": 0.3
         }
       ],
       "sfx": [
@@ -172,12 +172,12 @@
     {
       "shot": "rules-otis",
       "music": "sneaky",
-      "tail": 0.3,
+      "tail": 0.9,
       "lines": [
         {
           "who": "otis",
           "text": "Going down. You may panic now.",
-          "gap": 0.6
+          "gap": 0.8
         }
       ],
       "sfx": [
@@ -203,17 +203,17 @@
     {
       "shot": "rules-one",
       "music": "none",
-      "tail": 0.3,
+      "tail": 0.65,
       "lines": [
         {
           "who": "frida",
           "text": "Rule number one.",
-          "gap": 0.9
+          "gap": 1.0
         },
         {
           "who": "frida",
           "text": "We never talk to him.",
-          "gap": 0.15
+          "gap": 0.3
         }
       ],
       "sfx": [
@@ -251,12 +251,12 @@
     {
       "shot": "rules-two",
       "music": "none",
-      "tail": 0.25,
+      "tail": 0.4,
       "lines": [
         {
           "who": "kevin",
           "text": "What's rule two?",
-          "gap": 0.35
+          "gap": 0.5
         }
       ],
       "sfx": [
@@ -277,7 +277,7 @@
     {
       "shot": "rules-wrote",
       "music": "sneaky",
-      "tail": 0.3,
+      "tail": 0.65,
       "lines": [
         {
           "who": "tony",
@@ -287,7 +287,7 @@
         {
           "who": "frida",
           "text": "You did not.",
-          "gap": 0.35
+          "gap": 0.6
         }
       ],
       "sfx": [
@@ -308,18 +308,18 @@
     {
       "shot": "rules-phil",
       "music": "run",
-      "tail": 0.2,
+      "tail": 0.5,
       "lines": [
         {
           "who": "phil",
           "text": "He almost exposed us!",
-          "gap": 0.2,
+          "gap": 0.25,
           "style": "Outraged, theatrical, accusing, voice cracking, over the top."
         },
         {
           "who": "phil",
           "text": "I almost died!",
-          "gap": 0.1,
+          "gap": 0.15,
           "style": "Dramatic sob, as if dying on stage, over the top."
         }
       ],
@@ -341,12 +341,12 @@
     {
       "shot": "rules-box",
       "music": "run",
-      "tail": 0.3,
+      "tail": 0.45,
       "lines": [
         {
           "who": "tony",
           "text": "Back in the box!",
-          "gap": 0.2
+          "gap": 0.25
         }
       ],
       "sfx": [
@@ -367,17 +367,17 @@
     {
       "shot": "rules-dark",
       "music": "sad",
-      "tail": 0.5,
+      "tail": 0.7,
       "lines": [
         {
           "who": "kevin",
           "text": "Not the box.",
-          "gap": 0.7
+          "gap": 0.85
         },
         {
           "who": "kevin",
           "text": "It's dark in there.",
-          "gap": 0.25
+          "gap": 0.35
         }
       ],
       "sfx": [
@@ -398,12 +398,12 @@
     {
       "shot": "rules-can",
       "music": "sad",
-      "tail": 0.3,
+      "tail": 0.5,
       "lines": [
         {
           "who": "frida",
           "text": "...What can you even do?",
-          "gap": 1.0,
+          "gap": 1.5,
           "say": "What can you even do?"
         }
       ],
@@ -423,17 +423,17 @@
     {
       "shot": "rules-map",
       "music": "happy",
-      "tail": 0.3,
+      "tail": 0.6,
       "lines": [
         {
           "who": "kevin",
           "text": "I map every room!",
-          "gap": 0.4
+          "gap": 0.45
         },
         {
           "who": "kevin",
           "text": "Except under the sofa.",
-          "gap": 0.3
+          "gap": 0.45
         }
       ],
       "sfx": [
@@ -461,12 +461,12 @@
     {
       "shot": "rules-gasp",
       "music": "none",
-      "tail": 0.3,
+      "tail": 0.55,
       "lines": [
         {
           "who": "walter",
           "text": "Nobody comes back from under the sofa.",
-          "gap": 1.1
+          "gap": 1.15
         }
       ],
       "sfx": [
@@ -514,12 +514,12 @@
     {
       "shot": "rules-verdict",
       "music": "none",
-      "tail": 0.35,
+      "tail": 0.75,
       "lines": [
         {
           "who": "frida",
           "text": "Clean it, and you can stay.",
-          "gap": 0.35
+          "gap": 0.45
         }
       ],
       "sfx": [
@@ -547,12 +547,12 @@
     {
       "shot": "rules-under",
       "music": "sneaky",
-      "tail": 0.6,
+      "tail": 0.9,
       "lines": [
         {
           "who": "kevin",
           "text": "Crumb!",
-          "gap": 0.8
+          "gap": 0.9
         },
         {
           "who": "kevin",
@@ -567,7 +567,7 @@
         {
           "who": "kevin",
           "text": "...Sock?",
-          "gap": 0.8,
+          "gap": 1.0,
           "say": "Sock?"
         }
       ],
@@ -610,12 +610,12 @@
     {
       "shot": "rules-wanda",
       "music": "none",
-      "tail": 0.3,
+      "tail": 0.8,
       "lines": [
         {
           "who": "wanda",
           "text": "Put. That. Back.",
-          "gap": 0.7
+          "gap": 0.75
         }
       ],
       "sfx": [
@@ -643,12 +643,12 @@
     {
       "shot": "rules-eyes",
       "music": "none",
-      "tail": 2.6,
+      "tail": 3.3,
       "lines": [
         {
           "who": "remy",
           "text": "Is the movie over?",
-          "gap": 1.7
+          "gap": 1.8
         }
       ],
       "sfx": [
@@ -676,17 +676,31 @@
         },
         {
           "name": "sting",
-          "shift": 0.55,
+          "shift": 0.7,
           "gain": 1.3,
           "line": 0,
           "at": "end"
         },
         {
           "name": "thump",
-          "shift": 0.75,
+          "shift": 0.9,
           "gain": 1.5,
           "line": 0,
           "at": "end"
+        },
+        {
+          "name": "heart",
+          "line": 0,
+          "at": "end",
+          "shift": 1.7,
+          "gain": 1
+        },
+        {
+          "name": "heart",
+          "line": 0,
+          "at": "end",
+          "shift": 2.5,
+          "gain": 1
         }
       ]
     }

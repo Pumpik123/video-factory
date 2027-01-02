@@ -295,7 +295,7 @@ const gasp = (c: Context): Staged => {
   const {scene, t, fps, end} = c, [no] = scene.lines, n = Math.floor(t / GAP), T = t - n * GAP;
   if (n < GASP.length) {
     const [who, a, b] = GASP[n], face: FaceState = {from: 'fear', to: 'surprise', k: 0.4, mouth: 'O', before: 'O', blink: 0};
-    return {...DAY, ambient: ['#d6d0ff', 1.1], camera: [0, 0.4, 7 - T * 2.4], look: [0, -0.1, 0], roll: (n % 2 ? 1 : -1) * 0.06, node: <><group position={[0, -1.4, 0]}><Rays t={t * 2} colors={[a, b]} /></group><Scared who={who} face={face} t={t} /></>};
+    return {...DAY, ambient: ['#d6d0ff', 1.1], camera: [0, 0.4, (who === 'dolores' ? 8.3 : 7) - T * 2.4], look: [0, -0.1, 0], roll: (n % 2 ? 1 : -1) * 0.06, node: <><group position={[0, -1.4, 0]}><Rays t={t * 2} colors={[a, b]} /></group><Scared who={who} face={face} t={t} /></>};
   }
   const {nod, bob} = talk(c, 'walter'), flick = Math.max(Math.exp(-Math.max(0, t - no.start + 0.25) * 7), Math.exp(-Math.max(0, t - no.end - 0.02) * 7) * (t > no.end ? 1 : 0)), under = inside(no, 0.55);
   const face = faceAt(scene, 'walter', t, fps, [[0, 'tired'], [no.start, 'fear'], [under, 'special']]);
@@ -355,7 +355,7 @@ const under = (c: Context): Staged => {
   const face = faceAt(scene, 'kevin', t, fps, [[0, 'joy'], [a.start - 0.1, 'special'], [sock.start - 0.3, 'surprise']], {look: [clamp((found ? 0.9 : 0), 0, 1), 0.75]});
   const near = (i: number) => t < eat[i] ? 1 : 0;
   return {
-    ...DEEP, camera: [x * 0.2, 2.0, mix(9.4, 8.2, found)], look: [x * 0.3, 1.25, 0], roll: Math.sin(t * 6) * 0.012,
+    ...DEEP, camera: [x * 0.2, 2.0, mix(9.4, 8.2, found)], look: [x * 0.3 + found * 0.45, 1.25, 0], roll: Math.sin(t * 6) * 0.012,
     node: <Below t={t}>
       <Lamp x={x} z={z} to={mix(x, spots[3] + 0.1, found)} />
       <group position={[x, 0.05 + bob * 0.5, z]} rotation={[0, found * 0.3, Math.sin(t * 11) * 0.02]} scale={0.66}><Vacuum face={face} spin={t * 14} light="#fff27a" limbs={found > 0.5 ? {left: {to: [-1.6, 0.6, 1.1], bend: [-0.4, 0, 0]}, right: {to: [1.6, 0.9, 1.3], bend: [0.3, -0.2, 0], hand: 'point', turn: -1.3}} : {left: {to: [-1.85, 1.3, 0.9], bend: [-0.3, -0.3, 0], turn: 0.4}, right: {to: [1.85, 1.3, 0.9], bend: [0.3, -0.3, 0], turn: -0.4}}} /></group>
@@ -385,8 +385,8 @@ const wanda = (c: Context): Staged => {
 
 /** 18. В темноте кто-то проснулся. */
 const eyes = (c: Context): Staged => {
-  const {scene, t, fps, end} = c, [movieOver] = scene.lines, OPEN = 0.95, CUT = end - 1.95, LIGHT = CUT - 0.42, open = go(t, OPEN, OPEN + 0.5), turn = go(t, LIGHT - 0.1, LIGHT + 0.08), down = go(t, 0.15, 0.6);
-  const remy = faceAt(scene, 'remy', t, fps, [[0, 'tired'], [LIGHT, 'special']], {look: t < LIGHT ? [0.1, 0.25] : undefined, blink: Math.max(1 - open, 1 - clamp(Math.abs(t - OPEN - 0.72) / 0.13))});
+  const {scene, t, fps, end} = c, [movieOver] = scene.lines, OPEN = 0.95, CUT = end - 2.5, LIGHT = CUT - 0.42, open = go(t, OPEN, OPEN + 0.5), turn = go(t, LIGHT - 0.1, LIGHT + 0.08), down = go(t, 0.15, 0.6);
+  const remy = faceAt(scene, 'remy', t, fps, [[0, 'calm'], [LIGHT, 'special']], {look: t < LIGHT ? [0.1, 0.25] : undefined, blink: Math.max(1 - open, 1 - clamp(Math.abs(t - OPEN - 0.72) / 0.13))});
   const face = faceAt(scene, 'kevin', t, fps, [[0, 'fear'], [OPEN + 0.25, 'surprise'], [movieOver.start, 'fear']], {look: t < OPEN + 0.25 ? [0.3, 0.8] : [0.95, -0.45], blink: 0});
   if (t >= CUT) return {...DEEP, sky: '#000', ambient: ['#000', 0], camera: [0, 0, 10], look: [0, 0, 0], node: <></>, over: <div style={{position: 'absolute', inset: 0, background: '#05040f'}}><Shout t={t} at={CUT + 0.12} lines={['WHO IS', 'UNDER', 'THE SOFA?']} top={640} size={150} /></div>};
   return {
@@ -396,7 +396,7 @@ const eyes = (c: Context): Staged => {
       <group position={[-0.65 + Math.sin(t * 50) * 0.012 * open, 0.05, 0.6]} rotation={[0, turn * 0.5, 0]} scale={0.62}><Vacuum face={face} light="#fff27a" limbs={{left: {to: [-1.3, 0.9, 1.3], bend: [-0.5, -0.2, 0]}, right: {to: [1.7, mix(1.5, 0.75, down), 1.3], bend: [0.3, -0.2, 0], hand: 'fist'}}} /></group>
       <group position={[0.55, mix(0.7, 0.1, down), 1.75]} rotation={[0, -0.2, mix(0.3, 0.06, down)]} scale={0.8}><Sock at={[0, 0.28, 0]} size={0.98} /></group>
       {/* глаза: рот скрыт темнотой */}
-      {t > OPEN && <Decal w={3.0} h={1.74} px={[750, 435]} at={[0.95, 2.2, -1.4]} draw={(x) => { x.beginPath(); x.rect(0, 0, 750, 328); x.clip(); x.translate(375, 225); x.scale(1.7, 1.7); drawFace(x, 'remy', remy, turn > 0.5 ? '#4c4878' : '#1d2050', '#07081c'); }} />}
+      {t > OPEN && <Decal w={3.0} h={1.74} px={[750, 435]} at={[0.95, 2.2, -1.4]} draw={(x) => { x.beginPath(); x.rect(0, 0, 750, 328); x.clip(); x.translate(375, 225); x.scale(1.7, 1.7); drawFace(x, 'remy', remy, turn > 0.5 ? '#5b5690' : '#343a80', '#07081c'); }} />}
       {turn > 0 && <mesh position={[0.95, 2.05, -1.6]} scale={[1.55, 0.95, 1]}><circleGeometry args={[1, 48]} /><meshBasicMaterial color="#ffe9a8" transparent opacity={0.3 * turn} depthWrite={false} toneMapped={false} /></mesh>}
     </Below>,
   };
