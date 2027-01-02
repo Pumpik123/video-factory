@@ -2,7 +2,7 @@
 
 export type Mood = 'calm' | 'joy' | 'anger' | 'sad' | 'fear' | 'surprise' | 'sarcasm' | 'hurt' | 'tired' | 'special';
 export type Mouth = 'X' | 'M' | 'e' | 'A' | 'O' | 'E' | 'F';
-export type HeroName = 'phil' | 'frida' | 'tony' | 'rowan' | 'bella' | 'wanda' | 'mike' | 'walter' | 'kevin' | 'steve' | 'greta' | 'dolores' | 'vincent' | 'otis' | 'remy';
+export type HeroName = 'phil' | 'frida' | 'tony' | 'rowan' | 'bella' | 'wanda' | 'mike' | 'walter' | 'kevin' | 'steve' | 'greta' | 'dolores' | 'vincent' | 'otis' | 'remy' | 'vera';
 
 /** open: насколько открыт глаз; tilt: наклон века (плюс злость, минус грусть); brow*: высота и наклон бровей; smile: углы рта; gap: приоткрытый рот. */
 type Pose = {
@@ -26,7 +26,7 @@ const MOODS: Record<Mood, Partial<Pose>> = {
 
 type Look = {
   skin: string; iris: string; brow: string; browWidth: number; eyeW: number; eyeH: number; eyeX: number; pupil: number;
-  lid: number; lashes?: boolean; bags?: boolean; mouthW: number; lip?: string; messy?: boolean; always?: Partial<Pose>; special: Partial<Pose>;
+  lid: number; lashes?: boolean; bags?: boolean; mouthW: number; lip?: string; messy?: boolean; always?: Partial<Pose>; moods?: Partial<Record<Mood, Partial<Pose>>>; flat?: boolean; special: Partial<Pose>;
 };
 export const LOOKS: Record<HeroName, Look> = {
   phil: {skin: '#38c6c0', iris: '#2b2350', brow: '#1a1833', browWidth: 13, eyeW: 62, eyeH: 78, eyeX: 78, pupil: 42, lid: 0, mouthW: 74,
@@ -60,10 +60,14 @@ export const LOOKS: Record<HeroName, Look> = {
   // messy: растрёпанные брови; always: поправка ко всем эмоциям, здесь кривой рот
   remy: {skin: '#a9a3d6', iris: '#7a4a2b', brow: '#6a4630', browWidth: 15, eyeW: 64, eyeH: 58, eyeX: 80, pupil: 25, lid: 0.34, bags: true, mouthW: 78, messy: true, always: {skew: 0.5, browR: 7, smile: 0.22, openL: 0.09, openR: 0.09},
     special: {openL: 0.56, openR: 0.46, low: 0.3, y: 0.12, pupil: 0.55, browL: -24, browR: -28, browTilt: 0.3, smile: -0.25, gap: 0.36, wide: 1.05, teeth: 1}},
+  // flat: прямые ровные брови; moods: свои поправки к эмоции, здесь глаза всегда одинаковые. Фирменное лицо не моргает
+  vera: {skin: '#b9c2cf', iris: '#0f8fb3', brow: '#1a1833', browWidth: 8, eyeW: 62, eyeH: 62, eyeX: 80, pupil: 27, lid: 0, mouthW: 42, flat: true,
+    moods: {sarcasm: {openL: 0.6, openR: 0.6, x: 0}},
+    special: {openL: 1, openR: 1, pupil: 0.85, browL: 2, browR: 2, smile: 0.62, wide: 1.25}},
 };
 
 const pose = (hero: HeroName, mood: Mood): Pose => {
-  const p: Pose = {...base, ...MOODS[mood], ...(mood === 'special' ? LOOKS[hero].special : {})};
+  const p: Pose = {...base, ...MOODS[mood], ...LOOKS[hero].moods?.[mood], ...(mood === 'special' ? LOOKS[hero].special : {})};
   for (const [key, add] of Object.entries(LOOKS[hero].always ?? {})) p[key as keyof Pose] += add;
   return p;
 };
@@ -124,7 +128,7 @@ const brow = (c: C, look: Look, p: Pose, side: -1 | 1) => {
   c.translate(side * look.eyeX, -look.eyeH - 26 - look.browWidth * 0.4 - lift);
   c.rotate(-turn);
   c.strokeStyle = INK; c.lineWidth = look.browWidth + (look.browWidth > 16 ? 11 : 0);
-  const arc = () => { c.beginPath(); c.moveTo(-w, 6); c.quadraticCurveTo(0, -16 - Math.max(0, lift) * 0.3, w, 6); c.stroke(); };
+  const arc = () => { c.beginPath(); c.moveTo(-w, 6); c.quadraticCurveTo(0, look.flat ? 6 : -16 - Math.max(0, lift) * 0.3, w, 6); c.stroke(); };
   if (look.messy) { // пучок волосков торчит в разные стороны
     const hairs = [[-1, 20, -0.5], [-0.72, 33, -0.95], [-0.42, 26, -0.15], [-0.12, 37, -0.5], [0.2, 27, 0.35], [0.48, 38, 0.1], [0.78, 28, 0.75], [1, 21, 0.45]];
     for (const [width, color] of [[look.browWidth + 11, INK], [look.browWidth, look.brow]] as const) {
@@ -195,7 +199,8 @@ export const drawFace = (c: C, hero: HeroName, f: FaceState, skin = LOOKS[hero].
     return;
   }
   const p = blend(pose(hero, f.from), pose(hero, f.to), f.k);
-  p.openL *= 1 - f.blink; p.openR *= 1 - f.blink;
+  const blink = hero === 'vera' && f.to === 'special' ? 0 : f.blink;
+  p.openL *= 1 - blink; p.openR *= 1 - blink;
   if (f.look) { p.x = f.look[0]; p.y = f.look[1]; }
   const shape = (m: Mouth) => (m === 'X' ? {gap: p.gap, wide: p.wide, round: 0, teeth: p.teeth} : SPEECH[m]);
   const a = shape(f.before), b = shape(f.mouth), mix = (x: number, y: number) => x + (y - x) * 0.65;

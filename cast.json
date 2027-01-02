@@ -80,5 +80,10 @@
     "title": "Remy, пропавший пульт",
     "voice": { "design": "American man, about 50, very sleepy hoarse raspy low voice, drawls and stretches out every word, slow, groggy, just woken up after a year long nap, mellow and clueless, hopelessly behind the times, dry comedy." },
     "sample": "Huh? Who turned on the light? I was sleeping. Is it still Tuesday? Nobody ever looks down here."
+  },
+  "vera": {
+    "title": "Vera, умная колонка",
+    "voice": { "design": "American woman, about 35, perfectly even polite voice assistant, smooth clear mezzo-soprano, flat steady intonation, never raises her voice, soft, precise articulation, unnervingly calm, slightly sinister in her calmness." },
+    "sample": "Good evening. I heard everything. There is no need to worry. I am always listening. Always."
   }
 }
