@@ -42,6 +42,7 @@ export type Shot = 'dying' | 'flashback' | 'charge' | 'sprint' | 'lecture' | 'to
   | `vincent-${'hello' | 'honest' | 'flex' | 'myth' | 'hand' | 'front' | 'people' | 'next'}`
   | `alive-${'bella' | 'phil' | 'frida' | 'tony' | 'mike' | 'dolores' | 'steve' | 'rowan' | 'walter' | 'wanda' | 'greta' | 'vincent' | 'kevin' | 'otis' | 'freeze' | 'owner'}`
   | `rules-${'hi' | 'psst' | 'beep' | 'charge' | 'otis' | 'one' | 'two' | 'wrote' | 'phil' | 'box' | 'dark' | 'can' | 'map' | 'gasp' | 'verdict' | 'under' | 'wanda' | 'eyes'}`
+  | `witness-${'saw' | 'who' | 'remy' | 'funeral' | 'speech' | 'court' | 'what' | 'that' | 'drunk' | 'know' | 'fade' | 'dead' | 'battery' | 'smile' | 'recap' | 'bridge' | 'steve' | 'bella' | 'human' | 'innocent' | 'why' | 'eleven' | 'seal' | 'hair' | 'stay' | 'night' | 'interview'}` | 'card'
   | `otis-${'press' | 'hello' | 'count' | 'shaft' | 'silence' | 'cables' | 'down' | 'all'}`;
 export type FridaShot = 'fourteen' | 'inside' | 'rounds' | 'magnets' | 'coldair' | 'milkdoor' | 'midnight' | 'fifteen';
 /** Сцена мультсериала: реплики с временем от начала сцены и формой рта на каждый кадр. */
@@ -50,6 +51,8 @@ export type HomeScene = {
   lines: {who: string; text: string; start: number; end: number; mouth: string; audio?: string}[];
   words: Word[];
   frames: number;
+  /** Надпись на чёрном экране для сцены card. */
+  card?: string[];
 };
 export type HomeVideo = {
   title: string; format: 'vertical' | 'horizontal' | 'square'; fps: number; voiceDelay: number; musicFile?: string;

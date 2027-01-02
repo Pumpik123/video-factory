@@ -22,7 +22,7 @@ ALLOWED = {
     "format": {"vertical", "horizontal", "square"},
     "theme": {"space", "home"},
     "shot": {"dying", "flashback", "charge", "sprint", "lecture", "toaster", "pillow", "dark",
-             "fourteen", "inside", "rounds", "magnets", "coldair", "milkdoor", "midnight", "fifteen",
+             "fourteen", "inside", "rounds", "magnets", "coldair", "milkdoor", "midnight", "fifteen", "card",
              *(f"{hero}-{name}" for hero, names in {
                  "tony": "hello dial stare fork crumbs people morning said",
                  "mike": "hello show done lava stir second soup people wifi",
@@ -37,6 +37,7 @@ ALLOWED = {
                  "otis": "press hello count shaft silence cables down all",
                  "alive": "bella phil frida tony mike dolores steve rowan walter wanda greta vincent kevin otis freeze owner",
                  "rules": "hi psst beep charge otis one two wrote phil box dark can map gasp verdict under wanda eyes",
+                 "witness": "saw who remy funeral speech court what that drunk know fade dead battery smile recap bridge steve bella human innocent why eleven seal hair stay night interview",
                  "wanda": "hello stuff pockets sock lamp tuesday people closed",
              }.items() for name in names.split())},
     "engine": {"auto", "edge", "piper", "qwen", "none"},
@@ -215,6 +216,7 @@ def make_music(seconds, dst):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("video")
+    ap.add_argument("--part", choices=["part1", "part2", "full"], help="версия серии: сцены с этим именем в parts")
     ap.add_argument("--engine", choices=sorted(ALLOWED["engine"]))
     args = ap.parse_args()
 
@@ -222,6 +224,8 @@ def main():
         video = json.loads(Path(args.video).read_text(encoding="utf-8"))
     except json.JSONDecodeError as err:
         sys.exit(f"Ошибка в {args.video}, строка {err.lineno}: {err.msg}")
+    if args.part:
+        video["scenes"] = [s for s in video["scenes"] if args.part in s.get("parts", [args.part])]
     validate(video)
 
     shutil.rmtree(AUDIO, ignore_errors=True)

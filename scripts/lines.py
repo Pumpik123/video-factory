@@ -114,6 +114,20 @@ def voice_line(line, hero, language, raw, polished, root):
     return audio, words
 
 
+def dying(audio, words):
+    """Садится батарейка: звук к концу всё медленнее и ниже."""
+    n = len(audio)
+    speed = np.interp(np.arange(n), [0, n * 0.3, n], [1, 0.82, 0.42])
+    when = np.cumsum(1 / speed)  # на каком отсчёте нового звука окажется старый
+    out = np.interp(np.arange(int(when[-1])), when, audio)
+    tail = int(len(out) * 0.25)
+    out[-tail:] *= np.linspace(1, 0.15, tail)
+    for w in words:
+        for key in ("start", "end"):
+            w[key] = float(when[min(n - 1, int(w[key] * RATE))] / RATE)
+    return out, words
+
+
 def prepare_lines(video, silent, out, build, root):
     cast = json.loads((root / "cast.json").read_text(encoding="utf-8"))
     fps = video["fps"]
@@ -127,6 +141,8 @@ def prepare_lines(video, silent, out, build, root):
             else:
                 audio, words = voice_line(line, cast[line["who"]], video["voice"].get("language", "English"),
                                           build / "raw.wav", build / "line.wav", root)
+                if line.get("dying"):
+                    audio, words = dying(audio, words)
                 length = len(audio) / RATE
                 write(out / f"line-{s}-{i}.wav", audio)
                 line["audio"] = f"generated/line-{s}-{i}.wav"
