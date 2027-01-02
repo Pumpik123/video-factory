@@ -1,0 +1,837 @@
+{
+  "title": "Your Stuff Is Alive",
+  "format": "vertical",
+  "fps": 30,
+  "theme": "home",
+  "voice": {
+    "engine": "qwen",
+    "language": "English"
+  },
+  "music": 0.45,
+  "duck": 0.85,
+  "flow": true,
+  "scenes": [
+    {
+      "shot": "alive-bella",
+      "music": "happy",
+      "tail": 0.16,
+      "lines": [
+        {
+          "who": "bella",
+          "text": "He's gone! Everybody, wake up!",
+          "gap": 2.05,
+          "tempo": 1.07
+        },
+        {
+          "who": "bella",
+          "text": "I'm Bella. I ruin mornings.",
+          "gap": 0.1,
+          "tempo": 1.07
+        }
+      ],
+      "sfx": [
+        {
+          "name": "steps",
+          "shift": 0,
+          "gain": 0.7
+        },
+        {
+          "name": "creak",
+          "shift": 0.6,
+          "gain": 0.4
+        },
+        {
+          "name": "slam",
+          "shift": 1.2,
+          "gain": 1.6
+        },
+        {
+          "name": "ring",
+          "shift": 1.75,
+          "gain": 1.1
+        },
+        {
+          "name": "ring",
+          "line": 0,
+          "at": "end",
+          "shift": 0.0,
+          "gain": 0.8
+        }
+      ],
+      "parts": [
+        "part1",
+        "full"
+      ]
+    },
+    {
+      "shot": "alive-phil",
+      "music": "happy",
+      "tail": 0.16,
+      "lines": [
+        {
+          "who": "phil",
+          "text": "I'm Phil. I'm at one percent.",
+          "gap": 0.2,
+          "style": "Panicking, breathless, theatrical, voice trembling.",
+          "tempo": 1.05
+        },
+        {
+          "who": "phil",
+          "text": "This is how I die.",
+          "gap": 0.15,
+          "style": "Dying on stage, tragic, weak, dramatic sigh.",
+          "tempo": 1.05
+        }
+      ],
+      "sfx": [
+        {
+          "name": "whoosh",
+          "shift": 0,
+          "gain": 0.6
+        },
+        {
+          "name": "lowbattery",
+          "shift": 0.03,
+          "gain": 1.1
+        },
+        {
+          "name": "thump",
+          "line": 1,
+          "at": "end",
+          "shift": 0.05,
+          "gain": 0.6
+        }
+      ],
+      "parts": [
+        "part1",
+        "full"
+      ]
+    },
+    {
+      "shot": "alive-frida",
+      "music": "happy",
+      "tail": 0.16,
+      "lines": [
+        {
+          "who": "frida",
+          "text": "Frida. You open me, you stare, you leave.",
+          "gap": 0.2,
+          "tempo": 1.1
+        },
+        {
+          "who": "frida",
+          "text": "I saw that.",
+          "gap": 0.2,
+          "tempo": 1.1
+        }
+      ],
+      "sfx": [
+        {
+          "name": "whoosh",
+          "shift": 0,
+          "gain": 0.5
+        },
+        {
+          "name": "chill",
+          "shift": 0,
+          "gain": 0.7
+        },
+        {
+          "name": "slam",
+          "line": 0,
+          "at": "end",
+          "shift": -0.05,
+          "gain": 1.1
+        }
+      ],
+      "parts": [
+        "part1",
+        "full"
+      ]
+    },
+    {
+      "shot": "alive-tony",
+      "music": "happy",
+      "tail": 0.16,
+      "lines": [
+        {
+          "who": "tony",
+          "text": "Tony. I know everything.",
+          "gap": 0.35,
+          "tempo": 1.08
+        },
+        {
+          "who": "tony",
+          "text": "The moon? Big toast.",
+          "gap": 0.2,
+          "tempo": 1.08
+        }
+      ],
+      "sfx": [
+        {
+          "name": "toast",
+          "shift": 0.05,
+          "gain": 1.3
+        },
+        {
+          "name": "pop",
+          "line": 1,
+          "at": "start",
+          "shift": -0.08,
+          "gain": 1
+        },
+        {
+          "name": "ding",
+          "line": 1,
+          "at": "end",
+          "shift": 0.02,
+          "gain": 0.7
+        }
+      ],
+      "parts": [
+        "part1",
+        "full"
+      ]
+    },
+    {
+      "shot": "alive-mike",
+      "music": "happy",
+      "tail": 0.16,
+      "lines": [
+        {
+          "who": "mike",
+          "text": "I'm Mike! Dinner in two minutes!",
+          "gap": 0.2,
+          "tempo": 1.09
+        },
+        {
+          "who": "mike",
+          "text": "Hot outside, frozen inside. You're welcome!",
+          "gap": 0.15,
+          "tempo": 1.09
+        }
+      ],
+      "sfx": [
+        {
+          "name": "ding",
+          "shift": 0.0,
+          "gain": 1.1
+        },
+        {
+          "name": "pop",
+          "line": 1,
+          "at": "start",
+          "shift": -0.2,
+          "gain": 0.9
+        },
+        {
+          "name": "shield",
+          "line": 1,
+          "at": "end",
+          "shift": 0.02,
+          "gain": 0.5
+        }
+      ],
+      "parts": [
+        "part1",
+        "full"
+      ]
+    },
+    {
+      "shot": "alive-dolores",
+      "music": "sneaky",
+      "tail": 0.16,
+      "lines": [
+        {
+          "who": "dolores",
+          "text": "Dolores. I'm very calm.",
+          "gap": 0.2,
+          "style": "Whispering, very quiet, tense, holding back, through clenched teeth."
+        },
+        {
+          "who": "dolores",
+          "text": "I'M CALM!",
+          "gap": 0.3,
+          "say": "I'm CALM!",
+          "style": "Suddenly explodes, screaming at the top of her lungs, furious."
+        }
+      ],
+      "sfx": [
+        {
+          "name": "bubble",
+          "shift": 0,
+          "gain": 1
+        },
+        {
+          "name": "bubbles",
+          "line": 0,
+          "at": "end",
+          "shift": 0,
+          "gain": 1.1
+        },
+        {
+          "name": "whistle",
+          "line": 1,
+          "at": "end",
+          "shift": -0.1,
+          "gain": 1.3
+        }
+      ],
+      "parts": [
+        "part1",
+        "full"
+      ]
+    },
+    {
+      "shot": "alive-steve",
+      "music": "run",
+      "tail": 0.32,
+      "lines": [
+        {
+          "who": "steve",
+          "text": "Steve! Is that smoke?!",
+          "gap": 0.35
+        },
+        {
+          "who": "steve",
+          "text": "FIRE!",
+          "gap": 0.05,
+          "say": "Fire!"
+        },
+        {
+          "who": "steve",
+          "text": "...Oh. Toast.",
+          "gap": 0.45,
+          "say": "Oh. Toast."
+        }
+      ],
+      "sfx": [
+        {
+          "name": "whoosh",
+          "shift": 0,
+          "gain": 1.1
+        },
+        {
+          "name": "chirp",
+          "shift": 0.2,
+          "gain": 1
+        },
+        {
+          "name": "alarm",
+          "line": 1,
+          "at": "end",
+          "shift": -0.02,
+          "gain": 1.3
+        },
+        {
+          "name": "scratch",
+          "line": 1,
+          "at": "end",
+          "shift": 0.33,
+          "gain": 0.7
+        },
+        {
+          "name": "pop",
+          "line": 2,
+          "at": "start",
+          "shift": -0.12,
+          "gain": 0.8
+        }
+      ],
+      "parts": [
+        "part1",
+        "full"
+      ]
+    },
+    {
+      "shot": "card",
+      "parts": [
+        "part1"
+      ],
+      "card": [
+        "WHO ELSE",
+        "LIVES HERE?"
+      ],
+      "music": "none",
+      "tail": 2.5,
+      "lines": [],
+      "sfx": [
+        {
+          "name": "sting",
+          "shift": 0.1,
+          "gain": 1.1
+        }
+      ]
+    },
+    {
+      "shot": "alive-rowan",
+      "music": "sneaky",
+      "tail": 0.16,
+      "lines": [
+        {
+          "who": "rowan",
+          "text": "Rowan. The internet's slow?",
+          "gap": 0.25,
+          "tempo": 1.03
+        },
+        {
+          "who": "rowan",
+          "text": "Is it me? It's me.",
+          "gap": 0.15,
+          "tempo": 1.03
+        }
+      ],
+      "sfx": [
+        {
+          "name": "glitch",
+          "shift": 0,
+          "gain": 1.3
+        },
+        {
+          "name": "blink",
+          "line": 0,
+          "at": "end",
+          "shift": 0,
+          "gain": 0.7
+        },
+        {
+          "name": "drop",
+          "line": 1,
+          "at": "end",
+          "shift": 0,
+          "gain": 0.6
+        }
+      ],
+      "parts": [
+        "part2",
+        "full"
+      ]
+    },
+    {
+      "shot": "alive-walter",
+      "music": "sneaky",
+      "tail": 0.16,
+      "lines": [
+        {
+          "who": "walter",
+          "text": "Walter. Back in my day, we had a CD drive.",
+          "gap": 0.25,
+          "say": "Walter. Back in my day, we had a C D drive.",
+          "tempo": 1.05
+        }
+      ],
+      "sfx": [
+        {
+          "name": "fan",
+          "shift": 0,
+          "gain": 2.2
+        },
+        {
+          "name": "creak",
+          "shift": 0,
+          "gain": 0.5
+        },
+        {
+          "name": "fan",
+          "line": 0,
+          "at": "end",
+          "shift": -0.2,
+          "gain": 1.6
+        }
+      ],
+      "parts": [
+        "part2",
+        "full"
+      ]
+    },
+    {
+      "shot": "alive-wanda",
+      "music": "sneaky",
+      "tail": 0.16,
+      "lines": [
+        {
+          "who": "wanda",
+          "text": "Wanda. Two socks go in. One comes out.",
+          "gap": 0.3,
+          "tempo": 1.07
+        },
+        {
+          "who": "wanda",
+          "text": "What sock?",
+          "gap": 0.3,
+          "tempo": 1.07
+        }
+      ],
+      "sfx": [
+        {
+          "name": "tense",
+          "shift": 0,
+          "gain": 1
+        },
+        {
+          "name": "splat",
+          "line": 0,
+          "at": "end",
+          "shift": 0.02,
+          "gain": 0.8
+        },
+        {
+          "name": "blink",
+          "line": 1,
+          "at": "end",
+          "shift": 0.02,
+          "gain": 0.6
+        }
+      ],
+      "parts": [
+        "part2",
+        "full"
+      ]
+    },
+    {
+      "shot": "alive-greta",
+      "music": "sad",
+      "tail": 0.16,
+      "lines": [
+        {
+          "who": "greta",
+          "text": "Greta. I was built for champions.",
+          "gap": 0.25,
+          "tempo": 1.06
+        },
+        {
+          "who": "greta",
+          "text": "Now I hold pants.",
+          "gap": 0.2,
+          "tempo": 1.06
+        }
+      ],
+      "sfx": [
+        {
+          "name": "whoosh",
+          "shift": 0,
+          "gain": 0.6
+        },
+        {
+          "name": "ratchet",
+          "shift": 0.02,
+          "gain": 0.9
+        },
+        {
+          "name": "thump",
+          "line": 1,
+          "at": "end",
+          "shift": -0.1,
+          "gain": 0.8
+        }
+      ],
+      "parts": [
+        "part2",
+        "full"
+      ]
+    },
+    {
+      "shot": "alive-vincent",
+      "music": "happy",
+      "tail": 0.16,
+      "lines": [
+        {
+          "who": "vincent",
+          "text": "Vincent. I'm gorgeous.",
+          "gap": 0.25,
+          "tempo": 1.11
+        },
+        {
+          "who": "vincent",
+          "text": "You? I only reflect.",
+          "gap": 0.2,
+          "tempo": 1.11
+        }
+      ],
+      "sfx": [
+        {
+          "name": "shield",
+          "shift": 0,
+          "gain": 1.3
+        },
+        {
+          "name": "shield",
+          "line": 0,
+          "at": "end",
+          "shift": 0.0,
+          "gain": 0.7
+        },
+        {
+          "name": "ding",
+          "line": 1,
+          "at": "end",
+          "shift": 0.02,
+          "gain": 0.4
+        }
+      ],
+      "parts": [
+        "part2",
+        "full"
+      ]
+    },
+    {
+      "shot": "alive-kevin",
+      "music": "happy",
+      "tail": 0.16,
+      "lines": [
+        {
+          "who": "kevin",
+          "text": "I'm Kevin! It's my first day!",
+          "gap": 0.45,
+          "tempo": 1.03
+        },
+        {
+          "who": "kevin",
+          "text": "New crumb!",
+          "gap": 0.2,
+          "tempo": 1.03
+        }
+      ],
+      "sfx": [
+        {
+          "name": "pop",
+          "shift": 0.05,
+          "gain": 1
+        },
+        {
+          "name": "fanfare",
+          "shift": 0.12,
+          "gain": 1.1
+        },
+        {
+          "name": "beepscan",
+          "line": 0,
+          "at": "end",
+          "shift": -0.02,
+          "gain": 1.1
+        },
+        {
+          "name": "jump",
+          "line": 1,
+          "at": "end",
+          "shift": 0,
+          "gain": 0.8
+        }
+      ],
+      "parts": [
+        "part2",
+        "full"
+      ]
+    },
+    {
+      "shot": "alive-otis",
+      "music": "sneaky",
+      "tail": 0.16,
+      "lines": [
+        {
+          "who": "otis",
+          "text": "Otis, the elevator. I carry everyone.",
+          "gap": 0.25,
+          "tempo": 1.1
+        },
+        {
+          "who": "otis",
+          "text": "Speaking of which... he's coming back.",
+          "gap": 0.25,
+          "tempo": 1.1
+        }
+      ],
+      "sfx": [
+        {
+          "name": "fridge-ding",
+          "shift": 0,
+          "gain": 1.1
+        },
+        {
+          "name": "hum",
+          "line": 0,
+          "at": "end",
+          "shift": 0,
+          "gain": 1
+        },
+        {
+          "name": "fridge-ding",
+          "line": 1,
+          "at": "end",
+          "shift": 0.02,
+          "gain": 0.8
+        }
+      ],
+      "parts": [
+        "part2",
+        "full"
+      ]
+    },
+    {
+      "shot": "alive-freeze",
+      "music": "run",
+      "tail": 1.6,
+      "lines": [
+        {
+          "who": "bella",
+          "text": "FREEZE!",
+          "gap": 0.1,
+          "say": "Freeze!"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "ring",
+          "shift": 0,
+          "gain": 0.6
+        },
+        {
+          "name": "sting",
+          "line": 0,
+          "at": "end",
+          "shift": 0.03,
+          "gain": 0.8
+        },
+        {
+          "name": "chop",
+          "line": 0,
+          "at": "end",
+          "shift": 0.2,
+          "gain": 0.8
+        },
+        {
+          "name": "chop",
+          "line": 0,
+          "at": "end",
+          "shift": 0.37,
+          "gain": 0.8
+        },
+        {
+          "name": "sting",
+          "line": 0,
+          "at": "end",
+          "shift": 0.54,
+          "gain": 0.8
+        },
+        {
+          "name": "chop",
+          "line": 0,
+          "at": "end",
+          "shift": 0.7100000000000001,
+          "gain": 0.8
+        },
+        {
+          "name": "chop",
+          "line": 0,
+          "at": "end",
+          "shift": 0.8800000000000001,
+          "gain": 0.8
+        },
+        {
+          "name": "sting",
+          "line": 0,
+          "at": "end",
+          "shift": 1.05,
+          "gain": 0.8
+        },
+        {
+          "name": "chop",
+          "line": 0,
+          "at": "end",
+          "shift": 1.2200000000000002,
+          "gain": 0.8
+        },
+        {
+          "name": "chop",
+          "line": 0,
+          "at": "end",
+          "shift": 1.3900000000000001,
+          "gain": 0.8
+        }
+      ],
+      "parts": [
+        "part2",
+        "full"
+      ]
+    },
+    {
+      "shot": "alive-owner",
+      "music": "none",
+      "tail": 2.4,
+      "lines": [
+        {
+          "who": "owner",
+          "text": "Huh. Forgot my phone.",
+          "gap": 1.6
+        },
+        {
+          "who": "kevin",
+          "text": "Hi!",
+          "gap": 1.5
+        }
+      ],
+      "sfx": [
+        {
+          "name": "off",
+          "shift": 0.26,
+          "gain": 0.8
+        },
+        {
+          "name": "click",
+          "shift": 0.55,
+          "gain": 1.3
+        },
+        {
+          "name": "creak",
+          "shift": 0.65,
+          "gain": 0.8
+        },
+        {
+          "name": "steps",
+          "shift": 0.85,
+          "gain": 0.5
+        },
+        {
+          "name": "vacuum",
+          "line": 0,
+          "at": "end",
+          "shift": 0.25,
+          "gain": 0.45
+        },
+        {
+          "name": "blink",
+          "line": 1,
+          "at": "start",
+          "shift": -0.3,
+          "gain": 0.9
+        },
+        {
+          "name": "jump",
+          "line": 1,
+          "at": "end",
+          "shift": 0.12,
+          "gain": 0.8
+        },
+        {
+          "name": "land",
+          "line": 1,
+          "at": "end",
+          "shift": 0.45,
+          "gain": 1.1
+        },
+        {
+          "name": "fanfare",
+          "line": 1,
+          "at": "end",
+          "shift": 0.5,
+          "gain": 0.9
+        }
+      ],
+      "parts": [
+        "part2",
+        "full"
+      ]
+    }
+  ],
+  "release": "S01E01"
+}

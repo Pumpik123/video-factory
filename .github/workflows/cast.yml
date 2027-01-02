@@ -10,6 +10,9 @@ on:
       hero:
         description: "Новый герой из cast.json, если ему нужен голос"
         required: false
+      also:
+        description: "Номер зависшего запуска: забрать и его готовые дубли"
+        required: false
 
 concurrency:
   group: cast-${{ github.ref }}
@@ -49,7 +52,7 @@ jobs:
   record:
     needs: voice
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
@@ -87,11 +90,20 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: read
     steps:
       - uses: actions/download-artifact@v8
         with:
           path: samples
           merge-multiple: true
+      - uses: actions/download-artifact@v8
+        if: inputs.also
+        with:
+          pattern: take-*
+          path: samples
+          merge-multiple: true
+          run-id: ${{ inputs.also }}
+          github-token: ${{ github.token }}
       - env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}

@@ -13,13 +13,13 @@ import {DAY, NIGHT, Sign, type Context, type Staged} from './shots';
 /** Цвет корпуса: чем злее, тем краснее. */
 export const heat = (k: number) => `#${new Color(LOOKS.dolores.skin).lerp(new Color('#ff3a2a'), clamp(k)).getHexString()}`;
 const hips: {left: Arm; right: Arm} = {left: {to: [-1.15, 0.95, 1.15], bend: [-0.65, 0, 0.1], hand: 'fist'}, right: {to: [1.15, 0.95, 1.15], bend: [0.65, 0, 0.1], hand: 'fist'}};
-const zen: {left: Arm; right: Arm} = {left: {to: [-1.85, 1.75, 0.9], bend: [-0.1, -0.4, 0], turn: 0.4}, right: {to: [1.85, 1.75, 0.9], bend: [0.1, -0.4, 0], turn: -0.4}};
-const rage = (t: number): {left: Arm; right: Arm} => ({left: {to: [-1.95, 2.9 + Math.sin(t * 27) * 0.18, 0.6], bend: [-0.45, -0.4, 0], hand: 'fist'}, right: {to: [1.95, 2.9 + Math.cos(t * 27) * 0.18, 0.6], bend: [0.45, -0.4, 0], hand: 'fist'}});
+export const zen: {left: Arm; right: Arm} = {left: {to: [-1.85, 1.75, 0.9], bend: [-0.1, -0.4, 0], turn: 0.4}, right: {to: [1.85, 1.75, 0.9], bend: [0.1, -0.4, 0], turn: -0.4}};
+export const rage = (t: number): {left: Arm; right: Arm} => ({left: {to: [-1.95, 2.9 + Math.sin(t * 27) * 0.18, 0.6], bend: [-0.45, -0.4, 0], hand: 'fist'}, right: {to: [1.95, 2.9 + Math.cos(t * 27) * 0.18, 0.6], bend: [0.45, -0.4, 0], hand: 'fist'}});
 const SPOUT: V3 = [-1.73, 2.5, 0];
 /** Струи пара из носика и из-под крышки. */
-const Steam = ({t, power}: {t: number; power: number}) => <><Smoke t={t * (1 + power)} at={SPOUT} color="#fff" power={power * 1.25} n={9} spread={0.35} />{power > 0.6 && [-0.8, 0.8].map((x) => <Smoke key={x} t={t * 2.2 + x} at={[x, 2.55, 0.2]} color="#fff" power={power * 0.8} n={5} spread={0.3} />)}</>;
+export const Steam = ({t, power}: {t: number; power: number}) => <><Smoke t={t * (1 + power)} at={SPOUT} color="#fff" power={power * 1.25} n={9} spread={0.35} />{power > 0.6 && [-0.8, 0.8].map((x) => <Smoke key={x} t={t * 2.2 + x} at={[x, 2.55, 0.2]} color="#fff" power={power * 0.8} n={5} spread={0.3} />)}</>;
 /** Кухня без посторонней кастрюли. */
-const Room = ({children}: {children?: ReactNode}) => <group><Kitchen pot={[30, 0, 0]} />{children}</group>;
+export const Room = ({children}: {children?: ReactNode}) => <group><Kitchen pot={[30, 0, 0]} />{children}</group>;
 
 /** 1. Я спокойна. */
 const calm = (c: Context): Staged => {

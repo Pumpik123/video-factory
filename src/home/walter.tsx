@@ -17,7 +17,7 @@ const S = 0.72;
 const rest: {left: Arm; right: Arm} = {left: {to: [-1.85, 0.25, 1.4], bend: [-0.35, 0.3, 0], hand: 'fist'}, right: {to: [1.85, 0.25, 1.4], bend: [0.35, 0.3, 0], hand: 'fist'}};
 
 /** Письменный стол у окна, столешница на высоте 0. */
-const Desk = ({day = 0, children}: {day?: number; children?: ReactNode}) => (
+export const Desk = ({day = 0, children}: {day?: number; children?: ReactNode}) => (
   <group>
     <mesh position={[0, 3, -4.4]} receiveShadow><planeGeometry args={[34, 24]} /><meshStandardMaterial color={day ? '#7fae8c' : '#3f6b57'} roughness={1} /></mesh>
     <group scale={0.72} position={[0.4, 1.4, 0]}><Window day={day} at={[0, 3.2, -5.9]} /></group>

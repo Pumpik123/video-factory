@@ -6,6 +6,8 @@ import wave
 import numpy as np
 
 RATE = 48000
+# Голос робота: у каждого куска звука обнуляется фаза, поэтому он гудит на одной ноте
+ROBOT = ",afftfilt=real='hypot(re,im)*sin(0)':imag='hypot(re,im)*cos(0)':win_size=512:overlap=0.75"
 
 
 def read(path):
@@ -100,7 +102,7 @@ def voice_line(line, hero, language, raw, polished, root):
     marks = say_line(line.get("say", line["text"]), voice, line.get("style", ""), language, line["who"], raw, root / "voice-cache")
     pitch, tempo = voice.get("pitch", 1), voice.get("tempo", 1) * line.get("tempo", 1)
     run(ffmpeg(), "-v", "error", "-y", "-i", raw, "-af",
-        f"aresample={RATE},asetrate={round(RATE * pitch)},aresample={RATE},atempo={tempo / pitch:.5f}", "-ac", "1", polished)
+        f"aresample={RATE},asetrate={round(RATE * pitch)},aresample={RATE},atempo={tempo / pitch:.5f}" + (ROBOT if line.get("robot") else ""), "-ac", "1", polished)
     marks = [(a / tempo, b / tempo) for a, b in marks]
     audio, marks = clean(read(polished), marks, line.get("cut"), line.get("gain", 1))
     length = len(audio) / RATE
@@ -110,6 +112,20 @@ def voice_line(line, hero, language, raw, polished, root):
     else:
         words = spread(line["text"], length)
     return audio, words
+
+
+def dying(audio, words):
+    """Садится батарейка: звук к концу всё медленнее и ниже."""
+    n = len(audio)
+    speed = np.interp(np.arange(n), [0, n * 0.3, n], [1, 0.82, 0.42])
+    when = np.cumsum(1 / speed)  # на каком отсчёте нового звука окажется старый
+    out = np.interp(np.arange(int(when[-1])), when, audio)
+    tail = int(len(out) * 0.25)
+    out[-tail:] *= np.linspace(1, 0.15, tail)
+    for w in words:
+        for key in ("start", "end"):
+            w[key] = float(when[min(n - 1, int(w[key] * RATE))] / RATE)
+    return out, words
 
 
 def prepare_lines(video, silent, out, build, root):
@@ -125,6 +141,8 @@ def prepare_lines(video, silent, out, build, root):
             else:
                 audio, words = voice_line(line, cast[line["who"]], video["voice"].get("language", "English"),
                                           build / "raw.wav", build / "line.wav", root)
+                if line.get("dying"):
+                    audio, words = dying(audio, words)
                 length = len(audio) / RATE
                 write(out / f"line-{s}-{i}.wav", audio)
                 line["audio"] = f"generated/line-{s}-{i}.wav"

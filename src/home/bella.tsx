@@ -15,7 +15,7 @@ const hips: {left: Arm; right: Arm} = {left: {to: [-1.2, 0.85, 0.6], bend: [-0.7
 const point = (t: number): Arm => ({to: [1.85, 2.15, 0.7], bend: [0.35, -0.35, 0], hand: 'point', turn: -0.1 + Math.sin(t * 11) * 0.25});
 const salute: Arm = {to: [0.95, 2.35, 0.75], bend: [0.85, 0.1, 0], turn: 0.9};
 
-const Rings = ({t, at}: {t: number; at: V3}) => <>{[0, 1, 2].map((i) => { const life = (t * 1.7 + i / 3) % 1; return <mesh key={i} position={at} scale={1 + life * 2}><ringGeometry args={[1.1, 1.18, 48]} /><meshBasicMaterial color="#fff" transparent opacity={(1 - life) * 0.75} toneMapped={false} /></mesh>; })}</>;
+export const Rings = ({t, at}: {t: number; at: V3}) => <>{[0, 1, 2].map((i) => { const life = (t * 1.7 + i / 3) % 1; return <mesh key={i} position={at} scale={1 + life * 2}><ringGeometry args={[1.1, 1.18, 48]} /><meshBasicMaterial color="#fff" transparent opacity={(1 - life) * 0.75} toneMapped={false} /></mesh>; })}</>;
 
 /** 1. Подъём! */
 const hello = (c: Context): Staged => {

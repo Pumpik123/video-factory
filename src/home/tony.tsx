@@ -29,7 +29,7 @@ const Dial = ({value}: {value: number}) => (
   </group>
 );
 const Toaster = ({value = 3, ...props}: ComponentProps<typeof Body> & {value?: number}) => <Body {...props}><Dial value={value} /></Body>;
-const Slice = ({at, turn = [0, 0, 0], size = 1, burnt = false}: {at: V3; turn?: V3; size?: number; burnt?: boolean}) => (
+export const Slice = ({at, turn = [0, 0, 0], size = 1, burnt = false}: {at: V3; turn?: V3; size?: number; burnt?: boolean}) => (
   <group position={at} rotation={turn} scale={size}>
     <Box size={[1.5, 1.3, 0.2]} radius={0.09} color={burnt ? '#2b2024' : '#d9984f'} outline={0.035} />
     <Box size={[1.22, 1.02, 0.22]} radius={0.09} color={burnt ? '#41323a' : '#ffe2a8'} />

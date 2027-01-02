@@ -16,7 +16,7 @@ const hip = (side: 1 | -1): Arm => ({to: [side * 1.85, 0.45, 0.7], bend: [side *
 const wave = (side: 1 | -1, t: number, y = 2.1): Arm => ({to: [side * (2.15 + Math.sin(t * 8) * 0.12), y, 0.6], bend: [side * 0.3, -0.35, 0], turn: -side * (0.2 + Math.sin(t * 8) * 0.25)});
 
 /** Лазанья: слои, сыр, поднос. */
-const Lasagna = ({hot = 0, ice = 0, size = 1}: {hot?: number; ice?: number; size?: number}) => (
+export const Lasagna = ({hot = 0, ice = 0, size = 1}: {hot?: number; ice?: number; size?: number}) => (
   <group scale={size}>
     <Box size={[1.5, 0.12, 1.1]} radius={0.05} color="#dfe4f2" at={[0, 0.06, 0]} outline={0.025} />
     {['#f2c14e', '#d8432b', '#f2c14e', '#d8432b'].map((color, i) => <Box key={i} size={[1.28 - i * 0.02, 0.13, 0.9]} radius={0.05} color={color} at={[0, 0.18 + i * 0.12, 0]} glow={i % 2 ? hot * 0.5 : 0} />)}
@@ -27,13 +27,13 @@ const Lasagna = ({hot = 0, ice = 0, size = 1}: {hot?: number; ice?: number; size
 );
 
 /** Лучи рекламной заставки. */
-const Rays = ({t, colors, z = -3.4}: {t: number; colors: [string, string]; z?: number}) => (
+export const Rays = ({t, colors, z = -3.4}: {t: number; colors: [string, string]; z?: number}) => (
   <group position={[0, 1.4, z]}>
     <mesh position={[0, 0, -0.1]}><planeGeometry args={[40, 40]} /><meshBasicMaterial color={colors[0]} toneMapped={false} /></mesh>
     <group rotation={[0, 0, t * 0.35]}>{Array.from({length: 12}, (_, i) => <mesh key={i}><circleGeometry args={[18, 6, (i * Math.PI) / 6, Math.PI / 12]} /><meshBasicMaterial color={colors[1]} toneMapped={false} /></mesh>)}</group>
   </group>
 );
-const Counter = ({color = '#fff4e0'}: {color?: string}) => <><Box size={[16, 0.5, 5]} radius={0.12} color={color} at={[0, -0.25, -0.6]} rough={0.35} /><Box size={[15.4, 6, 4.4]} color="#f2a65a" at={[0, -3.5, -0.6]} /></>;
+export const Counter = ({color = '#fff4e0'}: {color?: string}) => <><Box size={[16, 0.5, 5]} radius={0.12} color={color} at={[0, -0.25, -0.6]} rough={0.35} /><Box size={[15.4, 6, 4.4]} color="#f2a65a" at={[0, -3.5, -0.6]} /></>;
 
 /** 1. Реклама самого себя. */
 const hello = (c: Context): Staged => {

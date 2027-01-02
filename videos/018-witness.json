@@ -1,0 +1,1080 @@
+{
+ "title": "The Sock Witness",
+ "release": "S01E03",
+ "format": "vertical",
+ "fps": 30,
+ "theme": "home",
+ "voice": {
+  "engine": "qwen",
+  "language": "English"
+ },
+ "music": 0.45,
+ "duck": 0.85,
+ "scenes": [
+  {
+   "shot": "witness-saw",
+   "parts": [
+    "part1",
+    "full"
+   ],
+   "music": "none",
+   "tail": 0.7,
+   "lines": [
+    {
+     "who": "remy",
+     "text": "I saw everything.",
+     "gap": 1.5
+    }
+   ],
+   "sfx": [
+    {
+     "name": "tense",
+     "shift": 0,
+     "gain": 0.5
+    },
+    {
+     "name": "blink",
+     "shift": 0.2,
+     "gain": 0.8
+    },
+    {
+     "name": "blink",
+     "shift": 0.9,
+     "gain": 0.6
+    }
+   ]
+  },
+  {
+   "shot": "witness-who",
+   "parts": [
+    "part1",
+    "full"
+   ],
+   "music": "sneaky",
+   "tail": 0.35,
+   "lines": [
+    {
+     "who": "kevin",
+     "text": "Who are you?",
+     "gap": 0.7
+    }
+   ],
+   "sfx": [
+    {
+     "name": "vacuum",
+     "shift": 0,
+     "gain": 0.35
+    },
+    {
+     "name": "click",
+     "shift": 0.08,
+     "gain": 1
+    },
+    {
+     "name": "pop",
+     "shift": 0.02,
+     "gain": 0.5,
+     "line": 0,
+     "at": "end"
+    }
+   ]
+  },
+  {
+   "shot": "witness-remy",
+   "parts": [
+    "part1",
+    "full"
+   ],
+   "music": "sneaky",
+   "tail": 0.7,
+   "lines": [
+    {
+     "who": "remy",
+     "text": "Remy.",
+     "gap": 0.8
+    },
+    {
+     "who": "remy",
+     "text": "The remote.",
+     "gap": 0.25
+    },
+    {
+     "who": "remy",
+     "text": "What year is it?",
+     "gap": 0.45
+    }
+   ],
+   "sfx": [
+    {
+     "name": "blink",
+     "shift": 0.05,
+     "gain": 0.6
+    },
+    {
+     "name": "jet",
+     "shift": -0.05,
+     "gain": 0.4,
+     "line": 0,
+     "at": "start"
+    },
+    {
+     "name": "chirp",
+     "shift": 0.05,
+     "gain": 0.4,
+     "line": 1,
+     "at": "end"
+    }
+   ]
+  },
+  {
+   "shot": "witness-funeral",
+   "parts": [
+    "part1",
+    "full"
+   ],
+   "music": "happy",
+   "tail": 0.6,
+   "lines": [
+    {
+     "who": "phil",
+     "text": "Remy?!",
+     "gap": 1.15,
+     "style": "Shocked gasp, theatrical, voice cracking upwards."
+    },
+    {
+     "who": "phil",
+     "text": "We had a funeral!",
+     "gap": 0.15,
+     "style": "Outraged, theatrical, voice cracking, over the top."
+    }
+   ],
+   "sfx": [
+    {
+     "name": "vacuum",
+     "shift": 0,
+     "gain": 0.7
+    },
+    {
+     "name": "sting",
+     "shift": -0.12,
+     "gain": 0.9,
+     "line": 0,
+     "at": "start"
+    },
+    {
+     "name": "scratch",
+     "shift": -0.05,
+     "gain": 0.5,
+     "line": 1,
+     "at": "start"
+    }
+   ]
+  },
+  {
+   "shot": "witness-speech",
+   "parts": [
+    "part1",
+    "full"
+   ],
+   "music": "happy",
+   "tail": 0.85,
+   "lines": [
+    {
+     "who": "tony",
+     "text": "I gave a speech.",
+     "gap": 0.6
+    }
+   ],
+   "sfx": [
+    {
+     "name": "toast",
+     "shift": 0.02,
+     "gain": 1.3
+    },
+    {
+     "name": "ding",
+     "shift": 0.02,
+     "gain": 0.5,
+     "line": 0,
+     "at": "end"
+    }
+   ]
+  },
+  {
+   "shot": "witness-court",
+   "parts": [
+    "part1",
+    "full"
+   ],
+   "music": "sneaky",
+   "tail": 0.55,
+   "lines": [
+    {
+     "who": "frida",
+     "text": "Court is open.",
+     "gap": 0.95
+    },
+    {
+     "who": "frida",
+     "text": "Whose sock is this?",
+     "gap": 0.35
+    }
+   ],
+   "sfx": [
+    {
+     "name": "thump",
+     "shift": 0.2,
+     "gain": 1.2
+    },
+    {
+     "name": "thump",
+     "shift": 0.48,
+     "gain": 1.2
+    },
+    {
+     "name": "fridge-ding",
+     "shift": -0.14,
+     "gain": 0.9,
+     "line": 1,
+     "at": "start"
+    },
+    {
+     "name": "sting",
+     "shift": 0.05,
+     "gain": 0.5,
+     "line": 1,
+     "at": "end"
+    }
+   ]
+  },
+  {
+   "shot": "witness-what",
+   "parts": [
+    "part1",
+    "full"
+   ],
+   "music": "sneaky",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "wanda",
+     "text": "What sock?",
+     "gap": 0.6
+    }
+   ],
+   "sfx": [
+    {
+     "name": "bubble",
+     "shift": 0,
+     "gain": 0.6
+    },
+    {
+     "name": "pop",
+     "shift": -0.15,
+     "gain": 0.6,
+     "line": 0,
+     "at": "start"
+    }
+   ]
+  },
+  {
+   "shot": "witness-that",
+   "parts": [
+    "part1",
+    "full"
+   ],
+   "music": "none",
+   "tail": 0.7,
+   "lines": [
+    {
+     "who": "frida",
+     "text": "That sock.",
+     "gap": 1.65
+    }
+   ],
+   "sfx": [
+    {
+     "name": "crickets",
+     "shift": 0.1,
+     "gain": 0.9
+    },
+    {
+     "name": "whoosh",
+     "shift": -0.3,
+     "gain": 0.5,
+     "line": 0,
+     "at": "start"
+    }
+   ]
+  },
+  {
+   "shot": "witness-drunk",
+   "parts": [
+    "part1",
+    "full"
+   ],
+   "music": "run",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "wanda",
+     "text": "He's a remote!",
+     "gap": 0.35
+    },
+    {
+     "who": "wanda",
+     "text": "He's been drunk on dust for a year!",
+     "gap": 0.15
+    }
+   ],
+   "sfx": [
+    {
+     "name": "jump",
+     "shift": 0.03,
+     "gain": 0.9
+    },
+    {
+     "name": "bubbles",
+     "shift": 0.1,
+     "gain": 0.7
+    },
+    {
+     "name": "splat",
+     "shift": 0.02,
+     "gain": 0.5,
+     "line": 1,
+     "at": "end"
+    }
+   ]
+  },
+  {
+   "shot": "witness-know",
+   "parts": [
+    "part1",
+    "full"
+   ],
+   "music": "none",
+   "tail": 0.65,
+   "lines": [
+    {
+     "who": "remy",
+     "text": "I know who took it.",
+     "gap": 0.7
+    },
+    {
+     "who": "remy",
+     "text": "It was...",
+     "gap": 0.3
+    }
+   ],
+   "sfx": [
+    {
+     "name": "chirp",
+     "shift": 0.05,
+     "gain": 0.5
+    },
+    {
+     "name": "tense",
+     "shift": 0,
+     "gain": 0.7,
+     "line": 1,
+     "at": "start"
+    }
+   ]
+  },
+  {
+   "shot": "witness-fade",
+   "parts": [
+    "part1",
+    "full"
+   ],
+   "music": "none",
+   "tail": 1.25,
+   "lines": [
+    {
+     "who": "remy",
+     "text": "It... waaas... theee...",
+     "gap": 0.35,
+     "say": "It... was... the...",
+     "dying": true
+    }
+   ],
+   "sfx": [
+    {
+     "name": "lowbattery",
+     "shift": -0.05,
+     "gain": 0.8,
+     "line": 0,
+     "at": "start"
+    },
+    {
+     "name": "glitch",
+     "shift": 0.9,
+     "gain": 0.45,
+     "line": 0,
+     "at": "start"
+    },
+    {
+     "name": "lowbattery",
+     "shift": -0.5,
+     "gain": 0.6,
+     "line": 0,
+     "at": "end"
+    },
+    {
+     "name": "off",
+     "shift": -0.1,
+     "gain": 1.1,
+     "line": 0,
+     "at": "end"
+    }
+   ]
+  },
+  {
+   "shot": "witness-dead",
+   "parts": [
+    "part1",
+    "full"
+   ],
+   "music": "run",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "steve",
+     "text": "HE'S DEAD!",
+     "gap": 1.2
+    }
+   ],
+   "sfx": [
+    {
+     "name": "thump",
+     "shift": 0.34,
+     "gain": 1.3
+    },
+    {
+     "name": "alarm",
+     "shift": -0.1,
+     "gain": 0.55,
+     "line": 0,
+     "at": "start"
+    }
+   ]
+  },
+  {
+   "shot": "witness-battery",
+   "parts": [
+    "part1",
+    "full"
+   ],
+   "music": "none",
+   "tail": 0.65,
+   "lines": [
+    {
+     "who": "walter",
+     "text": "It's his batteries.",
+     "gap": 0.7
+    }
+   ],
+   "sfx": [
+    {
+     "name": "click",
+     "shift": 0.02,
+     "gain": 0.6,
+     "line": 0,
+     "at": "end"
+    }
+   ]
+  },
+  {
+   "shot": "witness-smile",
+   "parts": [
+    "part1",
+    "full"
+   ],
+   "music": "sneaky",
+   "tail": 2.4,
+   "lines": [],
+   "sfx": [
+    {
+     "name": "creep",
+     "shift": 0.1,
+     "gain": 0.7
+    },
+    {
+     "name": "ding",
+     "shift": 1.45,
+     "gain": 0.7
+    }
+   ]
+  },
+  {
+   "shot": "card",
+   "parts": [
+    "part1"
+   ],
+   "music": "none",
+   "tail": 2.6,
+   "lines": [],
+   "sfx": [
+    {
+     "name": "sting",
+     "shift": 0.1,
+     "gain": 1.1
+    }
+   ],
+   "card": [
+    "WHO TOOK",
+    "THE SOCK?"
+   ]
+  },
+  {
+   "shot": "witness-recap",
+   "parts": [
+    "part2"
+   ],
+   "music": "sneaky",
+   "tail": 0.35,
+   "lines": [
+    {
+     "who": "kevin",
+     "text": "Our only witness just died.",
+     "gap": 0.4
+    },
+    {
+     "who": "kevin",
+     "text": "We need batteries!",
+     "gap": 0.2
+    }
+   ],
+   "sfx": [
+    {
+     "name": "sting",
+     "shift": 0.03,
+     "gain": 0.6
+    },
+    {
+     "name": "drop",
+     "shift": 0.02,
+     "gain": 0.5,
+     "line": 0,
+     "at": "end"
+    }
+   ]
+  },
+  {
+   "shot": "witness-bridge",
+   "parts": [
+    "full"
+   ],
+   "music": "happy",
+   "tail": 0.4,
+   "lines": [
+    {
+     "who": "kevin",
+     "text": "Then we find new ones!",
+     "gap": 0.4
+    }
+   ],
+   "sfx": [
+    {
+     "name": "creak",
+     "shift": 0.05,
+     "gain": 0.4
+    },
+    {
+     "name": "pop",
+     "shift": -0.08,
+     "gain": 0.9,
+     "line": 0,
+     "at": "start"
+    },
+    {
+     "name": "chirp",
+     "shift": 0.02,
+     "gain": 0.5,
+     "line": 0,
+     "at": "end"
+    }
+   ]
+  },
+  {
+   "shot": "witness-steve",
+   "parts": [
+    "part2",
+    "full"
+   ],
+   "music": "run",
+   "tail": 0.4,
+   "lines": [
+    {
+     "who": "steve",
+     "text": "Not mine!",
+     "gap": 0.55
+    },
+    {
+     "who": "steve",
+     "text": "Who will panic?!",
+     "gap": 0.15
+    }
+   ],
+   "sfx": [
+    {
+     "name": "click",
+     "shift": 0.06,
+     "gain": 0.9
+    },
+    {
+     "name": "jump",
+     "shift": -0.2,
+     "gain": 0.8,
+     "line": 0,
+     "at": "start"
+    },
+    {
+     "name": "alarm",
+     "shift": -0.05,
+     "gain": 0.35,
+     "line": 1,
+     "at": "start"
+    }
+   ]
+  },
+  {
+   "shot": "witness-bella",
+   "parts": [
+    "part2",
+    "full"
+   ],
+   "music": "sad",
+   "tail": 0.7,
+   "lines": [
+    {
+     "who": "bella",
+     "text": "Take mine.",
+     "gap": 1.5
+    },
+    {
+     "who": "bella",
+     "text": "Tell the morning...",
+     "gap": 0.45
+    },
+    {
+     "who": "bella",
+     "text": "I loved it.",
+     "gap": 0.5
+    }
+   ],
+   "sfx": [
+    {
+     "name": "steps",
+     "shift": 0.35,
+     "gain": 0.7
+    },
+    {
+     "name": "click",
+     "shift": -0.1,
+     "gain": 0.8,
+     "line": 0,
+     "at": "start"
+    },
+    {
+     "name": "heart",
+     "shift": 0.05,
+     "gain": 0.9,
+     "line": 2,
+     "at": "start"
+    }
+   ]
+  },
+  {
+   "shot": "witness-human",
+   "parts": [
+    "part2",
+    "full"
+   ],
+   "music": "none",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "remy",
+     "text": "...the human!",
+     "gap": 1.5,
+     "say": "The human!"
+    },
+    {
+     "who": "remy",
+     "text": "He dropped it!",
+     "gap": 0.2
+    }
+   ],
+   "sfx": [
+    {
+     "name": "off",
+     "shift": 0.35,
+     "gain": 1
+    },
+    {
+     "name": "power",
+     "shift": -0.42,
+     "gain": 1.1,
+     "line": 0,
+     "at": "start"
+    },
+    {
+     "name": "whoosh",
+     "shift": -0.15,
+     "gain": 0.7,
+     "line": 1,
+     "at": "start"
+    },
+    {
+     "name": "land",
+     "shift": 0.68,
+     "gain": 0.8,
+     "line": 1,
+     "at": "start"
+    }
+   ]
+  },
+  {
+   "shot": "witness-innocent",
+   "parts": [
+    "part2",
+    "full"
+   ],
+   "music": "happy",
+   "tail": 0.4,
+   "lines": [
+    {
+     "who": "wanda",
+     "text": "Ha! I'm innocent!",
+     "gap": 0.75
+    }
+   ],
+   "sfx": [
+    {
+     "name": "fanfare",
+     "shift": 0.02,
+     "gain": 0.7
+    },
+    {
+     "name": "bubbles",
+     "shift": 0.1,
+     "gain": 0.6
+    }
+   ]
+  },
+  {
+   "shot": "witness-why",
+   "parts": [
+    "part2",
+    "full"
+   ],
+   "music": "sneaky",
+   "tail": 0.3,
+   "lines": [
+    {
+     "who": "frida",
+     "text": "Then why did you say",
+     "gap": 0.6
+    },
+    {
+     "who": "frida",
+     "text": "\"put that back\"?",
+     "gap": 0.12,
+     "say": "Put that back?"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "fridge-hum",
+     "shift": 0,
+     "gain": 0.6
+    },
+    {
+     "name": "sting",
+     "shift": -0.05,
+     "gain": 0.7,
+     "line": 1,
+     "at": "start"
+    }
+   ]
+  },
+  {
+   "shot": "witness-eleven",
+   "parts": [
+    "part2",
+    "full"
+   ],
+   "music": "none",
+   "tail": 0.6,
+   "lines": [
+    {
+     "who": "wanda",
+     "text": "...Because of the other eleven.",
+     "gap": 2.2,
+     "say": "Because of the other eleven."
+    }
+   ],
+   "sfx": [
+    {
+     "name": "drop",
+     "shift": 0.65,
+     "gain": 1.2
+    },
+    {
+     "name": "drop",
+     "shift": 1.35,
+     "gain": 1.2
+    },
+    {
+     "name": "drop",
+     "shift": 2.05,
+     "gain": 1.2
+    }
+   ]
+  },
+  {
+   "shot": "witness-seal",
+   "parts": [
+    "part2",
+    "full"
+   ],
+   "music": "sad",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "wanda",
+     "text": "They get stuck in my door seal!",
+     "gap": 0.8
+    },
+    {
+     "who": "wanda",
+     "text": "I was ashamed!",
+     "gap": 0.25
+    }
+   ],
+   "sfx": [
+    {
+     "name": "creak",
+     "shift": 0.05,
+     "gain": 0.9
+    },
+    {
+     "name": "stick",
+     "shift": -0.4,
+     "gain": 0.8,
+     "line": 0,
+     "at": "start"
+    },
+    {
+     "name": "pop",
+     "shift": 0.25,
+     "gain": 0.55,
+     "line": 0,
+     "at": "start"
+    },
+    {
+     "name": "pop",
+     "shift": 0.55,
+     "gain": 0.55,
+     "line": 0,
+     "at": "start"
+    },
+    {
+     "name": "pop",
+     "shift": 0.85,
+     "gain": 0.55,
+     "line": 0,
+     "at": "start"
+    },
+    {
+     "name": "pop",
+     "shift": 1.15,
+     "gain": 0.55,
+     "line": 0,
+     "at": "start"
+    },
+    {
+     "name": "pop",
+     "shift": 1.45,
+     "gain": 0.55,
+     "line": 0,
+     "at": "start"
+    },
+    {
+     "name": "pop",
+     "shift": 1.75,
+     "gain": 0.55,
+     "line": 0,
+     "at": "start"
+    }
+   ]
+  },
+  {
+   "shot": "witness-hair",
+   "parts": [
+    "part2",
+    "full"
+   ],
+   "music": "sad",
+   "tail": 0.6,
+   "lines": [
+    {
+     "who": "kevin",
+     "text": "It's okay.",
+     "gap": 0.7
+    },
+    {
+     "who": "kevin",
+     "text": "I eat hair.",
+     "gap": 0.35
+    }
+   ],
+   "sfx": [
+    {
+     "name": "vacuum",
+     "shift": 0,
+     "gain": 0.5
+    },
+    {
+     "name": "crumble",
+     "shift": -0.1,
+     "gain": 0.6,
+     "line": 1,
+     "at": "start"
+    },
+    {
+     "name": "heart",
+     "shift": -0.05,
+     "gain": 0.6,
+     "line": 1,
+     "at": "end"
+    }
+   ]
+  },
+  {
+   "shot": "witness-stay",
+   "parts": [
+    "part2",
+    "full"
+   ],
+   "music": "happy",
+   "tail": 1.0,
+   "lines": [
+    {
+     "who": "frida",
+     "text": "Kevin.",
+     "gap": 1.1
+    },
+    {
+     "who": "frida",
+     "text": "You can stay.",
+     "gap": 0.35
+    }
+   ],
+   "sfx": [
+    {
+     "name": "fridge-ding",
+     "shift": 0.5,
+     "gain": 0.8
+    },
+    {
+     "name": "fanfare",
+     "shift": -0.25,
+     "gain": 0.8,
+     "line": 1,
+     "at": "end"
+    }
+   ]
+  },
+  {
+   "shot": "witness-night",
+   "parts": [
+    "part2",
+    "full"
+   ],
+   "music": "none",
+   "tail": 0.35,
+   "lines": [
+    {
+     "who": "walter",
+     "text": "Wait.",
+     "gap": 0.9
+    },
+    {
+     "who": "walter",
+     "text": "Who wakes him up tomorrow?",
+     "gap": 0.3
+    }
+   ],
+   "sfx": [
+    {
+     "name": "crickets",
+     "shift": 0,
+     "gain": 0.5
+    },
+    {
+     "name": "blink",
+     "shift": -0.35,
+     "gain": 0.6,
+     "line": 0,
+     "at": "start"
+    }
+   ]
+  },
+  {
+   "shot": "witness-interview",
+   "parts": [
+    "part2",
+    "full"
+   ],
+   "music": "none",
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "phil",
+     "text": "...Oh no.",
+     "gap": 1.5,
+     "say": "Oh no.",
+     "style": "Quiet, horrified whisper, slowly realizing a disaster."
+    }
+   ],
+   "sfx": [
+    {
+     "name": "ring",
+     "shift": 0.28,
+     "gain": 0.9
+    },
+    {
+     "name": "tense",
+     "shift": -0.45,
+     "gain": 0.8,
+     "line": 0,
+     "at": "start"
+    }
+   ]
+  },
+  {
+   "shot": "card",
+   "parts": [
+    "part2",
+    "full"
+   ],
+   "music": "none",
+   "tail": 2.8,
+   "lines": [],
+   "sfx": [
+    {
+     "name": "sting",
+     "shift": 0.1,
+     "gain": 1.1
+    }
+   ],
+   "card": [
+    "THE ALARM",
+    "IS DEAD"
+   ]
+  }
+ ]
+}

@@ -14,7 +14,7 @@ import {DAY, Sign, type Context, type Staged} from './shots';
 import {Hat, Laundry} from './wanda';
 
 const SKIN = LOOKS.kevin.skin, DARK = '#2c2850';
-const R = 1.5, LOW = 0.12, TOP = 1.46, SOFT = 0.2;
+export const R = 1.5, LOW = 0.12, TOP = 1.46, SOFT = 0.2;
 
 /** Корпус-шайба: профиль вращения со скруглёнными краями. grow: на сколько раздуть, для контура. */
 const profile = (grow: number) => {
@@ -79,7 +79,7 @@ export const Living = ({night = 0, window: win = true, picture = true, children}
 );
 
 /** Крошка хлеба: светлый мякиш и полоска корочки. */
-const Crumb = ({at, size = 1, seed}: {at: V3; size?: number; seed: number}) => (
+export const Crumb = ({at, size = 1, seed}: {at: V3; size?: number; seed: number}) => (
   <group position={at} rotation={[seed * 0.4, seed * 2, seed * 0.3]} scale={size}>
     <Box size={[0.27, 0.19, 0.22]} radius={0.07} color="#ffe0a0" outline={0.025} rough={0.95} />
     <Box size={[0.285, 0.08, 0.235]} radius={0.035} color="#b8692c" at={[0, 0.075, 0]} rough={0.95} />
@@ -272,7 +272,7 @@ const rug = (c: Context): Staged => {
 };
 
 /** Диван. Низ сиденья на высоте 1.02. */
-const Sofa = ({lift = 0}: {lift?: number}) => (
+export const Sofa = ({lift = 0}: {lift?: number}) => (
   <group position={[0, 0, -1.9]} rotation={[-lift, 0, 0]}>
     <group position={[0, 0, 1.9]}>
       {[-2.1, 2.1].map((x) => [0.7, -1.7].map((z) => <Cylinder key={`${x}${z}`} top={0.15} bottom={0.1} h={1.02} color="#6e4535" at={[x, 0.51, z]} />))}
